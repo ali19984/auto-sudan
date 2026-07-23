@@ -4,12 +4,14 @@ const navLinks = document.querySelector('.nav-links');
 menuToggle?.addEventListener('click', () => {
   menuToggle.classList.toggle('active');
   navLinks?.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(navLinks?.classList.contains('open')));
 });
 
 navLinks?.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
     menuToggle?.classList.remove('active');
     navLinks?.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
   });
 });
 
