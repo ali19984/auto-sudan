@@ -1,0 +1,88 @@
+name: Install Noor widget
+on:
+  push:
+    paths:
+      - ".github/workflows/install-noor.yml"
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract Noor widget and clean homepage hero
+        run: |
+          python3 <<'PY'
+          import base64, re
+          from pathlib import Path
+          widget = Path('noor-publish/index.html').read_text(encoding='utf-8')
+          cleanup = Path('noor-publish/hero-cleanup.css').read_text(encoding='utf-8')
+          style = re.search(r'<style>(.*?)</style>', widget, re.S).group(1)
+          root_vars = re.search(r':root\{([^}]*)\}', style).group(1)
+          bubble_css = style[style.index('/* Noor bubble */'):style.index('@media (max-width:820px)')]
+          media_tail = style[style.index('@media (max-width:820px)'):]
+          media_noor = ''.join(re.findall(r'#noor-(?:panel|bubble)\{[^}]*\}', media_tail))
+          css = '#noor-bubble,#noor-panel{' + root_vars + 'font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;}'
+          css += '#noor-bubble *,#noor-panel *{box-sizing:border-box;}' + bubble_css
+          css += '@media (max-width:820px){' + media_noor + '}'
+          assert '.hero' not in css and 'body{' not in css
+          html_part = widget[widget.index('<!-- Noor chat widget -->'):widget.index('<script>')].strip()
+          m = re.search(r'src="data:image/(\w+);base64,([^"]+)"', html_part)
+          assert m, 'avatar data URI not found'
+          ext = 'jpg' if m.group(1) in ('jpeg','jpg') else m.group(1)
+          avatar = 'assets/noor-avatar.' + ext
+          Path(avatar).write_bytes(base64.b64decode(m.group(2)))
+          html_part = re.sub(r'src="data:image/\w+;base64,[^"]+"', 'src="' + avatar + '"', html_part)
+          script = re.search(r'<script>(.*?)</script>', widget, re.S).group(1)
+          script = re.sub(r'\s*document\.querySelectorAll\("\[data-ar\]"\)\.forEach\(function\(el\)\{.*?\}\);', '', script, flags=re.S)
+          lines = [ln for ln in script.splitlines() if 'hero-ask' not in ln and 'lang-toggle' not in ln and 'document.documentElement.lang' not in ln and 'document.documentElement.dir' not in ln]
+          script = '\n'.join(lines).strip()
+          assert 'اسأل نور' in html_part and 'thanks' in script and 'wa.me/971557789224' in script
+          script = '(function(){\n' + script + '\n})();'
+          index = Path('index.html').read_text(encoding='utf-8')
+          def div_span(html, cls):
+              start = html.index('<div class="' + cls + '">')
+              depth = 0
+              for mm in re.finditer(r'<div\b[^>]*>|</div>', html[start:]):
+                  depth += 1 if mm.group(0).startswith('<div') else -1
+                  if depth == 0:
+                      return start, start + mm.end()
+              raise AssertionError('unbalanced div ' + cls)
+          if 'hero-art' in index:
+              s, e = div_span(index, 'hero-art')
+              index = index[:s] + index[e:]
+          s, e = div_span(index, 'hero-actions')
+          block = index[s:e]
+          anchors = re.findall(r'<a [^>]*href="([^"]*)"[^>]*>.*?</a>', block, re.S)
+          full = re.findall(r'(<a [^>]*href="[^"]*"[^>]*>.*?</a>)', block, re.S)
+          by_href = dict(zip(anchors, full))
+          key = next(v for k, v in by_href.items() if 'key-guide' in k)
+          multi = next(v for k, v in by_href.items() if 'multi-prog' in k)
+          sub = next(v for k, v in by_href.items() if k == '#contact')
+          sub = re.sub(r'class="[^"]*"', 'class="text-link"', sub, count=1) if 'class=' in sub.split('>')[0] else sub.replace('<a ', '<a class="text-link" ', 1)
+          wa = '<a class="button" href="https://wa.me/971557789224" target="_blank" rel="noopener"><span data-ar="💬 واتساب" data-en="💬 WhatsApp">💬 واتساب</span></a>'
+          new_block = '<div class="hero-actions">' + key + multi + wa + sub + '</div>'
+          index = index[:s] + new_block + index[e:]
+          if 'id="noor-bubble"' not in index:
+              inject = '<style>\n' + css + '\n</style>\n' + html_part + '\n<script>\n' + script + '\n</script>\n'
+              index = index.replace('</body>', inject + '</body>', 1)
+          assert 'hero-art' not in index
+          assert 'id="noor-bubble"' in index and 'id="app"' in index and 'play.google.com' in index
+          s2, e2 = div_span(index, 'hero-actions')
+          hero = index[s2:e2]
+          assert 'key-guide' in hero and 'multi-prog' in hero and 'wa.me' in hero and '#lessons' not in hero
+          Path('index.html').write_text(index, encoding='utf-8')
+          styles = Path('styles.css').read_text(encoding='utf-8')
+          if 'hero cleanup' not in styles:
+              Path('styles.css').write_text(styles.rstrip() + '\n\n' + cleanup.strip() + '\n', encoding='utf-8')
+          print('Noor widget installed, avatar:', avatar)
+          PY
+      - name: Commit and clean up publish files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -r --quiet noor-publish
+          git rm --quiet .github/workflows/install-noor.yml
+          git add -A
+          git commit -m "Install Noor assistant widget and clean homepage hero"
+          git push
