@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>دليل Multi-Prog أوتو سودان — Xhorse Multi-Prog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  button,select,input{min-height:2.75rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{--bg:#f4f5f7;--surface:#fff;--surface2:#eceef2;--ink:#14161a;--muted:#5b6270;--line:#dde1e8;
+    --gold:#b8860b;--gold2:#d4af37;--black:#0a0a0c;--ok:#137a3f;--okbg:#e3f4e9;--warn:#9a6200;--warnbg:#fdf0d5;
+    --check:#155e9e;--checkbg:#e2effa;--radius:18px}
+  @media (prefers-color-scheme:dark){:root{--bg:#101114;--surface:#1a1c20;--surface2:#23262c;--ink:#f2f3f5;
+    --muted:#a7adb8;--line:#2e323a;--gold:#d4af37;--ok:#4cc38a;--okbg:#14301f;--warn:#f0b84a;--warnbg:#382a0e;
+    --check:#6cb6f5;--checkbg:#122c42}}
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Cairo",system-ui,sans-serif;line-height:1.75}
+  h1,h2,h3{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  .hero{background:radial-gradient(900px 420px at 85% -10%,#2a2410 0%,transparent 55%),var(--black);color:#fff;border-bottom:3px solid var(--gold2)}
+  .langbar{display:flex;justify-content:flex-end;padding-top:16px}
+  .langseg{display:flex;gap:6px;background:#17181c;border:1px solid #3a3a3f;border-radius:999px;padding:5px}
+  .langseg button{border:0;background:transparent;color:#cfd3da;border-radius:999px;padding:8px 22px;font:inherit;font-family:Cairo;font-weight:800;font-size:15.5px;cursor:pointer;min-height:44px}
+  .langseg button.on{background:var(--gold2);color:#111}
+  .hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:14px 0 34px}.hero-brand{display:flex;gap:18px;align-items:center}.device{margin:0;background:#fff;border-radius:20px;padding:10px;border:1px solid #3a3a3f;box-shadow:0 24px 50px rgba(0,0,0,.45)}.device img{width:100%;height:auto;display:block;border-radius:12px}.device figcaption{color:#333;font-weight:800;font-family:Cairo;font-size:14px;text-align:center;padding:8px 4px 2px}.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.stats span{border:1px solid #3a3a3f;background:#17181c;border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:700;color:#e8e2cf}.stats b{color:var(--gold2);font-family:Cairo}
+  .hero img.logo{width:88px;height:88px;object-fit:cover;border-radius:20px;border:1px solid #3a3a3f;flex:none}
+  .hero .txt{flex:1;min-width:260px}
+  .hero h1{margin:0 0 6px;font-size:clamp(26px,5vw,42px);font-weight:900;line-height:1.3}
+  .hero h1 .gold{color:var(--gold2)}
+  .hero p{margin:0;color:#cfd3da;max-width:660px}
+  .badge{display:inline-flex;gap:8px;align-items:center;margin-top:14px;background:#17181c;border:1px solid #3a3a3f;border-radius:999px;padding:7px 16px;font-weight:700;font-size:14px}
+  .badge .dot{width:9px;height:9px;border-radius:50%;background:var(--gold2);flex:none}
+  /* Finder — same pattern as the key guide: hidden dropdown options */
+  .modewrap{margin-top:-18px;position:relative;z-index:2;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold2);border-radius:var(--radius);padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+  .finder{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+  .finder h2{margin:0 0 4px;font-size:22px;font-weight:900}
+  .finder .sub{color:var(--muted);margin:0 0 18px;font-size:14.5px}
+  .steps-grid{display:grid;grid-template-columns:1fr 1.2fr 1.6fr;gap:14px;align-items:start}
+  .field label{display:flex;align-items:center;gap:8px;font-family:Cairo;font-weight:800;font-size:15.5px;margin-bottom:8px}
+  .field .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--black);color:var(--gold2);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:900}
+  @media (prefers-color-scheme:dark){.field .num{background:var(--gold2);color:#111}}
+  .field select{width:100%;min-height:56px;padding:12px 14px 12px 40px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 14px center;color:var(--ink);font:inherit;font-size:16px;font-weight:700;appearance:none;-webkit-appearance:none;cursor:pointer}
+  [dir="ltr"] .field select{padding:12px 40px 12px 14px;background-position:right 14px center}
+  .field select:focus{outline:2px solid var(--gold2);border-color:transparent}
+  .field select:disabled{opacity:.5;cursor:not-allowed}
+  .field select.filled{border-color:var(--gold2)}
+  .fhint{color:var(--muted);font-size:12.5px;margin:7px 2px 0;line-height:1.6}
+  .pathline{margin:18px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:700;font-size:14.5px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .pathline .sep{color:var(--gold);font-weight:900}
+  .pathline .pending{color:var(--muted);font-weight:600}
+  .okbtn{width:100%;margin-top:14px;border:none;border-radius:14px;min-height:60px;background:var(--gold2);color:#111;font:inherit;font-family:Cairo;font-size:20px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 20px}
+  .okbtn:disabled{background:var(--surface2);color:var(--muted);cursor:not-allowed}
+  .hint{color:var(--muted);font-size:14px;font-weight:600;margin:12px 2px 0}
+  .hint.warn{color:var(--warn);font-weight:800}
+  section{padding:22px 0 6px}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:0;list-style:none}
+  .steps li{flex:1;min-width:100px;text-align:center;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:9px 6px;font-weight:700;font-size:14px;color:var(--muted)}
+  .steps li.on{background:var(--black);color:#fff;border-color:var(--gold2)}
+  .steps li b{display:block;font-family:Cairo;font-size:18px;line-height:1.2}
+  .summary{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--black);color:#fff;border-radius:14px;padding:14px 18px;margin-bottom:16px}
+  .summary b{font-family:Cairo;font-size:18px}.summary .gold{color:var(--gold2)}
+  .backbtn{flex:1;min-width:min(300px,100%);min-height:60px;border:2px solid var(--gold2);border-radius:14px;background:var(--black);color:#fff;font:inherit;font-family:Cairo;font-size:20px;font-weight:900;cursor:pointer;padding:12px 22px;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;width:100%}
+  @media (prefers-color-scheme:dark){.backbtn{background:var(--gold2);color:#111}}
+  .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .mod{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:0;overflow:hidden;cursor:pointer;text-align:start;font:inherit;color:var(--ink);width:100%;display:flex;flex-direction:column}
+  .mod:hover{border-color:var(--gold2);box-shadow:0 14px 34px rgba(0,0,0,.10)}
+  .mod .ph{background:#fff;border-bottom:1px solid var(--line)}
+  .mod .ph img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;padding:10px}
+  .mod .bd{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+  .mod h3{margin:0 0 2px;font-size:19px}
+  .mod p{margin:0;color:var(--muted);font-size:14.5px}
+  .mod .go{margin-top:auto;padding-top:14px;font-family:Cairo;font-weight:900;color:var(--gold);font-size:15px}
+  .detail-top{display:grid;grid-template-columns:340px 1fr;gap:22px;align-items:start}
+  .detail-top figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px}
+  .detail-top figure img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}
+  .detail-top figcaption{color:#555;font-size:12.5px;text-align:center;padding-top:8px;line-height:1.6}
+  .tag{display:inline-block;border-radius:999px;padding:2px 11px;font-size:12.5px;font-weight:800;margin-top:10px}
+  .tag.ok{background:var(--okbg);color:var(--ok)} .tag.check{background:var(--checkbg);color:var(--check)} .tag.warn{background:var(--warnbg);color:var(--warn)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .detail h2{margin:0 0 4px;font-size:26px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .box{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .box h3{margin:0 0 8px;font-size:16px}
+  .box ul{margin:0;padding-inline-start:20px}
+  .ops{list-style:none;padding:0;margin:0}
+  .ops li{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
+  .ops li:last-child{border-bottom:0}
+  .ops .tick{color:var(--ok);font-weight:900;flex:none}
+  .warnbox{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:14px 18px;margin-top:14px;font-weight:600}
+  .note{color:var(--muted);font-size:14px}
+  footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
+  footer a{color:var(--gold);font-weight:700}
+  .hidden{display:none!important}
+  .modebtns{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .serialbox{background:var(--black);color:#fff;border:2px solid var(--gold2);border-radius:14px;padding:16px 18px;margin-top:14px}
+  .serialbox h3{margin:0 0 6px;font-size:18px;color:var(--gold2)}
+  .serialbox p{margin:6px 0;color:#e8e2cf;font-size:14.5px}
+  .pnchips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .pnchip{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed;background:#17181c;border:1px solid var(--gold2);color:#fff;border-radius:10px;padding:8px 14px;font-size:16px;font-weight:700;cursor:pointer;min-height:44px}
+  .pnchip:active{background:var(--gold2);color:#111}
+  .serialbox ol{margin:8px 0 0;padding-inline-start:20px;color:#e8e2cf;font-size:14.5px}
+  .mod .pnline{margin-top:8px;font-weight:800;color:var(--gold);font-size:13.5px}
+  .mod .pnline code{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed}
+  .mod .ph{position:relative}
+  .phlabel{position:absolute;bottom:10px;inset-inline-start:10px;background:rgba(10,10,12,.88);color:var(--gold2);border:1px solid var(--gold2);border-radius:999px;padding:3px 12px;font-family:Cairo;font-weight:800;font-size:12.5px;line-height:1.5}
+  .mod .carline{margin-top:8px;font-weight:800;color:var(--ink);font-size:13.5px}
+  .modebtn{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:16px 14px;font:inherit;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:96px;justify-content:center}
+  .modebtn svg{width:34px;height:34px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .modebtn b{font-family:Cairo;font-size:21px;font-weight:900;line-height:1.3}
+  .modebtn span{color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.5}
+  .modebtn.on{background:var(--black);color:#fff;border-color:var(--gold2)}
+  .modebtn.on span{color:#cfd3da}.modebtn.on svg{stroke:var(--gold2)}
+  .verdict{border-radius:14px;padding:14px 18px;margin-bottom:14px;font-weight:800;font-family:Cairo;font-size:17px;line-height:1.7}
+  .verdict.ok{background:var(--okbg);color:var(--ok)} .verdict.check{background:var(--warnbg);color:var(--warn)} .verdict.all{background:var(--checkbg);color:var(--check)}
+  .tricks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .trick{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .trick h3{margin:0 0 6px;font-size:17px}.trick p{margin:0;color:var(--muted);font-size:14.5px}
+  .trick ol{margin:8px 0 0;padding-inline-start:20px;font-size:14.5px}
+  .flow{background:var(--black);border-radius:14px;padding:16px;margin-top:14px;overflow:hidden}
+  .flow svg{width:100%;height:auto;display:block}
+  @media(max-width:760px){.tricks{grid-template-columns:1fr}}
+  @media(max-width:680px){.modewrap{padding:12px}.modebtns{grid-template-columns:1fr 1fr;gap:8px}.modebtns .modebtn:last-child{grid-column:span 2}.modebtn b{font-size:17px}.modebtn span{font-size:12.5px}.modebtn{min-height:96px;padding:12px 8px}.modebtn svg{width:28px;height:28px}}
+  /* Responsive: automatic layout switching by screen size, like the key guide.
+     Desktop: multi-column selector row + module grid. Phone: single-column stack. */
+  @media(max-width:1080px){.steps-grid{grid-template-columns:1fr 1fr}.field.modelfield{grid-column:span 2}}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  @media(max-width:680px){
+    .wrap{padding:0 12px}
+    .langbar{justify-content:center}
+    .langseg button{padding:8px 26px;font-size:16px}
+    .hero-in{grid-template-columns:1fr;text-align:center;padding:14px 0 36px;gap:18px}
+    .hero-brand{flex-direction:column;gap:12px}
+    .hero img.logo{width:76px;height:76px;border-radius:18px}
+    .stats{justify-content:center}
+    .device{max-width:520px;margin-inline:auto;width:100%}
+    .detail-top{grid-template-columns:1fr}
+    .hero .txt{min-width:0;width:100%}
+    .hero p{margin-inline:auto;font-size:15.5px}
+    .badge{justify-content:center;max-width:100%;line-height:1.6}
+    .finder{padding:18px 16px;margin-top:12px}
+    .steps-grid{grid-template-columns:1fr;gap:18px}
+    .field.modelfield{grid-column:auto}
+    .field label{font-size:16.5px;margin-bottom:9px}
+    .field select{min-height:60px;font-size:17px}
+    .fhint{font-size:13px}
+    .pathline{font-size:14.5px;padding:12px 14px}
+    .okbtn{min-height:64px;font-size:21px}
+    .hint{font-size:14px}
+    .mods{grid-template-columns:1fr}
+    .mod .bd{padding:14px 16px 16px}
+    .backbtn{min-height:64px;font-size:21px}
+    .card{padding:16px}
+    .detail h2{font-size:22px}
+    .steps li{min-width:0;font-size:13px}
+  }
+  @media(min-width:681px) and (max-width:1080px){.field select{min-height:60px}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="langbar"><div class="langseg" role="group" aria-label="Language / اللغة">
+    <button type="button" id="langAr" class="on" aria-pressed="true">العربية</button>
+    <button type="button" id="langEn" aria-pressed="false">English</button>
+  </div></div>
+  <div class="hero-in">
+    <div class="txt">
+      <div class="hero-brand">
+        <img class="logo" id="logo" src="assets/multi-prog/logo.jpg" alt="شعار أوتو سودان">
+        <h1 id="heroTitle"></h1>
+      </div>
+      <p id="heroText" style="margin-top:14px"></p>
+      <span class="badge"><span class="dot"></span><span id="heroBadge"></span></span>
+      <div class="stats" id="heroStats"></div>
+    </div>
+    <figure class="device">
+      <img src="assets/multi-prog/device-multiprog.jpg" alt="جهاز Xhorse Multi-Prog" width="1000" height="667">
+      <figcaption id="deviceCap"></figcaption>
+    </figure>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="modewrap" id="modeWrap">
+    <div class="modebtns" role="group" aria-label="All / IMMO / SRS">
+      <button type="button" class="modebtn on" id="modeAllBtn" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+        <b id="modeAllT"></b><span id="modeAllS"></span></button>
+      <button type="button" class="modebtn" id="modeImmo" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5 20 3M16 7l3 3M13.5 9.5l2.5 2.5"/></svg>
+        <b id="modeImmoT"></b><span id="modeImmoS"></span></button>
+      <button type="button" class="modebtn" id="modeDash" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M4 16a8.5 8.5 0 1 1 16 0"/><path d="M12 15 16.5 8.5"/><circle cx="12" cy="15" r="1.6"/><path d="M4.5 19.5h15"/></svg>
+        <b id="modeDashT"></b><span id="modeDashS"></span></button>
+      <button type="button" class="modebtn" id="modeSrs" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v5.3M12 15.2v5.3M3.5 12h5.3M15.2 12h5.3"/></svg>
+        <b id="modeSrsT"></b><span id="modeSrsS"></span></button>
+      <button type="button" class="modebtn" id="modeHybrid" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+        <b id="modeHybridT"></b><span id="modeHybridS"></span></button>
+    </div>
+  </div>
+
+  <div class="finder" id="step1">
+    <div class="steps-grid">
+      <div class="field">
+        <label for="year"><span id="lblYear"></span></label>
+        <select id="year"></select>
+      </div>
+      <div class="field">
+        <label for="brand"><span id="lblBrand"></span></label>
+        <select id="brand"></select>
+      </div>
+      <div class="field modelfield">
+        <label for="model"><span id="lblModel"></span></label>
+        <select id="model"></select><p class="fhint" id="modelHint"></p>
+      </div>
+    </div>
+    <button class="okbtn" id="go" disabled></button>
+    <p class="hint" id="selHint" aria-live="polite"></p>
+  </div>
+
+  <section id="step2" class="hidden">
+    <button class="backbtn" id="back1"></button>
+    <div class="summary"><b id="sumCar"></b></div>
+    <div class="verdict hidden" id="verdict"></div>
+    <p class="note" id="modNote"></p>
+    <div class="mods" id="mods"></div>
+  </section>
+
+  <section id="step3" class="hidden">
+    <button class="backbtn" id="back2"></button>
+    <div class="summary"><b id="sumCar2"></b><span class="gold">←</span><b id="sumMod"></b></div>
+    <div class="card detail" id="detail"></div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2 style="margin-top:0" id="tricksTitle"></h2>
+      <p class="note" id="tricksSub" style="margin:0"></p>
+      <div class="flow" id="flowDiagram" aria-hidden="true"></div>
+      <div class="tricks" id="tricks"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2 style="margin-top:0" id="beforeTitle"></h2>
+      <ul style="margin:0;padding-inline-start:20px" id="beforeList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p id="footNote"></p>
+  <p id="footSrc"></p>
+  <p id="footBrand"></p>
+</div></footer>
+
+<script>
+var DATA = {
+bmw:{ar:"BMW",en:"بي إم دبليو",models:[["الفئة الأولى F20", 2011, 2019],["الفئة الأولى F40", 2019, 2026],["الفئة الثانية F22 / F45", 2014, 2026],["الفئة الثالثة E90", 2005, 2012],["الفئة الثالثة F30", 2012, 2019],["الفئة الثالثة G20", 2019, 2026],["الفئة الرابعة F32 / G22", 2013, 2026],["الفئة الخامسة E60", 2003, 2010],["الفئة الخامسة F10", 2010, 2017],["الفئة الخامسة G30", 2017, 2023],["الفئة الخامسة G60", 2023, 2026],["الفئة السادسة F06 / F12", 2011, 2018],["الفئة السابعة F01", 2008, 2015],["الفئة السابعة G11 / G12", 2015, 2022],["الفئة السابعة G70", 2022, 2026],["الفئة الثامنة G14 / G15", 2018, 2026],["Z4 E89 / G29", 2009, 2026],["X1 E84", 2009, 2015],["X1 F48 / U11", 2015, 2026],["X2 F39 / U10", 2017, 2026],["X3 F25", 2010, 2017],["X3 G01 / G45", 2017, 2026],["X4 F26 / G02", 2014, 2026],["X5 E70", 2006, 2013],["X5 F15", 2013, 2018],["X5 G05", 2018, 2026],["X6 F16 / G06", 2014, 2026],["X7 G07", 2019, 2026],["i3", 2013, 2022],["i4 / i5 / i7", 2021, 2026],["iX", 2021, 2026],["MINI Cooper", 2007, 2026],["MINI Countryman", 2010, 2026]],
+mods:[
+{id:"cas",ic:"🔑",name:"CAS — وحدة المفتاح",desc:"CAS1 / CAS2 / CAS3 / CAS3+ / CAS4 / CAS4+",y:[2004,2017],lvl:"ok",types:["CAS1 وCAS2 (E65/E60 القديمة)","CAS3 / CAS3+ (E90، E60، E70...)","CAS4 / CAS4+ (F10، F01، F25...)"],method:"Bench بأدابتر بدون لحام (CAS3/CAS4 Adapter) أو توصيل مباشر على البوردة حسب النوع",ops:["قراءة وكتابة بيانات الإيموبلايزر (D-Flash / P-Flash)","استخراج بيانات المفتاح الأصلي لبرمجة مفتاح جديد","إصلاح بيانات CAS التالفة واستعادتها من نسخة احتياطية","تعديل Key ID وعمليات ELV المرتبطة","نسخ (Clone) وحدة CAS إلى وحدة أخرى مطابقة"],need:"أدابتر CAS3/CAS4 بدون لحام (اختياري لكنه الأسهل والأأمن)",warn:"في CAS4+ انتبه لحالة التشفير — اقرأ النسخة الأصلية واحفظها قبل أي كتابة."},
+{id:"fem",ic:"🛡️",name:"FEM / BDC",desc:"وحدة البودي والإيموبلايزر في موديلات F وG",y:[2011,2026],lvl:"ok",types:["FEM (F20، F30، F32...)","BDC (F15، F25، G-Series...)"],method:"Bench بأدابتر بدون لحام أو توصيل على البوردة",ops:["قراءة وكتابة بيانات FEM/BDC (D-Flash / P-Flash)","استخراج بيانات الإيموبلايزر لبرمجة المفاتيح","استعادة البيانات عند تلف الوحدة من نسخة احتياطية","نسخ الوحدة (Clone) إلى وحدة بديلة"],need:"أدابتر FEM/BDC بدون لحام",warn:"برمجة المفتاح نفسه بتتم بأداة مفاتيح (مثل Key Tool Max Pro) بعد استخراج البيانات."},
+{id:"frm",ic:"💡",name:"FRM — وحدة الإضاءة والبودي",desc:"Footwell Module في موديلات E وF",y:[2006,2018],lvl:"ok",types:["FRM2 / FRM3 (E90، E60، E70، F10...)"],method:"Bench — قراءة MCU (Motorola 9S12) بأدابتر FRM بدون لحام أو توصيل مباشر",ops:["قراءة وكتابة D-Flash / P-Flash لمعالج FRM","إصلاح FRM الميت (اللي بيتلف بعد فصل البطارية) باستعادة البيانات","نسخ بيانات FRM الأصلي إلى وحدة مستعملة بديلة","حفظ نسخة احتياطية قبل أي إصلاح"],need:"أدابتر FRM بدون لحام",warn:"تلف FRM الشهير بيحصل غالباً في الـ D-Flash — ما تكتب أي ملف قبل ما تحفظ قراءة الوحدة الأصلية."},
+{id:"ews",ic:"🔐",name:"EWS — الإيموبلايزر القديم",desc:"EWS2 / EWS3 / EWS4",y:[1995,2014],lvl:"ok",types:["EWS3 (E46، E39، E53...)","EWS4 (E90 المبكرة وغيرها)"],method:"Bench بأدابتر EWS4 أو توصيل على الشريحة",ops:["قراءة وكتابة بيانات EWS","استخراج بيانات المفتاح لبرمجة مفتاح جديد","نسخ الوحدة إلى بديلة"],need:"أدابتر EWS (DB15-DB25 لـ EWS4)",warn:"طابِق نوع المعالج/الشريحة داخل البرنامج قبل التوصيل."},
+{id:"ecu",ic:"🧠",name:"ECU — كمبيوتر المحرك",desc:"Bench / Boot + قراءة ISN",y:[2005,2026],lvl:"ok",types:["Continental MSD80/81/85/87، MSV80، MSV90","Bosch MEVD17 / MEV17 (N13، N20، N55، B38)","Bosch MG1 / MD1 (B48، B58) — قراءة ISN"],method:"Bench من الفيشة بدون فتح العلبة، أو Boot بفتح العلبة والتوصيل على المعالج",ops:["قراءة وكتابة ونسخ (Clone) كمبيوتر المحرك","قراءة وكتابة ISN (مع ترخيص BMW Bench ISN)","مزامنة ECU مع CAS/FEM بعد الاستبدال","حفظ نسخة كاملة (Flash + EEPROM) للاستعادة","معالجة بيانات MED17/EDC17 وتصحيح Checksum"],need:"كيبل ECU + توصيلات Bench حسب مخطط البرنامج",warn:"تأكد من رقم الـ ECU بالضبط في قائمة البرنامج — عائلة واحدة فيها نسخ مختلفة."},
+{id:"tcu",ic:"⚙️",name:"TCU — كمبيوتر القير",desc:"BMW DKG (Getrag)",y:[2008,2020],lvl:"check",types:["DKG 436 (E90 M3، F10، F80...)"],method:"Bench",ops:["قراءة وكتابة ونسخ وحدة DKG","حفظ نسخة احتياطية قبل الاستبدال"],need:"توصيلات Bench حسب المخطط",warn:"تأكد من وجود نوع القير بتاعك في قائمة البرنامج قبل فك الوحدة."},
+{id:"dash",ic:"🎛️",name:"العدادات (Instrument Cluster)",desc:"قراءة وكتابة بيانات العداد",y:[2005,2026],lvl:"check",types:["عدادات بشريحة EEPROM 35080 / D80","عدادات E وF-Series حسب النوع"],method:"Bench — أدابتر D80/35080 أو قراءة الشريحة مباشرة",ops:["قراءة وكتابة بيانات العداد (EEPROM)","إصلاح بيانات عداد تالف واستعادتها","نقل بيانات العداد الأصلي عند استبدال العداد (معايرة قانونية عند التبديل)"],need:"أدابتر 35080/D80",warn:"أي تعديل على قراءة الكيلومترات لازم يكون لسبب قانوني موثّق (استبدال عداد) — غير كده ممنوع."}
+]},
+mercedes:{ar:"Mercedes-Benz",en:"مرسيدس",models:[["A-Class W176 / W177", 2012, 2026],["B-Class W246 / W247", 2011, 2026],["C-Class W204", 2007, 2014],["C-Class W205", 2014, 2021],["C-Class W206", 2021, 2026],["CLA C117 / C118", 2013, 2026],["CLS C218 / C257", 2011, 2023],["E-Class W212", 2009, 2016],["E-Class W213", 2016, 2023],["E-Class W214", 2023, 2026],["S-Class W221", 2005, 2013],["S-Class W222", 2013, 2020],["S-Class W223", 2020, 2026],["GLA X156 / H247", 2013, 2026],["GLB X247", 2019, 2026],["GLC X253 / X254", 2015, 2026],["ML / GLE W166", 2011, 2019],["GLE V167", 2019, 2026],["GL / GLS X166 / X167", 2012, 2026],["G-Class W463", 2000, 2026],["SLK / SLC R172", 2011, 2020],["SL R231 / R232", 2012, 2026],["AMG GT C190 / C192", 2015, 2026],["V-Class / Vito W447", 2014, 2026],["Sprinter", 2006, 2026],["EQC / EQE / EQS", 2019, 2026]],
+mods:[
+{id:"ezs",ic:"🔑",name:"EZS / EIS — وحدة المفتاح",desc:"Electronic Ignition Switch",y:[2000,2020],lvl:"ok",types:["EZS بأنواعها حسب الموديل والسنة"],method:"Bench بأدابتر بدون لحام أو توصيل على البوردة",ops:["قراءة وكتابة بيانات EZS","استخراج بيانات الإيموبلايزر لبرمجة المفاتيح","نسخ الوحدة إلى بديلة"],need:"أدابتر Mercedes EZS",warn:"برمجة المفتاح نفسه بأداة مفاتيح بعد استخراج البيانات."},
+{id:"ecu",ic:"🧠",name:"ECU — كمبيوتر المحرك",desc:"SIM271 / MED17 / EDC17",y:[2008,2026],lvl:"ok",types:["Continental SIM271 DE / KE","Bosch MED17.7 وEDC17CP"],method:"Bench أو Boot حسب النوع",ops:["قراءة وكتابة ونسخ كمبيوتر المحرك","حفظ نسخة كاملة للاستعادة","معالجة بيانات MED17/EDC17 وChecksum"],need:"كيبل ECU + مخطط توصيل البرنامج",warn:"طابِق رقم الـ ECU في القائمة قبل الفك."},
+{id:"tcu",ic:"⚙️",name:"TCU — كمبيوتر القير VGS",desc:"7G-Tronic VGS / VGS2 / VGS3",y:[2005,2020],lvl:"ok",types:["VGS (NAG2) بأنواعه"],method:"Bench",ops:["قراءة وكتابة ونسخ وحدة VGS","نقل البيانات لوحدة بديلة عند الاستبدال"],need:"توصيلات Bench",warn:"تأكد من نسخة VGS بالضبط داخل البرنامج."},
+{id:"elv",ic:"🔒",name:"ELV / ESL — قفل الدركسون",desc:"Electronic Steering Lock",y:[2007,2020],lvl:"check",types:["ELV لموديلات W204/W212 وغيرها"],method:"Bench",ops:["قراءة وكتابة بيانات ELV","عمليات مرتبطة ببيانات EZS والمفتاح"],need:"أدابتر/توصيلات حسب النوع",warn:"تحقق من الدعم برقم الوحدة داخل البرنامج."},
+{id:"dash",ic:"🎛️",name:"العدادات",desc:"قراءة وكتابة بيانات العداد",y:[2006,2026],lvl:"check",types:["عدادات EEPROM حسب الموديل"],method:"قراءة شريحة EEPROM / MCU على الطاولة",ops:["قراءة وكتابة بيانات العداد","إصلاح/استعادة بيانات عند الاستبدال القانوني للعداد"],need:"أدابتر EEPROM",warn:"تعديل الكيلومترات لغير الاستبدال الموثّق ممنوع."}
+]},
+vw:{ar:"Volkswagen",en:"فولكس واجن",models:[["up!", 2011, 2023],["Polo", 2009, 2026],["Golf 6", 2008, 2013],["Golf 7 (MQB)", 2012, 2020],["Golf 8", 2019, 2026],["Jetta", 2011, 2026],["Bora / Sagitar", 2012, 2026],["Passat B7", 2010, 2015],["Passat B8 (MQB)", 2014, 2023],["Passat B9", 2023, 2026],["CC / Arteon", 2012, 2026],["Scirocco", 2008, 2017],["Beetle", 2011, 2019],["T-Cross", 2019, 2026],["T-Roc", 2017, 2026],["Taos / Tharu", 2018, 2026],["Tiguan", 2016, 2026],["Touareg", 2010, 2026],["Atlas / Teramont", 2017, 2026],["Touran", 2010, 2026],["Sharan", 2010, 2022],["Amarok", 2010, 2026],["Caddy", 2010, 2026],["Transporter / Caravelle", 2010, 2026],["ID.3 / ID.4 / ID.6", 2020, 2026]],
+mods:[
+{id:"mqb",ic:"🎛️",name:"عدادات MQB — NEC35xx (MQB48)",desc:"إيموبلايزر وبيانات العداد",y:[2012,2026],lvl:"ok",types:["عدادات MQB بمعالج NEC35xx","Johnson Controls 34xx / MQB 34xx","MQB-RH850 (R7F) وMQB49/5C بالأدابتر الخاص"],method:"Bench بأدابتر MQB48 بدون لحام (XDNPM3GL) أو أدابتر RH850/V850 (XDMPR8GL)",ops:["قراءة بيانات عداد MQB المشفرة (NEC35xx)","استخراج بيانات الإيموبلايزر لبرمجة المفاتيح (مع VVDI2/Key Tool Plus)","حفظ نسخة احتياطية من بيانات العداد","إصلاح/نقل البيانات عند استبدال العداد"],need:"ترخيص MQB48 (مرفق مع النسخة العالمية) + أدابتر MQB48 بدون لحام",warn:"وظيفة MQB48 تحتاج ربط الجهاز بحساب Xhorse نفسه مع VVDI2 Full أو Key Tool Plus."},
+{id:"ecu",ic:"🧠",name:"ECU — كمبيوتر المحرك",desc:"MED17 / EDC17 / SIMOS / MG1",y:[2008,2026],lvl:"ok",types:["Bosch MED17 وEDC17 (منها EDC17C64)","Continental SIMOS PCR2.1 / SIMOS8.x","Bosch MG1 / MD1 لبعض الموديلات الحديثة"],method:"Bench أو Boot",ops:["قراءة وكتابة ونسخ كمبيوتر المحرك","معالجة بيانات MED17/EDC17: Checksum وIMMO OFF (حيث مدعوم)","حفظ نسخة كاملة للاستعادة"],need:"كيبل ECU + مخطط البرنامج",warn:"طابِق رقم الـ ECU بالضبط — نفس العائلة فيها نسخ كتيرة."},
+{id:"tcu",ic:"⚙️",name:"TCU — كمبيوتر القير DSG",desc:"DQ200 / DQ250 / VL381",y:[2008,2026],lvl:"ok",types:["DQ200 (7 سرعات جاف)","DQ250 (6 سرعات)","VL381 وDL382 لبعض الموديلات"],method:"Bench",ops:["قراءة وكتابة ونسخ وحدة القير","نقل البيانات لوحدة بديلة"],need:"توصيلات Bench",warn:"تأكد من نوع القير في قائمة البرنامج قبل الفك."},
+{id:"eeprom",ic:"💾",name:"EEPROM / MCU عام",desc:"شرائح 24C / 93C / 95xxx ومعالجات",y:[2000,2026],lvl:"ok",types:["EEPROM: 24Cxx، 93Cxx، 95xxx، 25xxx","MCU: Renesas، Motorola، NXP، Infineon"],method:"أدابتر شرائح أو توصيل مباشر",ops:["قراءة وكتابة شرائح الذاكرة","نسخ بيانات وحدات مختلفة (BCM، عدادات قديمة، SRS...)","برمجة دفعات في Expert Mode"],need:"أدابترات EEPROM/FLASH (VH29 وغيرها)",warn:"اعرف رقم الشريحة بالضبط واختاره في البرنامج قبل التوصيل."}
+]},
+audi:{ar:"Audi",en:"أودي",models:[["A1", 2010, 2026],["A3 8P", 2003, 2013],["A3 8V (MQB)", 2012, 2020],["A3 8Y", 2020, 2026],["A4 B8", 2007, 2015],["A4 B9", 2015, 2026],["A5 B8 / B9", 2007, 2026],["A6 C7", 2011, 2018],["A6 C8", 2018, 2026],["A7 C7 / C8", 2010, 2026],["A8 D4 / D5", 2009, 2026],["Q2", 2016, 2026],["Q3", 2011, 2026],["Q5", 2008, 2026],["Q7", 2015, 2026],["Q8", 2018, 2026],["TT", 2006, 2023],["R8", 2007, 2024],["e-tron / Q4 e-tron", 2019, 2026]],
+mods:[
+{id:"bcm2",ic:"🛡️",name:"BCM2 — وحدة البودي والإيموبلايزر",desc:"Audi BCM2",y:[2008,2020],lvl:"ok",types:["BCM2 (A4/A5/Q5/A6/A7/A8)"],method:"Bench بأدابتر بدون لحام أو توصيل على البوردة",ops:["قراءة وكتابة بيانات BCM2","استخراج بيانات الإيموبلايزر لبرمجة المفاتيح","نسخ الوحدة إلى بديلة"],need:"أدابتر BCM2",warn:"برمجة المفتاح بأداة مفاتيح بعد استخراج البيانات."},
+{id:"mqb",ic:"🎛️",name:"عدادات MQB (A3 وغيرها)",desc:"NEC35xx / MQB48",y:[2012,2026],lvl:"ok",types:["عدادات MQB بمعالج NEC35xx","MQB-RH850 بالأدابتر الخاص"],method:"أدابتر MQB48 / RH850 بدون لحام",ops:["قراءة بيانات العداد المشفرة","استخراج بيانات الإيموبلايزر للمفاتيح","نسخة احتياطية وإصلاح عند الاستبدال"],need:"ترخيص MQB48 + الأدابتر",warn:"تحتاج ربط الحساب مع VVDI2 Full / Key Tool Plus لوظيفة MQB48."},
+{id:"ecu",ic:"🧠",name:"ECU — كمبيوتر المحرك",desc:"MED17 / EDC17 / SIMOS / MG1",y:[2008,2026],lvl:"ok",types:["Bosch MED17 / EDC17","Continental SIMOS","Bosch MG1/MD1 حديث"],method:"Bench أو Boot",ops:["قراءة وكتابة ونسخ ECU","معالجة MED17/EDC17 وChecksum","نسخة كاملة للاستعادة"],need:"كيبل ECU",warn:"طابِق الرقم في القائمة."},
+{id:"tcu",ic:"⚙️",name:"TCU — كمبيوتر القير",desc:"DQ250 / DL501 / VL381 / DL382",y:[2008,2026],lvl:"ok",types:["DL501 (S-tronic 7)","DQ250، VL381، DL382"],method:"Bench",ops:["قراءة وكتابة ونسخ وحدة القير","نقل البيانات لبديلة"],need:"توصيلات Bench",warn:"تأكد من النوع في البرنامج."}
+]},
+skoda:{ar:"Skoda / Seat",en:"سكودا / سيات",models:[["Fabia", 2014, 2026],["Scala", 2019, 2026],["Rapid", 2012, 2019],["Octavia A7 (MQB)", 2013, 2020],["Octavia A8", 2019, 2026],["Superb B8", 2015, 2026],["Kamiq", 2019, 2026],["Karoq", 2017, 2026],["Kodiaq", 2016, 2026],["Yeti", 2009, 2017],["Enyaq", 2020, 2026],["Seat Ibiza", 2008, 2026],["Seat Leon (MQB)", 2012, 2026],["Seat Arona", 2017, 2026],["Seat Ateca", 2016, 2026],["Seat Tarraco", 2018, 2026],["Cupra Formentor", 2020, 2026]],
+mods:[
+{id:"mqb",ic:"🎛️",name:"عدادات MQB — NEC35xx",desc:"MQB48",y:[2012,2026],lvl:"ok",types:["عدادات MQB NEC35xx","MQB-RH850 بالأدابتر"],method:"أدابتر MQB48 بدون لحام",ops:["قراءة بيانات العداد المشفرة","استخراج بيانات الإيموبلايزر للمفاتيح","نسخة احتياطية"],need:"ترخيص MQB48 + أدابتر",warn:"ربط الحساب مع VVDI2/Key Tool Plus مطلوب لوظيفة MQB48."},
+{id:"ecu",ic:"🧠",name:"ECU — كمبيوتر المحرك",desc:"MED17 / EDC17 / SIMOS",y:[2008,2026],lvl:"ok",types:["Bosch MED17/EDC17","Continental SIMOS"],method:"Bench أو Boot",ops:["قراءة وكتابة ونسخ ECU","معالجة بيانات وChecksum"],need:"كيبل ECU",warn:"طابِق الرقم في القائمة."},
+{id:"tcu",ic:"⚙️",name:"TCU — DSG",desc:"DQ200 / DQ250",y:[2008,2026],lvl:"ok",types:["DQ200","DQ250"],method:"Bench",ops:["قراءة وكتابة ونسخ وحدة القير"],need:"توصيلات Bench",warn:"تأكد من النوع في البرنامج."}
+]},
+porsche:{ar:"Porsche",en:"بورش",models:[["718 Boxster / Cayman", 2012, 2026],["911", 2011, 2026],["Panamera", 2009, 2026],["Cayenne", 2010, 2026],["Macan", 2014, 2026],["Taycan", 2019, 2026]],
+mods:[
+{id:"bcm",ic:"🛡️",name:"BCM — وحدة الإيموبلايزر",desc:"Porsche BCM",y:[2010,2026],lvl:"ok",types:["BCM بورش حسب الموديل"],method:"Bench بأدابتر Porsche BCM",ops:["قراءة وكتابة بيانات BCM","استخراج بيانات الإيموبلايزر للمفاتيح","نسخ الوحدة"],need:"أدابتر Porsche BCM",warn:"تحقق برقم الوحدة داخل البرنامج."},
+{id:"tcu",ic:"⚙️",name:"TCU — PDK DL501",desc:"قير PDK",y:[2008,2026],lvl:"ok",types:["DL501"],method:"Bench",ops:["قراءة وكتابة ونسخ وحدة القير"],need:"توصيلات Bench",warn:"تأكد من النوع في القائمة."},
+{id:"ecu",ic:"🧠",name:"ECU — كمبيوتر المحرك",desc:"حسب النوع في القائمة",y:[2009,2026],lvl:"check",types:["Bosch / Siemens حسب الموديل"],method:"Bench أو Boot",ops:["قراءة وكتابة ونسخ (حيث مدعوم)"],need:"كيبل ECU",warn:"الدعم بيختلف حسب رقم الـ ECU — تحقق داخل البرنامج أولاً."}
+]},
+landrover:{ar:"Land Rover",en:"لاند روفر",models:[["Defender", 2019, 2026],["Discovery", 2016, 2026],["Discovery Sport", 2014, 2026],["Freelander 2", 2006, 2014],["Range Rover", 2012, 2026],["Range Rover Sport", 2013, 2026],["Range Rover Velar", 2017, 2026],["Evoque", 2011, 2026],["Jaguar XE / XF", 2015, 2024],["Jaguar F-Pace / E-Pace", 2016, 2026],["Jaguar F-Type", 2013, 2024]],
+mods:[
+{id:"rfa",ic:"🔑",name:"RFA / KVM — وحدة المفتاح",desc:"Remote Function Actuator",y:[2010,2026],lvl:"ok",types:["RFA / KVM لاند روفر وجاكوار"],method:"Bench بأدابتر Land Rover KVM",ops:["قراءة وكتابة بيانات RFA/KVM","استخراج بيانات الإيموبلايزر للمفاتيح","نسخ الوحدة"],need:"أدابتر Land Rover KVM",warn:"تحقق برقم الوحدة داخل البرنامج."},
+{id:"ecu",ic:"🧠",name:"ECU / وحدات أخرى",desc:"حسب القائمة",y:[2010,2026],lvl:"check",types:["Bosch EDC17 وغيرها حسب الموديل"],method:"Bench أو Boot",ops:["قراءة وكتابة ونسخ (حيث مدعوم)"],need:"كيبل ECU",warn:"الدعم حسب رقم الوحدة بالضبط."},
+{id:"eeprom",ic:"💾",name:"EEPROM / MCU عام",desc:"شرائح ذاكرة ومعالجات",y:[2000,2026],lvl:"ok",types:["24Cxx، 93Cxx، 95xxx","Renesas / NXP / Infineon / Motorola"],method:"أدابتر شرائح",ops:["قراءة وكتابة الشرائح","نسخ بيانات الوحدات"],need:"أدابترات EEPROM",warn:"اختار رقم الشريحة الصحيح في البرنامج."}
+]},
+volvo:{ar:"Volvo",en:"فولفو",models:[["C30 / C70", 2006, 2013],["S40 / V50", 2004, 2012],["S60", 2010, 2026],["S80", 2006, 2016],["S90 / V90", 2016, 2026],["V40", 2012, 2019],["V60", 2010, 2026],["XC40", 2017, 2026],["XC60", 2008, 2026],["XC70", 2007, 2016],["XC90", 2014, 2026],["EX30 / EX90", 2023, 2026]],
+mods:[
+{id:"cem",ic:"🛡️",name:"CEM / KVM — الإيموبلايزر",desc:"Volvo CEM1 / CEM2 / KVM",y:[2007,2026],lvl:"ok",types:["CEM1 / CEM2","KVM"],method:"Bench بأدابتر Volvo CEM/KVM",ops:["قراءة وكتابة بيانات CEM/KVM","استخراج بيانات الإيموبلايزر للمفاتيح","نسخ الوحدة"],need:"أدابتر Volvo",warn:"تحقق برقم الوحدة داخل البرنامج."},
+{id:"ecu",ic:"🧠",name:"ECU — كمبيوتر المحرك",desc:"EDC17CP48 / CP22",y:[2008,2026],lvl:"ok",types:["Bosch EDC17CP48","Bosch EDC17CP22"],method:"Bench",ops:["قراءة وكتابة ونسخ ECU","نسخة كاملة للاستعادة"],need:"كيبل ECU",warn:"طابِق الرقم في القائمة."}
+]},
+hyundai:{ar:"Hyundai",en:"هيونداي",models:[["i10 / Grand i10", 2007, 2026],["i20", 2008, 2026],["i30", 2007, 2026],["i40", 2011, 2019],["Accent", 2000, 2026],["Elantra / Avante", 2000, 2026],["Sonata", 2000, 2026],["Azera / Grandeur", 2005, 2026],["Genesis Sedan / G80", 2008, 2020],["Veloster", 2011, 2022],["Coupe / Tiburon", 2002, 2008],["Getz", 2002, 2011],["Matrix", 2001, 2010],["Creta", 2014, 2026],["Kona", 2017, 2026],["Venue", 2019, 2026],["Bayon", 2021, 2026],["Tucson / ix35", 2004, 2026],["Santa Fe", 2000, 2026],["Palisade", 2018, 2026],["Terracan", 2001, 2007],["Veracruz / ix55", 2006, 2012],["Staria", 2021, 2026],["H1 / Starex", 2007, 2021],["H100 / Porter", 2004, 2026],["Ioniq Hybrid", 2016, 2022],["Ioniq 5 / Ioniq 6", 2021, 2026],["Nexo", 2018, 2026]],
+mods:[
+{id:"dash",ic:"🎛️",name:"العدادات",desc:"قراءة وكتابة بيانات العداد",y:[2006,2026],lvl:"ok",types:["عدادات هيونداي المدعومة (منها Sonata بأدابتر خاص)","عدادات MB91F بالأدابتر"],method:"Bench بأدابتر عدادات أو قراءة MCU/EEPROM",ops:["قراءة وكتابة بيانات العداد","إصلاح/استعادة البيانات عند استبدال العداد","نسخة احتياطية من بيانات العداد المشفرة"],need:"أدابتر عدادات هيونداي / MB91F حسب النوع",warn:"تعديل الكيلومترات لغير الاستبدال الموثّق ممنوع."},
+{id:"ecu",ic:"🧠",name:"ECU — كمبيوتر المحرك",desc:"ME17.9.11 / EDC17C53 / Delphi",y:[2008,2026],lvl:"ok",types:["Bosch ME17.9.11 / MEG17.9.12","Bosch EDC17C53 (ديزل)","Delphi MT86 وDCM6.2AP (Boot)"],method:"Bench أو Boot حسب النوع",ops:["قراءة وكتابة ونسخ ECU","نسخة كاملة للاستعادة","معالجة بيانات حيث مدعوم"],need:"كيبل ECU",warn:"طابِق رقم الـ ECU في القائمة قبل الفك."},
+{id:"eeprom",ic:"💾",name:"EEPROM / MCU — BCM وإيموبلايزر",desc:"شرائح ذاكرة الوحدات",y:[2005,2026],lvl:"check",types:["24Cxx، 93Cxx، 95xxx","معالجات Renesas/NXP"],method:"أدابتر شرائح أو توصيل على البوردة",ops:["قراءة وكتابة بيانات BCM/الإيموبلايزر (حيث مدعوم)","نسخ بيانات الوحدات"],need:"أدابترات EEPROM",warn:"الدعم حسب رقم الشريحة/الوحدة داخل البرنامج."}
+]},
+kia:{ar:"Kia",en:"كيا",models:[["Picanto / Morning", 2004, 2026],["Rio", 2005, 2023],["Pegas / Soluto", 2017, 2026],["Cerato / K3 / Forte", 2008, 2026],["Optima / K5", 2010, 2026],["Cadenza / K7 / K8", 2010, 2026],["K9 / K900", 2012, 2026],["Stinger", 2017, 2023],["Ceed / Proceed / XCeed", 2012, 2026],["Soul", 2008, 2026],["Seltos", 2019, 2026],["Sportage", 2004, 2026],["Sorento", 2002, 2026],["Mohave / Borrego", 2008, 2024],["Telluride", 2019, 2026],["Carens / Rondo", 2006, 2026],["Carnival / Sedona", 2006, 2026],["Niro", 2016, 2026],["EV6 / EV9", 2021, 2026],["Bongo / K2700", 2005, 2026]],
+mods:[
+{id:"dash",ic:"🎛️",name:"العدادات",desc:"قراءة وكتابة بيانات العداد",y:[2006,2026],lvl:"ok",types:["عدادات كيا المدعومة (K3 وK5 بأدابترات خاصة)","عدادات MB91F"],method:"Bench بأدابتر عدادات أو قراءة MCU/EEPROM",ops:["قراءة وكتابة بيانات العداد","إصلاح/استعادة عند استبدال العداد","نسخة احتياطية"],need:"أدابتر عدادات Kia K3/K5 أو MB91F",warn:"تعديل الكيلومترات لغير الاستبدال الموثّق ممنوع."},
+{id:"ecu",ic:"🧠",name:"ECU — كمبيوتر المحرك",desc:"ME17.9.11 / EDC17C53 / Delphi",y:[2008,2026],lvl:"ok",types:["Bosch ME17.9.11 / MEG17.9.12","Bosch EDC17C53","Delphi MT86 / DCM6.2AP (Boot)"],method:"Bench أو Boot",ops:["قراءة وكتابة ونسخ ECU","نسخة كاملة للاستعادة"],need:"كيبل ECU",warn:"طابِق الرقم في القائمة."},
+{id:"eeprom",ic:"💾",name:"EEPROM / MCU عام",desc:"BCM وإيموبلايزر",y:[2005,2026],lvl:"check",types:["24Cxx، 93Cxx، 95xxx"],method:"أدابتر شرائح",ops:["قراءة وكتابة بيانات الوحدات (حيث مدعوم)","نسخ البيانات"],need:"أدابترات EEPROM",warn:"حسب رقم الشريحة داخل البرنامج."}
+]},
+honda:{ar:"Honda",en:"هوندا",models:[["Brio / Amaze", 2011, 2026],["Fit / Jazz", 2008, 2026],["City", 2008, 2026],["Civic", 2006, 2026],["Accord", 2008, 2026],["Legend", 2004, 2021],["Insight", 2009, 2022],["HR-V / Vezel", 2013, 2026],["WR-V", 2017, 2026],["ZR-V", 2022, 2026],["CR-V", 2012, 2026],["Passport", 2019, 2026],["Pilot", 2008, 2026],["Odyssey", 2010, 2026],["Ridgeline", 2005, 2026],["S2000", 2000, 2009],["NSX", 2016, 2022]],
+mods:[
+{id:"dash",ic:"🎛️",name:"العدادات",desc:"قراءة وكتابة بيانات العداد",y:[2006,2026],lvl:"ok",types:["عدادات هوندا المدعومة (Fit H/L بأدابترات خاصة)","عدادات MB91F"],method:"Bench بأدابتر عدادات أو قراءة MCU/EEPROM",ops:["قراءة وكتابة بيانات العداد","إصلاح/استعادة عند استبدال العداد","نسخة احتياطية"],need:"أدابتر Honda Fit-H / Fit-L أو MB91F حسب النوع",warn:"تعديل الكيلومترات لغير الاستبدال الموثّق ممنوع."},
+{id:"eeprom",ic:"💾",name:"EEPROM / MCU عام",desc:"إيموبلايزر ووحدات",y:[2005,2026],lvl:"check",types:["93Cxx، 24Cxx، 95xxx","معالجات Renesas"],method:"أدابتر شرائح",ops:["قراءة وكتابة بيانات الوحدات (حيث مدعوم)","نسخ البيانات"],need:"أدابترات EEPROM",warn:"حسب رقم الشريحة داخل البرنامج."},
+{id:"ecu",ic:"🧠",name:"ECU — كمبيوتر المحرك",desc:"تحقق داخل الجهاز",y:[2008,2026],lvl:"check",types:["حسب رقم الـ ECU في القائمة"],method:"Bench أو Boot حيث مدعوم",ops:["قراءة وكتابة (حيث مدعوم فقط)"],need:"كيبل ECU",warn:"هوندا ما في القائمة المنشورة الأساسية للـ ECU — أكّد برقم الوحدة داخل البرنامج قبل ما تفك أي حاجة."}
+]},
+nissan:{ar:"Nissan",en:"نيسان",models:[["Micra / March", 2010, 2026],["Sunny / Almera", 2011, 2026],["Tiida / Versa", 2007, 2026],["Sentra / Sylphy", 2012, 2026],["Altima", 2013, 2026],["Maxima", 2009, 2023],["Teana", 2008, 2020],["Magnite", 2020, 2026],["Kicks", 2016, 2026],["Juke", 2010, 2026],["Qashqai", 2013, 2026],["X-Trail / Rogue", 2014, 2026],["Murano", 2009, 2026],["Pathfinder", 2012, 2026],["Patrol Y62 / Y63", 2010, 2026],["Patrol Pickup", 2005, 2026],["Armada", 2016, 2026],["Navara", 2015, 2026],["Frontier / Titan", 2016, 2026],["370Z / Z", 2009, 2026],["GT-R", 2007, 2025],["Urvan / NV350", 2012, 2026]],
+mods:[
+{id:"ecu",ic:"🧠",name:"ECU — كمبيوتر المحرك",desc:"EDC17C84 (Boot) وغيرها",y:[2008,2026],lvl:"check",types:["Bosch EDC17C84 (ديزل، Boot)","وحدات نيسان أخرى حسب القائمة"],method:"Boot بفتح العلبة أو Bench حيث مدعوم",ops:["قراءة وكتابة ونسخ (حيث مدعوم)","نسخة كاملة للاستعادة"],need:"كيبل ECU",warn:"الدعم محدود حسب الرقم — تحقق داخل البرنامج أولاً."},
+{id:"eeprom",ic:"💾",name:"EEPROM / MCU — BCM وإيموبلايزر",desc:"شرائح ذاكرة الوحدات",y:[2005,2026],lvl:"check",types:["93Cxx، 24Cxx، 95xxx","معالجات Renesas/NXP"],method:"أدابتر شرائح أو توصيل على البوردة",ops:["قراءة وكتابة بيانات BCM/الإيموبلايزر (حيث مدعوم)","نسخ بيانات الوحدات والعدادات القديمة"],need:"أدابترات EEPROM",warn:"حسب رقم الشريحة/الوحدة داخل البرنامج."}
+]},
+toyota:{ar:"Toyota",en:"تويوتا",models:[["Raize", 2019, 2026],["Rush", 2017, 2026],["Yaris يارس", 2006, 2026],["Corolla كوريلا", 2008, 2026],["Corolla Cross", 2020, 2026],["Camry كامري", 2007, 2026],["Avalon", 2012, 2022],["Crown", 2012, 2026],["Prius", 2009, 2026],["C-HR", 2016, 2026],["RAV4", 2013, 2026],["Highlander / Kluger", 2013, 2026],["Fortuner", 2015, 2026],["Land Cruiser Prado", 2009, 2026],["Land Cruiser", 2008, 2026],["FJ Cruiser", 2006, 2022],["4Runner", 2009, 2026],["Sequoia", 2008, 2026],["Hilux", 2005, 2026],["Tacoma / Tundra", 2015, 2026],["Innova", 2015, 2026],["Veloz / Avanza", 2011, 2026],["Sienna", 2010, 2026],["Alphard / Vellfire", 2015, 2026],["Supra / GR86", 2019, 2026],["Hiace", 2004, 2026]],
+mods:[
+{id:"eeprom",ic:"💾",name:"EEPROM / MCU عام",desc:"عدادات وإيموبلايزر بعض الموديلات",y:[2005,2026],lvl:"check",types:["EEPROM: 93Cxx، 24Cxx، 95xxx (عدادات وإيموبلايزر)","معالجات Renesas / NXP / Motorola حيث مدعومة"],method:"أدابتر شرائح أو توصيل على البوردة بعد فك الوحدة",ops:["قراءة وكتابة شريحة العداد (إصلاح/استعادة عند الاستبدال)","قراءة وكتابة بيانات إيموبلايزر بعض الموديلات القديمة","نسخ بيانات وحدات (BCM/SRS) حيث الشريحة مدعومة"],need:"أدابترات EEPROM (VH29 وغيرها)",warn:"تويوتا ما مذكورة في قائمة ماركات Multi-Prog المنشورة الأساسية — الشغل هنا على مستوى الشريحة، فأكّد رقم الشريحة داخل البرنامج قبل الفك."},
+{id:"ecu",ic:"🧠",name:"ECU — كمبيوتر المحرك Denso",desc:"تحقق داخل الجهاز",y:[2008,2026],lvl:"warn",types:["Denso وغيرها — غير مؤكد في القائمة المنشورة"],method:"—",ops:["لا تعتمد على الدعم قبل التأكد برقم الـ ECU داخل برنامج الجهاز"],need:"—",warn:"لو الـ ECU ما ظهر في قائمة البرنامج برقمه، الجهاز ما حيقدر يقراه — شيّك أولاً قبل ما تقبل الشغل من الزبون."},
+{id:"dash",ic:"🎛️",name:"العدادات",desc:"عبر شريحة EEPROM",y:[2005,2026],lvl:"check",types:["عدادات بشريحة 93Cxx غالباً"],method:"فك العداد وقراءة الشريحة على الطاولة",ops:["قراءة وكتابة بيانات العداد","نقل البيانات عند استبدال العداد القانوني"],need:"أدابتر EEPROM",warn:"تعديل الكيلومترات لغير الاستبدال الموثّق ممنوع."}
+]},
+ford:{ar:"Ford",en:"فورد",models:[["Fiesta", 2008, 2023],["Focus", 2011, 2026],["Fusion / Mondeo", 2013, 2026],["Taurus", 2010, 2019],["Mustang", 2015, 2026],["EcoSport", 2012, 2023],["Puma", 2019, 2026],["Escape / Kuga", 2012, 2026],["Territory", 2018, 2026],["Edge", 2014, 2024],["Explorer", 2011, 2026],["Expedition", 2015, 2026],["Bronco / Bronco Sport", 2020, 2026],["Ranger", 2011, 2026],["Maverick", 2021, 2026],["F-150", 2015, 2026],["Super Duty F-250 / F-350", 2016, 2026],["Transit / Transit Custom", 2013, 2026],["Crown Victoria", 2000, 2011]],
+mods:[
+{id:"tcu",ic:"⚙️",name:"TCU — كمبيوتر القير",desc:"MPS6 / DPS6 / DC4",y:[2008,2020],lvl:"ok",types:["MPS6 (PowerShift 6)","DPS6","DC4"],method:"Bench أو Boot (DPS6/DC4)",ops:["قراءة وكتابة ونسخ وحدة القير","نقل البيانات لبديلة"],need:"توصيلات Bench/Boot",warn:"تأكد من نوع القير في القائمة."},
+{id:"ecu",ic:"🧠",name:"ECU — كمبيوتر المحرك",desc:"Continental SID وغيرها",y:[2008,2026],lvl:"check",types:["Continental SID family","وحدات فورد حسب القائمة"],method:"Bench أو Boot",ops:["قراءة وكتابة ونسخ (حيث مدعوم)"],need:"كيبل ECU",warn:"حسب رقم الـ ECU بالضبط."},
+{id:"eeprom",ic:"💾",name:"EEPROM / MCU عام",desc:"BCM وعدادات",y:[2005,2026],lvl:"check",types:["24Cxx، 93Cxx، 95xxx"],method:"أدابتر شرائح",ops:["قراءة وكتابة بيانات الوحدات (حيث مدعوم)"],need:"أدابترات EEPROM",warn:"حسب رقم الشريحة."}
+]},
+gm:{ar:"Chevrolet / GMC",en:"شفروليه / جي إم سي",models:[["Spark", 2010, 2022],["Sonic / Aveo", 2011, 2020],["Onix / Groove", 2019, 2026],["Cruze", 2009, 2019],["Malibu", 2013, 2026],["Impala", 2014, 2020],["Camaro", 2016, 2024],["Corvette", 2014, 2026],["Trax / Tracker", 2013, 2026],["Trailblazer", 2012, 2026],["Equinox", 2010, 2026],["Blazer", 2019, 2026],["Traverse", 2018, 2026],["Captiva", 2011, 2026],["Tahoe / Yukon", 2015, 2026],["Suburban / Yukon XL", 2015, 2026],["Colorado / Canyon", 2015, 2026],["Silverado / Sierra", 2014, 2026],["GMC Terrain / Acadia", 2010, 2026],["Cadillac ATS / CTS / CT5", 2013, 2026],["Cadillac Escalade", 2015, 2026],["Express / Savana Van", 2003, 2026]],
+mods:[
+{id:"ecu",ic:"🧠",name:"ECU — كمبيوتر المحرك",desc:"Delphi DCM3.7AP / MT80",y:[2008,2026],lvl:"ok",types:["Delphi DCM3.7AP (Bench)","Delphi MT80 (Boot)"],method:"Bench أو Boot حسب النوع",ops:["قراءة وكتابة ونسخ ECU","نسخة كاملة للاستعادة"],need:"كيبل ECU",warn:"طابِق الرقم في القائمة."},
+{id:"eeprom",ic:"💾",name:"EEPROM / MCU — BCM وعدادات",desc:"شرائح ذاكرة",y:[2005,2026],lvl:"check",types:["24Cxx، 93Cxx، 95xxx"],method:"أدابتر شرائح",ops:["قراءة وكتابة بيانات الوحدات (حيث مدعوم)","نسخ البيانات"],need:"أدابترات EEPROM",warn:"حسب رقم الشريحة داخل البرنامج."}
+]},
+dodge:{ar:"Dodge / Jeep",en:"دودج / جيب",models:[["Dart", 2012, 2016],["Avenger", 2007, 2014],["Charger", 2011, 2026],["Challenger", 2008, 2023],["Journey", 2008, 2020],["Durango", 2011, 2026],["Grand Caravan", 2008, 2020],["Ram 1500", 2009, 2026],["Ram 2500 / 3500", 2010, 2026],["Jeep Renegade", 2014, 2026],["Jeep Compass", 2011, 2026],["Jeep Cherokee", 2013, 2023],["Grand Cherokee", 2011, 2026],["Wrangler", 2007, 2026],["Gladiator", 2019, 2026],["Wagoneer / Grand Wagoneer", 2021, 2026],["Chrysler 300", 2011, 2023],["Chrysler Pacifica / Voyager", 2016, 2026]],
+mods:[
+{id:"tcu",ic:"⚙️",name:"TCU — كمبيوتر القير",desc:"MPS6 وبعض الأنواع",y:[2008,2020],lvl:"check",types:["MPS6 لبعض الموديلات","ZF 9HP (Bench/Boot)"],method:"Bench أو Boot",ops:["قراءة وكتابة ونسخ (حيث مدعوم)"],need:"توصيلات Bench",warn:"تأكد من نوع القير في قائمة البرنامج."},
+{id:"eeprom",ic:"💾",name:"EEPROM / MCU عام",desc:"وحدات وعدادات",y:[2005,2026],lvl:"check",types:["24Cxx، 93Cxx، 95xxx"],method:"أدابتر شرائح",ops:["قراءة وكتابة بيانات الوحدات (حيث مدعوم)"],need:"أدابترات EEPROM",warn:"حسب رقم الشريحة."},
+{id:"ecu",ic:"🧠",name:"ECU — كمبيوتر المحرك",desc:"تحقق داخل الجهاز",y:[2008,2026],lvl:"check",types:["حسب رقم الـ ECU في القائمة"],method:"Bench/Boot حيث مدعوم",ops:["قراءة وكتابة (حيث مدعوم فقط)"],need:"كيبل ECU",warn:"أكّد برقم الوحدة قبل الفك."}
+]}
+};
+/* English overlay: every module fully translated. Arabic text lives in DATA above. */
+var RW="Read, write and clone the unit", BK="Save a full original backup before any write or repair",
+EX="Extract immobilizer data for programming a new key", CL="Clone the unit to a matching replacement",
+CHIP="Check the exact chip / unit number inside the program before connecting",
+KEYTOOL="The key itself is programmed with a key tool (such as Key Tool Max Pro) after extracting the data",
+MILE="Changing the mileage reading for anything other than a documented cluster replacement is not allowed",
+MATCH="Match the exact unit number in the program list before removing anything",
+ECUCABLE="ECU cable + bench wiring from the program diagram", BENCHW="Bench wiring from the program diagram",
+EEPAD="EEPROM adapters", CLUSOPS=["Read and write cluster data","Repair / restore data when replacing the cluster","Save a backup of the cluster data"],
+EEPOPS=["Read and write memory chips","Clone data from different units (BCM, older clusters, SRS and more)","Batch programming in Expert Mode"],
+EEPTYPES=["EEPROM: 24Cxx, 93Cxx, 95xxx, 25xxx","MCU: Renesas, Motorola, NXP, Infineon"],
+GENOPS=["Read and write unit data (where supported)","Clone the data"];
+var EN={
+"bmw.cas":{n:"CAS — Key / Immobilizer Module",d:"CAS1 / CAS2 / CAS3 / CAS3+ / CAS4 / CAS4+",t:["CAS1 and CAS2 (older E65/E60)","CAS3 / CAS3+ (E90, E60, E70 and more)","CAS4 / CAS4+ (F10, F01, F25 and more)"],m:"Bench with a solder-free adapter (CAS3/CAS4 Adapter), or direct board wiring depending on type",o:["Read and write immobilizer data (D-Flash / P-Flash)","Extract original key data to program a new key","Repair damaged CAS data and restore it from a backup","Edit Key ID and related ELV operations","Clone the CAS unit to a matching replacement"],need:"Solder-free CAS3/CAS4 adapter (optional, but the easiest and safest way)",w:"On CAS4+ watch the encryption state — read and save the original before any write."},
+"bmw.fem":{n:"FEM / BDC — Body & Immobilizer",d:"Body and immobilizer module on F and G models",t:["FEM (F20, F30, F32 and more)","BDC (F15, F25, G-Series and more)"],m:"Bench with a solder-free adapter, or board wiring",o:["Read and write FEM/BDC data (D-Flash / P-Flash)",EX,"Restore data from a backup if the unit is damaged",CL],need:"Solder-free FEM/BDC adapter",w:KEYTOOL+"."},
+"bmw.frm":{n:"FRM — Footwell / Lighting Module",d:"Footwell Module on E and F models",t:["FRM2 / FRM3 (E90, E60, E70, F10 and more)"],m:"Bench — read the MCU (Motorola 9S12) with a solder-free FRM adapter or direct wiring",o:["Read and write D-Flash / P-Flash of the FRM processor","Repair a dead FRM (the one that fails after battery disconnection) by restoring its data","Clone the original FRM data to a used replacement unit","Save a backup before any repair"],need:"Solder-free FRM adapter",w:"The well-known FRM failure is usually in the D-Flash — never write any file before saving a read of the original unit."},
+"bmw.ews":{n:"EWS — Older Immobilizer",d:"EWS2 / EWS3 / EWS4",t:["EWS3 (E46, E39, E53 and more)","EWS4 (early E90 and others)"],m:"Bench with an EWS4 adapter, or wiring to the chip",o:["Read and write EWS data",EX,CL],need:"EWS adapter (DB15-DB25 for EWS4)",w:"Match the processor / chip type inside the program before connecting."},
+"bmw.ecu":{n:"ECU — Engine Computer",d:"Bench / Boot + ISN reading",t:["Continental MSD80/81/85/87, MSV80, MSV90","Bosch MEVD17 / MEV17 (N13, N20, N55, B38)","Bosch MG1 / MD1 (B48, B58) — ISN reading"],m:"Bench through the connector without opening the case, or Boot by opening the case and wiring to the processor",o:["Read, write and clone the engine computer","Read and write ISN (with the BMW Bench ISN licence)","Sync the ECU with CAS/FEM after replacement","Save a full backup (Flash + EEPROM) for recovery","Process MED17/EDC17 data and correct the checksum"],need:ECUCABLE,w:"Confirm the exact ECU number in the program list — one family has several different versions."},
+"bmw.tcu":{n:"TCU — Gearbox Computer",d:"BMW DKG (Getrag)",t:["DKG 436 (E90 M3, F10, F80 and more)"],m:"Bench",o:["Read, write and clone the DKG unit","Save a backup before replacement"],need:BENCHW,w:"Confirm your gearbox type is in the program list before removing the unit."},
+"bmw.dash":{n:"Instrument Cluster",d:"Read and write cluster data",t:["Clusters with 35080 / D80 EEPROM","E and F-Series clusters depending on type"],m:"Bench — D80/35080 adapter or read the chip directly",o:["Read and write cluster data (EEPROM)","Repair damaged cluster data and restore it","Transfer the original cluster data when replacing the cluster (legal calibration on replacement)"],need:"35080/D80 adapter",w:MILE+"."},
+"mercedes.ezs":{n:"EZS / EIS — Key Module",d:"Electronic Ignition Switch",t:["EZS types depending on model and year"],m:"Bench with a solder-free adapter, or board wiring",o:["Read and write EZS data",EX,CL],need:"Mercedes EZS adapter",w:KEYTOOL+"."},
+"mercedes.ecu":{n:"ECU — Engine Computer",d:"SIM271 / MED17 / EDC17",t:["Continental SIM271 DE / KE","Bosch MED17.7 and EDC17CP"],m:"Bench or Boot depending on type",o:["Read, write and clone the engine computer","Save a full backup for recovery","Process MED17/EDC17 data and checksum"],need:ECUCABLE,w:MATCH+"."},
+"mercedes.tcu":{n:"TCU — VGS Gearbox Computer",d:"7G-Tronic VGS / VGS2 / VGS3",t:["VGS (NAG2) types"],m:"Bench",o:["Read, write and clone the VGS unit","Transfer data to a replacement unit"],need:"Bench wiring",w:"Confirm the exact VGS version inside the program."},
+"mercedes.elv":{n:"ELV / ESL — Steering Lock",d:"Electronic Steering Lock",t:["ELV for W204/W212 and other models"],m:"Bench",o:["Read and write ELV data","Operations linked to EZS and key data"],need:"Adapter / wiring depending on type",w:"Verify support by the unit number inside the program."},
+"mercedes.dash":{n:"Instrument Cluster",d:"Read and write cluster data",t:["EEPROM clusters depending on model"],m:"Read the EEPROM / MCU chip on the bench",o:["Read and write cluster data","Repair / restore data on a legal cluster replacement"],need:"EEPROM adapter",w:MILE+"."},
+"vw.mqb":{n:"MQB Cluster — NEC35xx (MQB48)",d:"Immobilizer and cluster data",t:["MQB clusters with NEC35xx processor","Johnson Controls 34xx / MQB 34xx","MQB-RH850 (R7F) and MQB49/5C with their special adapter"],m:"Bench with the solder-free MQB48 adapter (XDNPM3GL) or the RH850/V850 adapter (XDMPR8GL)",o:["Read encrypted MQB cluster data (NEC35xx)","Extract immobilizer data for key programming (with VVDI2 / Key Tool Plus)","Save a backup of the cluster data","Repair / transfer data when replacing the cluster"],need:"MQB48 licence (included with the global version) + solder-free MQB48 adapter",w:"The MQB48 function needs the device bound to the same Xhorse account as a VVDI2 Full or Key Tool Plus."},
+"vw.ecu":{n:"ECU — Engine Computer",d:"MED17 / EDC17 / SIMOS / MG1",t:["Bosch MED17 and EDC17 (including EDC17C64)","Continental SIMOS PCR2.1 / SIMOS8.x","Bosch MG1 / MD1 for some newer models"],m:"Bench or Boot",o:["Read, write and clone the engine computer","Process MED17/EDC17 data: checksum and IMMO OFF (where supported)","Save a full backup for recovery"],need:ECUCABLE,w:"Match the exact ECU number — the same family has many versions."},
+"vw.tcu":{n:"TCU — DSG Gearbox Computer",d:"DQ200 / DQ250 / VL381",t:["DQ200 (7-speed dry)","DQ250 (6-speed)","VL381 and DL382 for some models"],m:"Bench",o:["Read, write and clone the gearbox unit","Transfer data to a replacement"],need:"Bench wiring",w:"Confirm the gearbox type in the program list before removal."},
+"vw.eeprom":{n:"EEPROM / MCU — General",d:"24C / 93C / 95xxx chips and processors",t:EEPTYPES,m:"Chip adapter or direct wiring",o:EEPOPS,need:"EEPROM/FLASH adapters (VH29 and others)",w:"Know the exact chip number and select it in the program before connecting."},
+"audi.bcm2":{n:"BCM2 — Body & Immobilizer",d:"Audi BCM2",t:["BCM2 (A4/A5/Q5/A6/A7/A8)"],m:"Bench with a solder-free adapter, or board wiring",o:["Read and write BCM2 data",EX,CL],need:"BCM2 adapter",w:KEYTOOL+"."},
+"audi.mqb":{n:"MQB Cluster (A3 and others)",d:"NEC35xx / MQB48",t:["MQB clusters with NEC35xx processor","MQB-RH850 with its special adapter"],m:"Solder-free MQB48 / RH850 adapter",o:["Read encrypted cluster data","Extract immobilizer data for keys","Backup and repair on replacement"],need:"MQB48 licence + adapter",w:"Binding the account with VVDI2 Full / Key Tool Plus is required for the MQB48 function."},
+"audi.ecu":{n:"ECU — Engine Computer",d:"MED17 / EDC17 / SIMOS / MG1",t:["Bosch MED17 / EDC17","Continental SIMOS","Newer Bosch MG1/MD1"],m:"Bench or Boot",o:["Read, write and clone the ECU","Process MED17/EDC17 data and checksum","Full backup for recovery"],need:"ECU cable",w:MATCH+"."},
+"audi.tcu":{n:"TCU — Gearbox Computer",d:"DQ250 / DL501 / VL381 / DL382",t:["DL501 (S-tronic 7)","DQ250, VL381, DL382"],m:"Bench",o:["Read, write and clone the gearbox unit","Transfer data to a replacement"],need:"Bench wiring",w:"Confirm the type in the program."},
+"skoda.mqb":{n:"MQB Cluster — NEC35xx",d:"MQB48",t:["MQB NEC35xx clusters","MQB-RH850 with its adapter"],m:"Solder-free MQB48 adapter",o:["Read encrypted cluster data","Extract immobilizer data for keys","Save a backup"],need:"MQB48 licence + adapter",w:"Binding the account with VVDI2 / Key Tool Plus is required for the MQB48 function."},
+"skoda.ecu":{n:"ECU — Engine Computer",d:"MED17 / EDC17 / SIMOS",t:["Bosch MED17/EDC17","Continental SIMOS"],m:"Bench or Boot",o:["Read, write and clone the ECU","Process data and checksum"],need:"ECU cable",w:MATCH+"."},
+"skoda.tcu":{n:"TCU — DSG",d:"DQ200 / DQ250",t:["DQ200","DQ250"],m:"Bench",o:["Read, write and clone the gearbox unit"],need:"Bench wiring",w:"Confirm the type in the program."},
+"porsche.bcm":{n:"BCM — Immobilizer Module",d:"Porsche BCM",t:["Porsche BCM depending on model"],m:"Bench with the Porsche BCM adapter",o:["Read and write BCM data",EX,CL],need:"Porsche BCM adapter",w:"Verify by the unit number inside the program."},
+"porsche.tcu":{n:"TCU — PDK DL501",d:"PDK gearbox",t:["DL501"],m:"Bench",o:["Read, write and clone the gearbox unit"],need:"Bench wiring",w:"Confirm the type in the list."},
+"porsche.ecu":{n:"ECU — Engine Computer",d:"Depending on type in the list",t:["Bosch / Siemens depending on model"],m:"Bench or Boot",o:["Read, write and clone (where supported)"],need:"ECU cable",w:"Support varies by ECU number — check inside the program first."},
+"landrover.rfa":{n:"RFA / KVM — Key Module",d:"Remote Function Actuator",t:["Land Rover and Jaguar RFA / KVM"],m:"Bench with the Land Rover KVM adapter",o:["Read and write RFA/KVM data",EX,CL],need:"Land Rover KVM adapter",w:"Verify by the unit number inside the program."},
+"landrover.ecu":{n:"ECU / Other Units",d:"Depending on the list",t:["Bosch EDC17 and others depending on model"],m:"Bench or Boot",o:["Read, write and clone (where supported)"],need:"ECU cable",w:"Support depends on the exact unit number."},
+"landrover.eeprom":{n:"EEPROM / MCU — General",d:"Memory chips and processors",t:["24Cxx, 93Cxx, 95xxx","Renesas / NXP / Infineon / Motorola"],m:"Chip adapter",o:["Read and write chips","Clone unit data"],need:EEPAD,w:"Select the correct chip number in the program."},
+"volvo.cem":{n:"CEM / KVM — Immobilizer",d:"Volvo CEM1 / CEM2 / KVM",t:["CEM1 / CEM2","KVM"],m:"Bench with the Volvo CEM/KVM adapter",o:["Read and write CEM/KVM data",EX,CL],need:"Volvo adapter",w:"Verify by the unit number inside the program."},
+"volvo.ecu":{n:"ECU — Engine Computer",d:"EDC17CP48 / CP22",t:["Bosch EDC17CP48","Bosch EDC17CP22"],m:"Bench",o:["Read, write and clone the ECU","Full backup for recovery"],need:"ECU cable",w:MATCH+"."},
+"hyundai.dash":{n:"Instrument Cluster",d:"Read and write cluster data",t:["Supported Hyundai clusters (including Sonata with its special adapter)","MB91F clusters with their adapter"],m:"Bench with a cluster adapter, or read the MCU/EEPROM",o:CLUSOPS,need:"Hyundai cluster adapter / MB91F depending on type",w:MILE+"."},
+"hyundai.ecu":{n:"ECU — Engine Computer",d:"ME17.9.11 / EDC17C53 / Delphi",t:["Bosch ME17.9.11 / MEG17.9.12","Bosch EDC17C53 (diesel)","Delphi MT86 and DCM6.2AP (Boot)"],m:"Bench or Boot depending on type",o:["Read, write and clone the ECU","Full backup for recovery","Process data where supported"],need:"ECU cable",w:MATCH+"."},
+"hyundai.eeprom":{n:"EEPROM / MCU — BCM & Immobilizer",d:"Unit memory chips",t:["24Cxx, 93Cxx, 95xxx","Renesas/NXP processors"],m:"Chip adapter or board wiring",o:["Read and write BCM/immobilizer data (where supported)","Clone unit data"],need:EEPAD,w:"Support depends on the chip/unit number inside the program."},
+"kia.dash":{n:"Instrument Cluster",d:"Read and write cluster data",t:["Supported Kia clusters (K3 and K5 with special adapters)","MB91F clusters"],m:"Bench with a cluster adapter, or read the MCU/EEPROM",o:CLUSOPS,need:"Kia K3/K5 cluster adapter or MB91F",w:MILE+"."},
+"kia.ecu":{n:"ECU — Engine Computer",d:"ME17.9.11 / EDC17C53 / Delphi",t:["Bosch ME17.9.11 / MEG17.9.12","Bosch EDC17C53","Delphi MT86 / DCM6.2AP (Boot)"],m:"Bench or Boot",o:["Read, write and clone the ECU","Full backup for recovery"],need:"ECU cable",w:MATCH+"."},
+"kia.eeprom":{n:"EEPROM / MCU — General",d:"BCM and immobilizer",t:["24Cxx, 93Cxx, 95xxx"],m:"Chip adapter",o:GENOPS,need:EEPAD,w:"Depends on the chip number inside the program."},
+"honda.dash":{n:"Instrument Cluster",d:"Read and write cluster data",t:["Supported Honda clusters (Fit H/L with special adapters)","MB91F clusters"],m:"Bench with a cluster adapter, or read the MCU/EEPROM",o:CLUSOPS,need:"Honda Fit-H / Fit-L adapter or MB91F depending on type",w:MILE+"."},
+"honda.eeprom":{n:"EEPROM / MCU — General",d:"Immobilizer and units",t:["93Cxx, 24Cxx, 95xxx","Renesas processors"],m:"Chip adapter",o:GENOPS,need:EEPAD,w:"Depends on the chip number inside the program."},
+"honda.ecu":{n:"ECU — Engine Computer",d:"Check inside the device",t:["Depending on the ECU number in the list"],m:"Bench or Boot where supported",o:["Read and write (only where supported)"],need:"ECU cable",w:"Honda is not in the main published ECU list — confirm by the unit number inside the program before removing anything."},
+"nissan.ecu":{n:"ECU — Engine Computer",d:"EDC17C84 (Boot) and others",t:["Bosch EDC17C84 (diesel, Boot)","Other Nissan units depending on the list"],m:"Boot by opening the case, or Bench where supported",o:["Read, write and clone (where supported)","Full backup for recovery"],need:"ECU cable",w:"Support is limited by number — check inside the program first."},
+"nissan.eeprom":{n:"EEPROM / MCU — BCM & Immobilizer",d:"Unit memory chips",t:["93Cxx, 24Cxx, 95xxx","Renesas/NXP processors"],m:"Chip adapter or board wiring",o:["Read and write BCM/immobilizer data (where supported)","Clone unit and older cluster data"],need:EEPAD,w:"Depends on the chip/unit number inside the program."},
+"toyota.eeprom":{n:"EEPROM / MCU — General",d:"Clusters and immobilizer on some models",t:["EEPROM: 93Cxx, 24Cxx, 95xxx (clusters and immobilizer)","Renesas / NXP / Motorola processors where supported"],m:"Chip adapter or board wiring after removing the unit",o:["Read and write the cluster chip (repair/restore on replacement)","Read and write immobilizer data on some older models","Clone unit data (BCM/SRS) where the chip is supported"],need:"EEPROM adapters (VH29 and others)",w:"Toyota is not named in the main published Multi-Prog brand list — this work is at chip level, so confirm the chip number inside the program before removal."},
+"toyota.ecu":{n:"ECU — Denso Engine Computer",d:"Check inside the device",t:["Denso and others — not confirmed in the published list"],m:"—",o:["Do not rely on support before confirming the ECU number in the device program"],need:"—",w:"If the ECU does not appear in the program list by its number, the device cannot read it — check first before accepting the job from the customer."},
+"toyota.dash":{n:"Instrument Cluster",d:"Through the EEPROM chip",t:["Clusters usually with a 93Cxx chip"],m:"Remove the cluster and read the chip on the bench",o:["Read and write cluster data","Transfer data on a legal cluster replacement"],need:"EEPROM adapter",w:MILE+"."},
+"ford.tcu":{n:"TCU — Gearbox Computer",d:"MPS6 / DPS6 / DC4",t:["MPS6 (PowerShift 6)","DPS6","DC4"],m:"Bench or Boot (DPS6/DC4)",o:["Read, write and clone the gearbox unit","Transfer data to a replacement"],need:"Bench/Boot wiring",w:"Confirm the gearbox type in the list."},
+"ford.ecu":{n:"ECU — Engine Computer",d:"Continental SID and others",t:["Continental SID family","Ford units depending on the list"],m:"Bench or Boot",o:["Read, write and clone (where supported)"],need:"ECU cable",w:"Depends on the exact ECU number."},
+"ford.eeprom":{n:"EEPROM / MCU — General",d:"BCM and clusters",t:["24Cxx, 93Cxx, 95xxx"],m:"Chip adapter",o:["Read and write unit data (where supported)"],need:EEPAD,w:"Depends on the chip number."},
+"gm.ecu":{n:"ECU — Engine Computer",d:"Delphi DCM3.7AP / MT80",t:["Delphi DCM3.7AP (Bench)","Delphi MT80 (Boot)"],m:"Bench or Boot depending on type",o:["Read, write and clone the ECU","Full backup for recovery"],need:"ECU cable",w:MATCH+"."},
+"gm.eeprom":{n:"EEPROM / MCU — BCM & Clusters",d:"Memory chips",t:["24Cxx, 93Cxx, 95xxx"],m:"Chip adapter",o:GENOPS,need:EEPAD,w:"Depends on the chip number inside the program."},
+"dodge.tcu":{n:"TCU — Gearbox Computer",d:"MPS6 and some types",t:["MPS6 for some models","ZF 9HP (Bench/Boot)"],m:"Bench or Boot",o:["Read, write and clone (where supported)"],need:"Bench wiring",w:"Confirm the gearbox type in the program list."},
+"dodge.eeprom":{n:"EEPROM / MCU — General",d:"Units and clusters",t:["24Cxx, 93Cxx, 95xxx"],m:"Chip adapter",o:["Read and write unit data (where supported)"],need:EEPAD,w:"Depends on the chip number."},
+"mercedes.eeprom":{n:"EEPROM / MCU — Immobilizer & Units",d:"Unit memory chips at chip level",t:EEPTYPES,m:"Chip adapter or direct board wiring after removing the unit",o:["Read and write immobilizer/unit data where the chip is supported",CL,BK],need:"EEPROM/FLASH adapters",w:"Support here is at chip level — confirm the chip/unit number inside the device program before removal, especially on newer models."},
+"audi.eeprom":{n:"EEPROM / MCU — Immobilizer & Units",d:"Unit memory chips at chip level",t:EEPTYPES,m:"Chip adapter or direct board wiring after removing the unit",o:["Read and write immobilizer/unit data where the chip is supported",CL,BK],need:"EEPROM/FLASH adapters",w:"Support here is at chip level — confirm the chip/unit number inside the device program before removal, especially on newer models."},
+"skoda.eeprom":{n:"EEPROM / MCU — Immobilizer & Units",d:"Unit memory chips at chip level",t:EEPTYPES,m:"Chip adapter or direct board wiring after removing the unit",o:["Read and write immobilizer/unit data where the chip is supported",CL,BK],need:"EEPROM/FLASH adapters",w:"Support here is at chip level — confirm the chip/unit number inside the device program before removal, especially on newer models."},
+"porsche.eeprom":{n:"EEPROM / MCU — Immobilizer & Units",d:"Unit memory chips at chip level",t:EEPTYPES,m:"Chip adapter or direct board wiring after removing the unit",o:["Read and write immobilizer/unit data where the chip is supported",CL,BK],need:"EEPROM/FLASH adapters",w:"Support here is at chip level — confirm the chip/unit number inside the device program before removal, especially on newer models."},
+"dodge.ecu":{n:"ECU — Engine Computer",d:"Check inside the device",t:["Depending on the ECU number in the list"],m:"Bench/Boot where supported",o:["Read and write (only where supported)"],need:"ECU cable",w:"Confirm by the unit number before removal."}
+};
+var MODEL_EN={"الفئة الأولى F20":"1 Series F20","الفئة الثالثة E90":"3 Series E90","الفئة الثالثة F30":"3 Series F30","الفئة الثالثة G20":"3 Series G20","الفئة الخامسة E60":"5 Series E60","الفئة الخامسة F10":"5 Series F10","الفئة الخامسة G30":"5 Series G30","الفئة السابعة F01":"7 Series F01","Corolla كوريلا":"Corolla","Camry كامري":"Camry","Yaris يارس":"Yaris"};
+var STR={
+ar:{title:"دليل Multi-Prog أوتو سودان — Xhorse Multi-Prog",logoAlt:"شعار أوتو سودان",
+ hero:'دليل <span class="gold">Multi-Prog</span> — أوتو سودان',
+ heroText:"جاتك عربية؟ اختارها من القوائم تحت، وحتشوف الكنترولات الحقيقية الموجودة فيها بأسمائها الحقيقية وصورها الحقيقية من نفس الماركة — الإيموبلايزر والعدادات والأيرباك والهايبرد وECU وTCU وغيرها — عشان تعرف شكل كل كنترول وتتعلم، والعمليات المتاحة فيه بالـ Multi-Prog، بدون ما تفتش في الإنترنت.",
+ badge:"Xhorse Multi-Prog — Bench / Boot بدون OBD",deviceCap:"جهاز Xhorse Multi-Prog",stats:["makes","models","عربي / English"],viewOps:"اعرض العمليات المتاحة ←",imgNote:function(u,c){return "📷 دي صورة حقيقية لـ«"+u+"» من نفس ماركة سيارتك — نفس عائلة شكل الكنترول في "+c+". الشكل والفيش ورقم القطعة بيختلفوا حسب الموديل والسنة، فطابِق الرقم المكتوب على ملصق وحدتك مع القائمة داخل البرنامج قبل الفك."},srsImgNote:function(u,c){return "📷 دي صورة حقيقية لـ«"+u+"» من نفس ماركة سيارتك — نفس عائلة شكل وحدة الأيرباك في "+c+". الشكل والفيش ورقم القطعة بيختلفوا حسب الموديل والسنة، فطابِق الرقم المكتوب على ملصق وحدتك الأصفر مع القائمة داخل البرنامج قبل الفك."},modelCount:function(n){return "كل موديلات الماركة دي موجودة في القائمة ("+n+" موديل) — السنة اختيارية، وبدون سنة تظهر كل الموديلات."},
+ finder:"ابحث عن وحدات سيارتك",finderSub:"امشِ بالترتيب من 1 إلى 3 ثم اضغط «اعرض الوحدات». الخيارات مخفية داخل القوائم — اضغط أي قائمة عشان تفتح وتختار منها.",
+ steps:["اختار السيارة","اختار الوحدة","العمليات المتاحة"],nums:["١","٢","٣"],
+ year:"سنة الموديل (اختياري)",brand:"ماركة السيارة",model:"موديل السيارة",
+ hintYear:"من 2000 إلى 2026",hintBrand:"كل ماركات الدليل",hintModel:"اختار الماركة أولاً وبتظهر موديلاتها هنا",
+ pickYear:"— كل السنوات —",pickBrand:"— اختار الماركة —",pickModel:"— اختار الموديل —",
+ brandFirst:"— اختار الماركة أولاً —",noModels:"ما في موديلات للسنة دي — غيّر السنة",
+ go:"اعرض كل الوحدات ✓",
+ modeImmo:"الإيموبلايزر",modeImmoS:"مفاتيح ضايعة؟ ادخل هنا طوالي",modeSrs:"الأيرباك SRS",modeSrsS:"وحدة الحوادث Crash Data — ادخل هنا طوالي",
+ modeAll:"الكل",modeAllS:"كل الوحدات بدون تصفية",modeDash:"العدادات",modeDashS:"عدادات سيارتك بشكلها الحقيقي",modeHybrid:"الهايبرد",modeHybridS:"كنترولات سيارات الهايبرد — ادخل هنا طوالي",goImmo:"اعرض دعم الإيموبلايزر ✓",goSrs:"اعرض دعم الأيرباك ✓",goDash:"اعرض العدادات ✓",goHybrid:"اعرض خيارات الهايبرد ✓",realPhoto:"📷 صورة حقيقية",
+ serialTitle:"🔢 السيريال نمبر (رقم القطعة) — ابحث بيه كده بدون لف",serialFmt:"شكل الرقم على ملصق الوحدة:",serialEx:"أمثلة أرقام حقيقية من نفس الماركة (اضغط الرقم للنسخ):",serialChip:"الشريحة / المعالج جوّه الوحدة:",copied:"اتنسخ ✓",
+ serialSteps:["صوّر الملصق الأصفر/الأبيض على جسم الكنترول وانسخ الرقم كامل بالحروف الأخيرة — الحرف الأخير بيفرق.","في برنامج Multi-Prog ادخل Airbag Modules ← ماركة العربية ← ابحث برقم القطعة أو برقم الشريحة.","لو ما ظهر برقم القطعة، ابحث برقم الشريحة في EEPROM / MCU — لو الشريحة ظاهرة، القراءة والكتابة على الطاولة ممكنة.","ما ظهر لا الرقم ولا الشريحة؟ يبقى غير مدعوم في نسخة برنامجك — حدّث البرنامج الأول، وما تقبل الشغل قبل التأكد."],
+ serialNote:"تنبيه صريح: Xhorse ما ناشرة قائمة أرقام أيرباك كاملة برّه البرنامج، فالأمثلة دي أرقام حقيقية لشكل الرقم في ماركتك، والتأكيد النهائي دائماً بالبحث برقم وحدتك أو شريحتها داخل البرنامج — كده ما بتبحث بشكل عشوائي.",
+ hybridSerialNote:"رقم وحدة الهايبرد على ملصقها بنفس الطريقة: انسخه كامل وابحث بيه أو برقم الشريحة داخل برنامج Multi-Prog قبل أي فك — وحدات الهايبرد ما في القائمة المنشورة الأساسية، فالدعم على مستوى الشريحة فقط لو ظهرت في البرنامج.",
+ hybridSteps:["اعزل الجهد العالي الأول (فيشة الخدمة + انتظار + قفازات عازلة)، وبعدها صوّر ملصق الوحدة وانسخ الرقم كامل بالحروف الأخيرة.","في برنامج Multi-Prog ابحث برقم القطعة في قائمة الوحدات، ولو ما ظهر ابحث برقم الشريحة في EEPROM / MCU.","لو الشريحة ظاهرة، القراءة والكتابة والنسخ على الطاولة ممكنة — احفظ نسخة أصلية قبل أي كتابة.","ما ظهر لا الرقم ولا الشريحة؟ يبقى غير مدعوم في نسخة برنامجك — حدّث البرنامج الأول، وما تقبل الشغل قبل التأكد."],
+ pnLine:function(f){return "🔢 رقم القطعة: "+f},
+ verdictAll:"دي كل الكنترولات الحقيقية اللي يقدر Multi-Prog يشتغل عليها في العربية دي — بأسمائها الحقيقية وصورها الحقيقية من نفس الماركة: الإيموبلايزر والعدادات والأيرباك وكل حاجة. عايز نوع واحد بس؟ اضغط الزر بتاعه فوق وحتتفلتر طوالي.",
+ verdictDashOk:"✓ أيوه — عدادات العربية دي مدعومة في القائمة المنشورة. دي صورتها الحقيقية واسمها الحقيقي تحت — اختارها وشوف العمليات، وبعدها اتجه للجهاز وابحث برقم العداد.",
+ verdictImmoOk:"✓ أيوه — Multi-Prog يدعم إيموبلايزر العربية دي في القائمة المنشورة. اختار الوحدة تحت وشوف العمليات، وبعدها اتجه للجهاز وابحث برقم الوحدة.",
+ verdictSrsOk:"✓ أيوه — أيرباك الماركة دي موجود في قائمة Airbag Modules داخل برنامج Multi-Prog. أكّد برقم الوحدة/الشريحة في الجهاز قبل الفك.",
+ verdictHybrid:"⚡ دي خيارات Multi-Prog لسيارة هايبرد من الماركة دي: كنترول الهايبرد/البطارية بصورته الحقيقية أولاً، وبعده ECU المحرك والإيموبلايزر والعدادات اللي تقدر تشتغل عليها. كنترول الهايبرد نفسه ما في القائمة المنشورة الأساسية — شغله على مستوى الشريحة لو ظهرت في البرنامج، وبرمجة البطارية والإنفرتر ما من وظائف الجهاز.",
+ verdictCheck:"⚠ ما مؤكد في القائمة المنشورة للموديل ده — الشغل ممكن على مستوى الشريحة (EEPROM/MCU) لو رقمها ظهر داخل البرنامج. شيّك في الجهاز أولاً قبل ما تقبل الشغل من الزبون.",
+ tricksTitle:"حيل الماكس برو + مالتي بروك 🔑",tricksSub:"التركات المخفية اللي بتسهّل الشغل: مالتي بروك يقرأ الوحدة على الطاولة، والماكس برو يصنع المفتاح من الملف — بدون ما تلف كتير.",
+ flow:["مالتي بروك يقرأ الوحدة","احفظ ملف .bin","ارفعه سحابة Xhorse","الماكس برو: File Make Key","مفتاح جاهز / تعلّم OBD"],
+ tricks:[
+ ["١) File Make Key — اصنع المفتاح من الملف","أهم تركة: ما لازم العربية تكون قدامك ولا OBD يشتغل.","اقرأ وحدة الإيموبلايزر بالمالتي بروك واحفظ الملف .bin بنسختين.","ارفع الملف على i.xhorse.com في My Data بنفس حساب Xhorse المربوط بالماكس برو.","في الماكس برو: Generate keys via EEPROM / Immo Data Tool ← اختار الماركة والنظام ← حمّل الملف من My Data.","اختار خانة مفتاح فاضية (Unused key position) واصنع Dealer Key على Super Chip أو ريموت Xhorse.","انتبه: أنظمة بتطلب ترجع تكتب الملف الجديد في الوحدة بالمالتي بروك، وأنظمة المفتاح بيشتغل طوالي أو بيتعلّم OBD — امشِ مع رسالة الجهاز حرفياً."],
+ ["٢) تويوتا H ‏(8A) بدون وصلة 8A AKL","كوريلا وRAV4 ‏2014–2019 وغيرها: الوصلة هي الطريق الرسمي للمفاتيح الضايعة كلها، لكن في بديل على الطاولة بشروط.","لو في مفتاح شغال: إضافة مفتاح OBD بالماكس برو غالباً بدون الوصلة (دعم جزئي 8A/4D).","كل المفاتيح ضايعة وما عندك الوصلة: فك وحدة الإيموبلايزر/السمارت بوكس وشيّك أولاً هل نظامها/شريحتها ظاهرة في مالتي بروك وفي قائمة File Make Key بالماكس برو.","لو ظاهرة: اقرأ بالمالتي بروك ← ارفع الملف سحابة ← اصنع المفتاح بالماكس برو زي الخطوات فوق.","لو ما ظاهرة: ما في حل مضمون بالجهازين ديل — الوصلة 8A AKL لازمة. وانتبه: 8A-A9 كل المفاتيح ضايعة، و4A / 8A-AA غير مدعومة في الماكس برو."],
+ ["٣) BMW CAS3 / CAS3+ بالماكس برو","الماكس برو يدعم CAS1–CAS3+ ومفاتيحها، لكن في نسخة ISTAP قراءته جزئية.","الأأمن: اقرأ EEPROM الـ CAS كاملة بالمالتي بروك بالأدابتر بدون لحام.","ارفع الملف على سحابة Xhorse بنفس الحساب.","الماكس برو: Generate keys via EEPROM ← Make dealer key ← CAS3+ ← حمّل الملف واختار خانة فاضية واصنع المفتاح."],
+ ["٤) فخ MQB48 — الماكس برو وحده ما يكفي","مالتي بروك يقرأ عداد MQB المشفر، لكن صناعة المفتاح تحتاج VVDI2 Full أو Key Tool Plus مربوط بنفس حساب Xhorse مع ترخيص MQB48. ما توعد الزبون قبل ما تتأكد من الربط والترخيص."],
+ ["٥) افتح ID48 96bit مجاناً","ولّد 10 ريموتات Xhorse جديدة بالماكس برو، اجمع النقاط، وبعد حوالي ساعتين السيرفر بيفتح وظيفة نسخ ID48 96bit تلقائياً — بدون دفع ترخيص."],
+ ["٦) حساب واحد لكل حاجة","اربط مالتي بروك والماكس برو بنفس حساب Xhorse: الملفات السحابية والتراخيص (MQB48 وغيرها) بتشتغل بينهم بدون نقل يدوي، وده سر أغلب التركات فوق."]],
+ needYear:"ابدأ باختيار سنة الموديل — السنوات والماركات اللي ما عندها موديل متوافق بتظهر باهتة وما بتتختار.",needBrand:"اختار ماركة السيارة.",needModel:"اختار موديل السيارة من القائمة عشان الزر يشتغل.",
+ noCombo:"⚠ الماركة دي ما عندها موديل في السنة المختارة — غيّر السنة أو اختار ماركة تانية.",
+ ready:"تمام ✓ اضغط الزر عشان تشوف الوحدات اللي يقدر Multi-Prog يشتغل عليها في العربية دي.",
+ backCar:"↩ زر الرجوع — تغيير السيارة",backMods:"↩ زر الرجوع — كل الوحدات",
+ modsNote:function(n){return "دي الوحدات اللي يقدر Xhorse Multi-Prog يشتغل عليها في العربية دي ("+n+" وحدة) — اختار الوحدة عشان تشوف العمليات المتاحة:"},
+ modsNone:"ما في وحدات مؤكدة للسنة دي في القائمة المنشورة — جرّب سنة قريبة أو تحقق برقم الوحدة داخل برنامج الجهاز.",
+ lvlOk:"✓ مدعوم في القائمة المنشورة",lvlWarn:"⚠ غير مؤكد — تحقق داخل الجهاز",lvlCheck:"تحقق برقم الوحدة داخل الجهاز",
+ ops:"العمليات المتاحة بالـ Multi-Prog",types:"أنواع الوحدة / الشريحة",method:"طريقة التوصيل",need:"الأدابتر / الاحتياج",
+ workflow:"خطوات الشغل: فك الوحدة من العربية ← طابِق رقمها في برنامج Multi-Prog ← وصّل بالأدابتر/المخطط الصحيح ← اقرأ واحفظ نسخة أصلية ← نفّذ العملية ← تحقق من القراءة قبل التركيب.",
+ before:"قبل ما تبدأ أي شغل ⚠️",
+ beforeList:["الـ Multi-Prog جهاز <b>Bench / Boot</b>: الوحدة بتتفك من العربية وتتوصل على الطاولة — ما في برمجة OBD والعربية سليمة في مكانها.",
+ "قبل القراءة أو الكتابة، <b>طابِق رقم الوحدة / الشريحة</b> (Part Number) مع القائمة داخل برنامج Multi-Prog واختار الأدابتر أو طريقة التوصيل الصحيحة.",
+ "دائماً <b>اقرأ واحفظ نسخة أصلية (Backup)</b> قبل أي كتابة أو تعديل.",
+ "بعض الوظائف تحتاج أدابترات إضافية (بدون لحام) أو تراخيص مثل MQB48 وBMW Bench ISN."],
+ foot:"الدليل ده مبني على قوائم التغطية المنشورة لجهاز Xhorse Multi-Prog (ديسمبر 2026)، وهو مختصر إرشادي وليس القائمة الكاملة الحية داخل الجهاز — التأكيد النهائي دائماً برقم الوحدة داخل البرنامج بعد آخر تحديث.",
+ src:"المصادر:",srcList:["GODIAG — Multi-Prog","Oto İdeal — قائمة ECU/TCU","XhorseTool Blog"],
+ footBrand:"أوتو سودان — علي عثمان · كهرباء وبرمجة سيارات"},
+en:{title:"Auto Sudan Multi-Prog Guide — Xhorse Multi-Prog",logoAlt:"Auto Sudan logo",
+ hero:'<span class="gold">Multi-Prog</span> Guide — Auto Sudan',
+ heroText:"A car just came in? Choose it from the menus below and see the real control units fitted in it, with their real names and real photos from the same make — immobilizer, cluster, airbag, hybrid, ECU, TCU and more — so you learn what each unit looks like, plus the operations Multi-Prog offers on it, without searching the internet.",
+ badge:"Xhorse Multi-Prog — Bench / Boot, no OBD",deviceCap:"Xhorse Multi-Prog programmer",stats:["makes","models","العربية / English"],viewOps:"Show available operations →",imgNote:function(u,c){return "📷 This is a real photo of the \u201C"+u+"\u201D from your car's own make — the same shape family as the unit in your "+c+". Shape, connectors and part number vary by model and year, so match the number on your unit's label with the list inside the program before removal."},srsImgNote:function(u,c){return "📷 This is a real photo of the \u201C"+u+"\u201D from your car's own make — the same shape family as the airbag unit in your "+c+". Shape, connectors and part number vary by model and year, so match the number on your unit's yellow label with the list inside the program before removal."},modelCount:function(n){return "Every model of this make is in the list ("+n+" models) — the year is optional, and without a year all models show."},
+ finder:"Find your car modules",finderSub:"Go in order from 1 to 3, then press “Show the modules”. The options are hidden inside the menus — tap any menu to open it and choose.",
+ steps:["Choose the car","Choose the module","Available operations"],nums:["1","2","3"],
+ year:"Model year (optional)",brand:"Car make",model:"Car model",
+ hintYear:"From 2000 to 2026",hintBrand:"All makes in the guide",hintModel:"Choose the make first and its models appear here",
+ pickYear:"— All years —",pickBrand:"— Choose the make —",pickModel:"— Choose the model —",
+ brandFirst:"— Choose the make first —",noModels:"No models for this year — change the year",
+ go:"Show all modules ✓",
+ modeImmo:"Immobilizer",modeImmoS:"Keys lost? Go straight in here",modeSrs:"Airbag SRS",modeSrsS:"Crash-data module — go straight in here",
+ modeAll:"All modules",modeAllS:"Everything, no filtering",modeDash:"Cluster",modeDashS:"Your cluster, its real shape",modeHybrid:"Hybrid",modeHybridS:"Hybrid-car control units — go straight in here",goImmo:"Show immobilizer support ✓",goSrs:"Show airbag support ✓",goDash:"Show the cluster ✓",goHybrid:"Show hybrid options ✓",realPhoto:"📷 Real photo",
+ serialTitle:"🔢 Serial / part number — search with it, no guessing",serialFmt:"How the number looks on the unit label:",serialEx:"Real example numbers from this make (tap a number to copy):",serialChip:"Chip / processor inside the unit:",copied:"Copied ✓",
+ serialSteps:["Photograph the yellow/white label on the module body and copy the full number including the last letters — the suffix matters.","In the Multi-Prog program open Airbag Modules → your car make → search by the part number or the chip number.","If the part number does not appear, search the chip number under EEPROM / MCU — if the chip appears, bench read/write is possible.","Neither number nor chip appears? Then it is not supported in your program version — update the program first, and do not accept the job before confirming."],
+ serialNote:"Straight note: Xhorse does not publish a full airbag part-number list outside the program, so these are real example numbers showing this make's number format. Final confirmation is always searching your unit or chip number inside the program — that way you never search at random.",
+ hybridSerialNote:"The hybrid unit number is on its label the same way: copy it in full and search it, or the chip number, inside the Multi-Prog program before removal — hybrid units are not in the main published list, so support is chip-level only if the chip appears in the program.",
+ hybridSteps:["Isolate the high voltage first (service plug + wait + insulated gloves), then photograph the unit label and copy the full number including the last letters.","In the Multi-Prog program search the part number in the module list; if it does not appear, search the chip number under EEPROM / MCU.","If the chip appears, bench read, write and clone are possible — save an original backup before any write.","Neither number nor chip appears? Then it is not supported in your program version — update the program first, and do not accept the job before confirming."],
+ pnLine:function(f){return "🔢 Part number: "+f},
+ verdictAll:"These are the real control units in this car that Multi-Prog can work on — with their real names and real photos from the same make: immobilizer, cluster, airbag and everything else. Want just one type? Tap its button above and the list filters instantly.",
+ verdictDashOk:"✓ Yes — this car's cluster is supported in the published list. Its real photo and real name are below — open it to see the operations, then go to the device and search by cluster number.",
+ verdictImmoOk:"✓ Yes — Multi-Prog supports this car's immobilizer in the published list. Choose the module below, see the operations, then go to the device and search by unit number.",
+ verdictSrsOk:"✓ Yes — this make's airbag is in the Airbag Modules list inside the Multi-Prog program. Confirm by unit/chip number in the device before removal.",
+ verdictHybrid:"⚡ These are the Multi-Prog options for a hybrid car of this make: the hybrid/battery control unit with its real photo first, then the engine ECU, immobilizer and cluster you can work on. The hybrid unit itself is not in the main published list — work on it is chip-level if the chip appears in the program, and battery/inverter programming is not a function of this device.",
+ verdictCheck:"⚠ Not confirmed in the published list for this model — the job may be possible at chip level (EEPROM/MCU) if its number appears inside the program. Check in the device first before accepting the job.",
+ tricksTitle:"Max Pro + Multi-Prog tricks 🔑",tricksSub:"The hidden tricks that make the job easy: Multi-Prog reads the unit on the bench, Max Pro makes the key from the file — no going in circles.",
+ flow:["Multi-Prog reads the unit","Save the .bin file","Upload to Xhorse cloud","Max Pro: File Make Key","Key ready / OBD learn"],
+ tricks:[
+ ["1) File Make Key — make the key from the file","The key trick: the car does not need to be in front of you and OBD does not need to work.","Read the immobilizer unit with Multi-Prog and save the .bin file twice.","Upload it at i.xhorse.com to My Data, on the same Xhorse account bound to the Max Pro.","On Max Pro: Generate keys via EEPROM / Immo Data Tool → choose make and system → load the file from My Data.","Pick an unused key position and make a dealer key on a Super Chip or Xhorse remote.","Careful: some systems ask you to write the new file back into the unit with Multi-Prog, others start directly or learn by OBD — follow the device message exactly."],
+ ["2) Toyota H (8A) without the 8A AKL adapter","Corolla, RAV4 2014–2019 and others: the adapter is the official all-keys-lost route, but there is a bench alternative with conditions.","If a working key exists: adding a key by OBD with Max Pro usually needs no adapter (partial 8A/4D support).","All keys lost and no adapter: remove the immobilizer/smart box and first check whether its system/chip appears in Multi-Prog and in the Max Pro File Make Key list.","If it appears: read with Multi-Prog → upload to the cloud → make the key with Max Pro as above.","If it does not appear: there is no guaranteed solution with these two tools — the 8A AKL adapter is required. Note: 8A-A9 all-keys-lost and 4A / 8A-AA are not supported on Max Pro."],
+ ["3) BMW CAS3 / CAS3+ with Max Pro","Max Pro supports CAS1–CAS3+ keys, but on the ISTAP version its read is partial.","Safest: read the full CAS EEPROM with Multi-Prog using the solder-free adapter.","Upload the file to the Xhorse cloud on the same account.","Max Pro: Generate keys via EEPROM → Make dealer key → CAS3+ → load the file, pick an unused slot and make the key."],
+ ["4) The MQB48 trap — Max Pro alone is not enough","Multi-Prog reads the encrypted MQB cluster, but making the key needs a VVDI2 Full or Key Tool Plus bound to the same Xhorse account with the MQB48 licence. Do not promise the customer before checking the binding and licence."],
+ ["5) Unlock ID48 96bit for free","Generate 10 new Xhorse remotes with Max Pro, collect the points, and after about two hours the server opens the ID48 96bit cloning function automatically — no licence fee."],
+ ["6) One account for everything","Bind Multi-Prog and Max Pro to the same Xhorse account: cloud files and licences (MQB48 and others) then work between them with no manual transfer — that is the secret behind most tricks above."]],
+ needYear:"Start by choosing the model year — years and makes with no matching model are greyed out and cannot be chosen.",needBrand:"Choose the car make.",needModel:"Choose the car model from the menu to enable the button.",
+ noCombo:"⚠ This make has no model in the chosen year — change the year or choose another make.",
+ ready:"Done ✓ Press the button to see the modules Multi-Prog can work on in this car.",
+ backCar:"↩ Back — change the car",backMods:"↩ Back — all modules",
+ modsNote:function(n){return "These are the modules the Xhorse Multi-Prog can work on in this car ("+n+" modules) — choose a module to see the available operations:"},
+ modsNone:"No confirmed modules for this year in the published list — try a nearby year or verify by the unit number inside the device program.",
+ lvlOk:"✓ Supported in the published list",lvlWarn:"⚠ Not confirmed — check inside the device",lvlCheck:"Verify by the unit number inside the device",
+ ops:"Operations available with Multi-Prog",types:"Unit / chip types",method:"Connection method",need:"Adapter / what you need",
+ workflow:"Workflow: remove the unit from the car → match its number in the Multi-Prog program → connect with the correct adapter/diagram → read and save an original backup → run the operation → verify the read before refitting.",
+ before:"Before you start any job ⚠️",
+ beforeList:["Multi-Prog is a <b>Bench / Boot</b> device: the unit is removed from the car and connected on the bench — there is no OBD programming with the car untouched in place.",
+ "Before reading or writing, <b>match the unit / chip part number</b> with the list inside the Multi-Prog program and choose the correct adapter or connection method.",
+ "Always <b>read and save an original backup</b> before any write or modification.",
+ "Some functions need extra solder-free adapters or licences such as MQB48 and BMW Bench ISN."],
+ foot:"This guide is based on the published Xhorse Multi-Prog coverage lists (December 2026). It is a guidance summary, not the full live list inside the device — final confirmation is always by the unit number inside the program after the latest update.",
+ src:"Sources:",srcList:["GODIAG — Multi-Prog","Oto İdeal — ECU/TCU list","XhorseTool Blog"],
+ footBrand:"Auto Sudan — Ali Osman · Auto electrics & programming"}
+};
+/* Generic chip-level EEPROM/immobilizer module for makes whose published list has
+   year gaps with no immobilizer module (Mercedes 2021+, Skoda 2025+, Porsche 2009, Audi 2007). */
+["mercedes","audi","skoda","porsche"].forEach(function(k){DATA[k].mods.push({id:"eeprom",ic:"💾",name:"EEPROM / MCU — إيموبلايزر ووحدات",desc:"شرائح ذاكرة الوحدات على مستوى الشريحة",y:[2000,2026],lvl:"check",types:["EEPROM: 24Cxx، 93Cxx، 95xxx، 25xxx","MCU: Renesas، Motorola، NXP، Infineon"],method:"أدابتر شرائح أو توصيل مباشر على البوردة بعد فك الوحدة",ops:["قراءة وكتابة بيانات الإيموبلايزر/الوحدة حيث الشريحة مدعومة","نسخ (Clone) بيانات الوحدة إلى بديلة مطابقة","حفظ نسخة أصلية كاملة قبل أي كتابة"],need:"أدابترات EEPROM/FLASH",warn:"الدعم هنا على مستوى الشريحة — أكّد رقم الشريحة/الوحدة داخل برنامج الجهاز قبل الفك، خصوصاً في الموديلات الحديثة."})});
+/* SRS airbag module for every make: documented in the program Airbag list for VW/Honda,
+   chip-level check for the rest (no full published airbag list). */
+Object.keys(DATA).forEach(function(k){var ok=(k==="vw"||k==="honda");
+ DATA[k].mods.push({id:"srs",ic:"🛟",name:"الأيرباك SRS — وحدة الحوادث",desc:ok?"موجودة في قائمة Airbag Modules داخل البرنامج":"قراءة وكتابة بيانات الوحدة على مستوى الشريحة",
+ y:[2000,2026],lvl:ok?"ok":"check",
+ types:ok?["وحدات SRS للماركة دي في قائمة البرنامج (مثال موثق: VW بمعالج SPC560، وهوندا بمعالج RH850)"]:["EEPROM ‏(24Cxx / 93Cxx / 95xxx) أو MCU ‏(SPC / RH850 / Renesas) حسب رقم الوحدة"],
+ method:"Bench بعد فك الوحدة — توصيل حسب مخطط البرنامج أو قراءة الشريحة مباشرة",
+ ops:["قراءة وكتابة بيانات وحدة الأيرباك (EEPROM / D-Flash / P-Flash)","حفظ نسخة أصلية كاملة قبل أي تعديل","نسخ (Clone) الوحدة إلى وحدة بديلة مطابقة","كتابة ملف نظيف بعد الحادث حيث يتوفر ملف صحيح لنفس رقم الوحدة"],
+ need:"مخطط توصيل البرنامج + أدابتر الشريحة المناسب",
+ warn:"مالتي بروك يقرأ ويكتب البيانات، لكن مسح بيانات الحادث ما تلقائي في أغلب الوحدات — تحتاج ملف نظيف صحيح أو تعديل يدوي. افصل البطارية وانتظر قبل الفك، بدّل القطع المنفجرة، وبعد التركيب اعمل فحص ومسح أعطال بجهاز تشخيص وتأكد لمبة الأيرباك طفت."})});
+/* Cluster module for makes that had none in the published list, plus pre-MQB clusters
+   for VW/Audi/Skoda, so the Cluster selection shows the real cluster for every car.
+   Chip-level (check) unless the make already had a documented cluster module. */
+["porsche","landrover","volvo","nissan","ford","gm","dodge"].forEach(function(k){
+ DATA[k].mods.push({id:"dash",ic:"🎛️",name:"العدادات (Instrument Cluster)",desc:"قراءة وكتابة بيانات العداد على مستوى الشريحة",y:[2000,2026],lvl:"check",
+ types:["EEPROM ‏(93Cxx / 24Cxx / 95xxx) أو MCU حسب رقم العداد"],
+ method:"Bench بعد فك العداد — قراءة الشريحة مباشرة أو توصيل حسب مخطط البرنامج",
+ ops:["قراءة وكتابة بيانات العداد (EEPROM / D-Flash)","حفظ نسخة أصلية كاملة قبل أي تعديل","نقل بيانات العداد الأصلي عند استبدال العداد (معايرة قانونية عند التبديل)"],
+ need:"أدابتر الشريحة المناسب + مخطط البرنامج",
+ warn:"أي تعديل على قراءة الكيلومترات لازم يكون لسبب قانوني موثّق (استبدال عداد) — غير كده ممنوع. أكّد رقم العداد/الشريحة داخل البرنامج قبل الفك."})});
+[["vw","عدادات PQ — NEC + EEPROM"],["audi","عدادات أودي — EEPROM / MCU"],["skoda","عدادات سكودا — NEC + EEPROM"]].forEach(function(p){
+ DATA[p[0]].mods.push({id:"dash",ic:"🎛️",name:p[1],desc:"عدادات ما قبل MQB",y:[2000,2015],lvl:"check",
+ types:["NEC + EEPROM 24C64 / 93Cxx حسب رقم العداد"],
+ method:"Bench بعد فك العداد — قراءة الشريحة أو توصيل حسب مخطط البرنامج",
+ ops:["قراءة وكتابة بيانات العداد","حفظ نسخة أصلية كاملة قبل أي تعديل","نقل البيانات عند استبدال العداد (معايرة قانونية عند التبديل)"],
+ need:"أدابتر الشريحة المناسب + مخطط البرنامج",
+ warn:"أي تعديل على قراءة الكيلومترات لازم يكون لسبب قانوني موثّق (استبدال عداد) — غير كده ممنوع. أكّد رقم العداد داخل البرنامج قبل الفك."})});
+/* Every selection (All / Immobilizer / Cluster / Airbag) must show the car's real
+   units for every year: chip-level and cluster entries span the full year range. */
+Object.keys(DATA).forEach(function(k){DATA[k].mods.forEach(function(m){
+ if(m.id==="eeprom"||m.id==="dash"||m.id==="cem")m.y=[2000,2026]})});
+/* Real name of the actual control unit in each make, Arabic + English.
+   Shown as the card title so the shape in the photo is learned with its true name. */
+var UNITNAME={
+"bmw.cas":["CAS — وحدة المفتاح والإيموبلايزر","CAS — Car Access System (key & immobilizer)"],
+"bmw.fem":["FEM / BDC — وحدة البودي والإيموبلايزر","FEM / BDC — Body Domain Controller"],
+"bmw.frm":["FRM — وحدة الإضاءة والبودي (Footwell)","FRM — Footwell / Lighting Module"],
+"bmw.ews":["EWS — وحدة الإيموبلايزر","EWS — Immobilizer Module"],
+"bmw.ecu":["ECU المحرك — Bosch MEVD17 / Continental MSD","Engine ECU — Bosch MEVD17 / Continental MSD"],
+"bmw.tcu":["TCU القير — Getrag DKG","Gearbox TCU — Getrag DKG"],
+"bmw.dash":["عدادات BMW — KOMBI Instrument Cluster","BMW KOMBI Instrument Cluster"],
+"bmw.srs":["وحدة الأيرباك SRS — ACSM","Airbag Module SRS — ACSM"],
+"mercedes.ezs":["EZS / EIS — وحدة المفتاح","EZS / EIS — Electronic Ignition Switch"],
+"mercedes.elv":["ELV / ESL — قفل الدركسون الإلكتروني","ELV / ESL — Electronic Steering Lock"],
+"mercedes.ecu":["ECU المحرك — Continental SIM271 / Bosch MED17","Engine ECU — Continental SIM271 / Bosch MED17"],
+"mercedes.tcu":["TCU القير — VGS 7G-Tronic","Gearbox TCU — VGS 7G-Tronic"],
+"mercedes.dash":["عدادات مرسيدس — Instrument Cluster","Mercedes Instrument Cluster"],
+"mercedes.eeprom":["شرائح وحدات مرسيدس — EEPROM / MCU (EZS وغيرها)","Mercedes Unit Chips — EEPROM / MCU (EZS & others)"],
+"mercedes.srs":["وحدة الأيرباك SRS — Bosch Airbag Control Unit","Airbag Module SRS — Bosch Control Unit"],
+"vw.mqb":["عدادات MQB — NEC35xx (فيها الإيموبلايزر)","MQB Cluster — NEC35xx (holds the immobilizer)"],
+"vw.dash":["عدادات PQ — NEC + EEPROM 24C64","PQ Cluster — NEC + EEPROM 24C64"],
+"vw.ecu":["ECU المحرك — Bosch MED17 / EDC17 / SIMOS","Engine ECU — Bosch MED17 / EDC17 / SIMOS"],
+"vw.tcu":["TCU القير — DSG DQ200 / DQ250 (Mechatronic)","Gearbox TCU — DSG DQ200 / DQ250 Mechatronic"],
+"vw.eeprom":["وحدة KESSY / البودي — EEPROM / MCU","KESSY / Body Module — EEPROM / MCU"],
+"vw.srs":["وحدة الأيرباك SRS — Airbag Control Module","Airbag Module SRS — Control Module"],
+"audi.bcm2":["BCM2 — وحدة البودي والإيموبلايزر","BCM2 — Body & Immobilizer Module"],
+"audi.mqb":["عدادات MQB — NEC35xx","MQB Cluster — NEC35xx"],
+"audi.dash":["عدادات أودي — Instrument Cluster","Audi Instrument Cluster"],
+"audi.ecu":["ECU المحرك — Bosch MED17 / EDC17 / SIMOS","Engine ECU — Bosch MED17 / EDC17 / SIMOS"],
+"audi.tcu":["TCU القير — DL501 / DQ250 (Mechatronic)","Gearbox TCU — DL501 / DQ250 Mechatronic"],
+"audi.eeprom":["وحدات أودي BCM2 وغيرها — EEPROM / MCU","Audi BCM2 & Unit Chips — EEPROM / MCU"],
+"audi.srs":["وحدة الأيرباك SRS — Airbag Control Module","Airbag Module SRS — Control Module"],
+"skoda.mqb":["عدادات MQB — NEC35xx","MQB Cluster — NEC35xx"],
+"skoda.dash":["عدادات سكودا — Instrument Cluster","Skoda Instrument Cluster"],
+"skoda.ecu":["ECU المحرك — Bosch MED17 / EDC17 / SIMOS","Engine ECU — Bosch MED17 / EDC17 / SIMOS"],
+"skoda.tcu":["TCU القير — DSG DQ200 / DQ250 (Mechatronic)","Gearbox TCU — DSG DQ200 / DQ250 Mechatronic"],
+"skoda.eeprom":["وحدة البودي BCM / KESSY — EEPROM / MCU","Body BCM / KESSY Module — EEPROM / MCU"],
+"skoda.srs":["وحدة الأيرباك SRS — Airbag Control Module","Airbag Module SRS — Control Module"],
+"porsche.bcm":["BCM — وحدة البودي والإيموبلايزر","BCM — Body & Immobilizer Module"],
+"porsche.tcu":["TCU القير — PDK DL501 (Mechatronic)","Gearbox TCU — PDK DL501 Mechatronic"],
+"porsche.ecu":["ECU المحرك — Engine Control Module","Engine ECU — Control Module"],
+"porsche.eeprom":["وحدات بورش BCM وغيرها — EEPROM / MCU","Porsche BCM & Unit Chips — EEPROM / MCU"],
+"porsche.dash":["عدادات بورش — Instrument Cluster","Porsche Instrument Cluster"],
+"porsche.srs":["وحدة الأيرباك SRS — Airbag Control Module","Airbag Module SRS — Control Module"],
+"landrover.rfa":["RFA / KVM — وحدة المفتاح","RFA / KVM — Key Module"],
+"landrover.ecu":["ECU المحرك — Bosch EDC17","Engine ECU — Bosch EDC17"],
+"landrover.eeprom":["وحدات لاند روفر RFA وغيرها — EEPROM / MCU","Land Rover RFA & Unit Chips — EEPROM / MCU"],
+"landrover.dash":["عدادات لاند روفر — Instrument Cluster","Land Rover Instrument Cluster"],
+"landrover.srs":["وحدة الأيرباك SRS — Restraints Control Module","Airbag Module SRS — Restraints Control Module"],
+"volvo.cem":["CEM / KVM — الوحدة المركزية والإيموبلايزر","CEM / KVM — Central Electronic Module"],
+"volvo.ecu":["ECU المحرك — Bosch EDC17CP","Engine ECU — Bosch EDC17CP"],
+"volvo.dash":["عدادات فولفو — DIM Instrument Cluster","Volvo DIM Instrument Cluster"],
+"volvo.srs":["وحدة الأيرباك SRS — SRS Control Module","Airbag Module SRS — Control Module"],
+"hyundai.dash":["عدادات هيونداي — Instrument Cluster","Hyundai Instrument Cluster"],
+"hyundai.ecu":["ECU المحرك — Bosch ME17.9.11 / Delphi","Engine ECU — Bosch ME17.9.11 / Delphi"],
+"hyundai.eeprom":["BCM / وحدة السمارت كي — EEPROM / MCU","BCM / Smart Key Unit — EEPROM / MCU"],
+"hyundai.srs":["وحدة الأيرباك SRS — ACU (Airbag Control Unit)","Airbag Module SRS — ACU"],
+"kia.dash":["عدادات كيا — Instrument Cluster","Kia Instrument Cluster"],
+"kia.ecu":["ECU المحرك — Bosch ME17.9.11 / Delphi MT86","Engine ECU — Bosch ME17.9.11 / Delphi MT86"],
+"kia.eeprom":["BCM / وحدة السمارت كي — EEPROM / MCU","BCM / Smart Key Unit — EEPROM / MCU"],
+"kia.srs":["وحدة الأيرباك SRS — ACU (Airbag Control Unit)","Airbag Module SRS — ACU"],
+"honda.dash":["عدادات هوندا — Instrument Cluster","Honda Instrument Cluster"],
+"honda.eeprom":["MICU / وحدة الإيموبلايزر — EEPROM / MCU","MICU / Immobilizer Unit — EEPROM / MCU"],
+"honda.ecu":["ECU المحرك — PCM (Powertrain Control Module)","Engine ECU — PCM"],
+"honda.srs":["وحدة الأيرباك SRS — SRS Unit","Airbag Module SRS — SRS Unit"],
+"nissan.ecu":["ECU المحرك — ECM (Engine Control Module)","Engine ECU — ECM"],
+"nissan.eeprom":["BCM / وحدة المفتاح الذكي — EEPROM / MCU","BCM / Intelligent Key Unit — EEPROM / MCU"],
+"nissan.dash":["عدادات نيسان — Combination Meter","Nissan Combination Meter (Cluster)"],
+"nissan.srs":["وحدة الأيرباك SRS — Air Bag Diagnosis Sensor Unit","Airbag Module SRS — Diagnosis Sensor Unit"],
+"toyota.eeprom":["وحدة الإيموبلايزر / السمارت بوكس — EEPROM / MCU","Immobilizer / Smart Box — EEPROM / MCU"],
+"toyota.ecu":["ECU المحرك — Denso Engine Control Module","Engine ECU — Denso"],
+"toyota.dash":["عدادات تويوتا — Combination Meter","Toyota Combination Meter (Cluster)"],
+"toyota.srs":["وحدة الأيرباك SRS — Airbag Sensor Assembly","Airbag Module SRS — Sensor Assembly"],
+"ford.tcu":["TCU القير — MPS6 PowerShift","Gearbox TCU — MPS6 PowerShift"],
+"ford.ecu":["ECU المحرك — PCM (Powertrain Control Module)","Engine ECU — PCM"],
+"ford.eeprom":["BCM — وحدة البودي (EEPROM / MCU)","BCM — Body Control Module (EEPROM / MCU)"],
+"ford.dash":["عدادات فورد — Instrument Panel Cluster (IPC)","Ford Instrument Panel Cluster (IPC)"],
+"ford.srs":["وحدة الأيرباك SRS — RCM (Restraints Control Module)","Airbag Module SRS — RCM"],
+"gm.ecu":["ECU المحرك — Delphi MT80 / DCM3.7AP","Engine ECU — Delphi MT80 / DCM3.7AP"],
+"gm.eeprom":["BCM — وحدة البودي (EEPROM / MCU)","BCM — Body Control Module (EEPROM / MCU)"],
+"gm.dash":["عدادات شيفروليه / GMC — Instrument Panel Cluster","Chevrolet / GMC Instrument Panel Cluster"],
+"gm.srs":["وحدة الأيرباك SRS — SDM (Sensing & Diagnostic Module)","Airbag Module SRS — SDM"],
+"dodge.tcu":["TCU القير — ZF 8HP / 9HP","Gearbox TCU — ZF 8HP / 9HP"],
+"dodge.eeprom":["RF Hub / WIN — وحدة المفتاح (EEPROM / MCU)","RF Hub / WIN — Key Module (EEPROM / MCU)"],
+"dodge.ecu":["ECU المحرك — PCM (Powertrain Control Module)","Engine ECU — PCM"],
+"dodge.dash":["عدادات دودج / جيب — Instrument Panel Cluster","Dodge / Jeep Instrument Panel Cluster"],
+"dodge.srs":["وحدة الأيرباك SRS — ORC (Occupant Restraint Controller)","Airbag Module SRS — ORC"]};
+/* Real photo of that unit from the same make: assets/multi-prog/<category>-<make>.jpg,
+   with the few make-specific units (CAS, FEM, FRM, EWS, EZS, ELV) named apart. */
+/* Cluster shape follows the car's generation: older cars (year, or a model
+   generation that ended by 2013) get the older-generation cluster photo. */
+
+/* SRS part-number (serial) formats + real example numbers per make, and the chip
+   inside, so the exact number on the yellow label can be searched in the program
+   instead of searching at random. Examples are real module numbers; Xhorse does
+   not publish a full airbag number list outside the program (VW SPC560 and Honda
+   RH850 airbag work is documented in the program Airbag Modules list). */
+var SRSPN={
+bmw:{fmt:["يبدأ بـ 65 77 (ACSM)","Starts with 65 77 (ACSM)"],ex:["65779114216-01"],chip:["EEPROM ‏(95xxx) أو MCU حسب الرقم","EEPROM (95xxx) or MCU, by number"]},
+mercedes:{fmt:["حرف A وبعده 10 أرقام، وغالباً فيه 900 في النص","Letter A then ten digits, often with 900 in the middle"],ex:["A164 820 81 26"],chip:["EEPROM ‏(95xxx) أو MCU حسب الرقم","EEPROM (95xxx) or MCU, by number"]},
+vw:{fmt:["ثلاثة حروف/أرقام ثم 959 655 ثم حرف أو حرفين","Three characters, then 959 655, then one or two letters"],ex:["5Q0959655D","5QF 959 655 AQ"],chip:["موثق: SPC560P50L3 في Golf 7 ‏(Siemens 5WK44884) — قراءة وClone بالمالتي بروك","Documented: SPC560P50L3 in Golf 7 (Siemens 5WK44884) — read & clone with Multi-Prog"]},
+audi:{fmt:["ثلاثة حروف/أرقام ثم 959 655 ثم حرف أو حرفين (نظام VAG)","Three characters, then 959 655, then one or two letters (VAG system)"],ex:["5QF 959 655 AQ"],chip:["EEPROM ‏(95xxx) أو MCU ‏(SPC560) حسب الرقم","EEPROM (95xxx) or MCU (SPC560), by number"]},
+skoda:{fmt:["ثلاثة حروف/أرقام ثم 959 655 ثم حرف أو حرفين (نظام VAG)","Three characters, then 959 655, then one or two letters (VAG system)"],ex:["5QF 959 655 AQ"],chip:["EEPROM ‏(95xxx) أو MCU ‏(SPC560) حسب الرقم","EEPROM (95xxx) or MCU (SPC560), by number"]},
+porsche:{fmt:["نظام VAG غالباً: ثلاثة حروف/أرقام ثم 959 655 ثم حرفين","Usually the VAG system: three characters, then 959 655, then letters"],ex:["95B 959 655 xx"],chip:["EEPROM ‏(95xxx) أو MCU حسب الرقم","EEPROM (95xxx) or MCU, by number"]},
+landrover:{fmt:["في النص 14D374 أو 14B321","14D374 or 14B321 in the middle"],ex:["FK72-14D374-AK"],chip:["EEPROM ‏(95xxx) أو MCU حسب الرقم","EEPROM (95xxx) or MCU, by number"]},
+volvo:{fmt:["ثمانية أرقام تبدأ بـ 3، وأحياناً قبلها حرف P","Eight digits starting with 3, sometimes with a P in front"],ex:["P31334542"],chip:["EEPROM ‏(95xxx) أو MCU حسب الرقم","EEPROM (95xxx) or MCU, by number"]},
+hyundai:{fmt:["يبدأ بـ 95910","Starts with 95910"],ex:["95910-G4000"],chip:["EEPROM ‏(95xxx / 25xxx) أو MCU حسب الرقم","EEPROM (95xxx / 25xxx) or MCU, by number"]},
+kia:{fmt:["يبدأ بـ 95910","Starts with 95910"],ex:["95910-G4000"],chip:["EEPROM ‏(95xxx / 25xxx) أو MCU حسب الرقم","EEPROM (95xxx / 25xxx) or MCU, by number"]},
+honda:{fmt:["يبدأ بـ 77960 وينتهي بـ M1 / M2 / M4","Starts with 77960 and ends with M1 / M2 / M4"],ex:["77960-TGG-J320-M4","77960-TG7-X110-M2","77960-T0A-A110-M1"],chip:["موثق في قائمة البرنامج: RH850 ‏(R7F701A223) في الأحدث، وEEPROM ‏95640 / 95320 في الأقدم","In the program list: RH850 (R7F701A223) on newer units, EEPROM 95640 / 95320 on older ones"]},
+nissan:{fmt:["يبدأ بـ 98820 أو 28556 أو K8820","Starts with 98820, 28556 or K8820"],ex:["98820 EB01C"],chip:["EEPROM ‏(93Cxx / 95xxx) أو MCU حسب الرقم","EEPROM (93Cxx / 95xxx) or MCU, by number"]},
+toyota:{fmt:["يبدأ بـ 89170","Starts with 89170"],ex:["89170-60F30"],chip:["EEPROM ‏(93Cxx / 95xxx) أو MCU ‏(Renesas) حسب الرقم","EEPROM (93Cxx / 95xxx) or MCU (Renesas), by number"]},
+ford:{fmt:["في النص 14B321 ‏(RCM)","14B321 in the middle (RCM)"],ex:["6L34-14B321-BA"],chip:["EEPROM ‏(95320 / 95640) أو MCU ‏(XC2361) حسب الرقم","EEPROM (95320 / 95640) or MCU (XC2361), by number"]},
+gm:{fmt:["ثمانية أرقام صافية تبدأ غالباً بـ 13 أو 22 ‏(SDM)","Plain eight digits, usually starting 13 or 22 (SDM)"],ex:["13583044","13533080","22792940"],chip:["EEPROM ‏(95xxx) أو MCU حسب الرقم","EEPROM (95xxx) or MCU, by number"]},
+dodge:{fmt:["يبدأ بـ 560 أو 681 أو 682 أو 683 أو 684 وينتهي بحرفين ‏(ORC)","Starts with 560, 681, 682, 683 or 684 and ends with two letters (ORC)"],ex:["68299147AD"],chip:["EEPROM ‏95512 / 95256 أو MCU ‏(SPC560 / RH850) حسب الرقم","EEPROM 95512 / 95256 or MCU (SPC560 / RH850), by number"]}
+};
+/* Hybrid control unit per make: real unit name, label-number format and examples.
+   Multi-Prog published coverage has no dedicated hybrid battery/inverter list, so
+   this is chip-level (check) work plus the hybrid car's ECU/immo/cluster options. */
+var HYB={
+bmw:{name:["كنترول الهايبرد — SME (إدارة البطارية) / EME","Hybrid Control — SME (battery management) / EME"],fmt:["رقم BMW على ملصق SME/EME","BMW number on the SME/EME label"],ex:[]},
+mercedes:{name:["كنترول الهايبرد — إدارة البطارية والإنفرتر","Hybrid Control — battery & inverter management"],fmt:["حرف A وبعده 10 أرقام","Letter A then ten digits"],ex:[]},
+vw:{name:["كنترول بطارية الهايبرد — J840 / eHybrid","Hybrid Battery Control — J840 / eHybrid"],fmt:["نظام VAG: xxx 915 xxx أو xxx 907 xxx","VAG system: xxx 915 xxx or xxx 907 xxx"],ex:["5QE 915 022 C"]},
+audi:{name:["كنترول الهايبرد — إدارة البطارية TFSI e / e-tron","Hybrid Control — TFSI e / e-tron battery management"],fmt:["نظام VAG على ملصق الوحدة","VAG number on the unit label"],ex:[]},
+skoda:{name:["كنترول الهايبرد — إدارة البطارية iV","Hybrid Control — iV battery management"],fmt:["نظام VAG على ملصق الوحدة","VAG number on the unit label"],ex:[]},
+porsche:{name:["كنترول الهايبرد — إدارة البطارية e-Hybrid","Hybrid Control — e-Hybrid battery management"],fmt:["رقم بورش/Bosch على الملصق","Porsche/Bosch number on the label"],ex:["799.915.622"]},
+landrover:{name:["كنترول بطارية الهايبرد — BECM ‏(PHEV)","Hybrid Battery Control — BECM (PHEV)"],fmt:["رقم لاند روفر على ملصق BECM","Land Rover number on the BECM label"],ex:[]},
+volvo:{name:["كنترول بطارية الهايبرد — BECM ‏(T8 / Recharge)","Hybrid Battery Control — BECM (T8 / Recharge)"],fmt:["ثمانية أرقام تبدأ بـ 3 غالباً","Eight digits, usually starting with 3"],ex:[]},
+hyundai:{name:["كنترول الهايبرد — HPCU / HCU (إنفرتر + تحكم)","Hybrid Control — HPCU / HCU (inverter + control)"],fmt:["يبدأ بـ 36600 غالباً","Usually starts with 36600"],ex:["36600-3D132"]},
+kia:{name:["كنترول الهايبرد — HPCU / HCU (إنفرتر + تحكم)","Hybrid Control — HPCU / HCU (inverter + control)"],fmt:["يبدأ بـ 36600 غالباً","Usually starts with 36600"],ex:["36600-2B110"]},
+honda:{name:["كنترول الهايبرد — وحدة التحكم في الموتور / PCU","Hybrid Control — Motor Control Module / PCU"],fmt:["يبدأ بـ 1B3 غالباً في وحدات PCU الحديثة","Newer PCU units often start with 1B3"],ex:["1B300-5K0-00"]},
+nissan:{name:["كنترول الهايبرد — إنفرتر e-POWER / HEV","Hybrid Control — e-POWER / HEV inverter"],fmt:["رقم نيسان على ملصق الإنفرتر","Nissan number on the inverter label"],ex:[]},
+toyota:{name:["كنترول الهايبرد — Hybrid Vehicle Control ECU ‏(HV ECU)","Hybrid Control — Hybrid Vehicle Control ECU (HV ECU)"],fmt:["يبدأ بـ 89981 أو 89980","Starts with 89981 or 89980"],ex:["89981-33012","89980-06020"]},
+ford:{name:["كنترول بطارية الهايبرد — BECM","Hybrid Battery Control — BECM"],fmt:["رقم فورد على ملصق BECM","Ford number on the BECM label"],ex:[]},
+gm:{name:["كنترول الهايبرد — HPCM / BECM","Hybrid Control — HPCM / BECM"],fmt:["يبدأ بـ 242 غالباً في وحدات Volt/Bolt","Volt/Bolt units often start with 242"],ex:["24274770"]},
+dodge:{name:["كنترول الهايبرد — HCP / BPCM ‏(4xe)","Hybrid Control — HCP / BPCM (4xe)"],fmt:["رقم Mopar على ملصق الوحدة","Mopar number on the unit label"],ex:[]}
+};
+Object.keys(DATA).forEach(function(k){var h=HYB[k];if(!h)return;
+ UNITNAME[k+".hybrid"]=h.name;
+ DATA[k].mods.unshift({id:"hybrid",ic:"⚡",name:h.name[0],
+ desc:"وحدة التحكم في نظام الهايبرد وبطارية الجهد العالي",
+ y:[2000,2026],lvl:"check",
+ types:["EEPROM ‏(24Cxx / 93Cxx / 95xxx) أو MCU ‏(Renesas / NXP / Infineon) حسب رقم الوحدة","رقم الملصق: "+h.fmt[0]],
+ method:"Bench بعد عزل الجهد العالي وفك الوحدة — قراءة الشريحة مباشرة أو توصيل حسب مخطط البرنامج",
+ ops:["قراءة وكتابة بيانات الوحدة على مستوى الشريحة (EEPROM / D-Flash) حيث الشريحة مدعومة في البرنامج","حفظ نسخة أصلية كاملة قبل أي تعديل أو استبدال","نسخ (Clone) بيانات الوحدة إلى وحدة بديلة مطابقة برقم القطعة نفسه","الشغل المرافق في عربية الهايبرد: ECU المحرك والإيموبلايزر والعدادات من الخيارات تحت"],
+ need:"مخطط توصيل البرنامج + أدابتر الشريحة المناسب + عزل جهد عالي آمن",
+ warn:"⚡ جهد عالي: افصل فيشة الخدمة (Service Plug) وانتظر حسب كتيب العربية، والبس قفازات عازلة، وما تلمس الكابلات البرتقالية قبل التأكد من انعدام الجهد. مالتي بروك ما بيبرمج بطارية الجهد العالي ولا مرحلة قدرة الإنفرتر ولا بيعمل معايرة BMS — دي بجهاز تشخيص/وكيل. أكّد رقم الوحدة/الشريحة داخل البرنامج قبل الفك."})});
+
+function eraOld(){if(sel.year)return sel.year<=2013;
+ var m=DATA[sel.brand].models.filter(function(x){return x[0]===sel.model})[0];
+ return !!(m&&m[2]<=2013)}
+function modImgFile(m){var b=sel.brand;
+ if(m.id==="srs")return "srs-"+b;
+ if(m.id==="hybrid")return "hybrid-"+b;
+ if(m.id==="mqb")return "cluster-"+b;
+ if(m.id==="dash")return "cluster-"+b+(((b==="vw"||b==="audi"||b==="skoda")||eraOld())?"-old":"");
+ if(m.id==="ecu")return "ecu-"+b;
+ if(m.id==="tcu")return "tcu-"+b;
+ if(m.id==="frm")return "frm-bmw";
+ if(m.id==="cas")return "immo-bmw-cas";
+ if(m.id==="fem")return "immo-bmw-fem";
+ if(m.id==="ews")return "immo-bmw-ews";
+ if(m.id==="ezs")return "immo-mercedes";
+ if(m.id==="elv")return "immo-mercedes-elv";
+ return "immo-"+b}
+function modImg(m,x){return '<img src="assets/multi-prog/'+modImgFile(m)+'.jpg" alt="'+brandName(sel.brand)+" — "+x.name+'" loading="lazy" width="720" height="540">'}
+var lang="ar", sel={brand:null,year:null,model:null}, curMod=null, stage=1, mode="all";
+var IMMO_IDS={cas:1,fem:1,ews:1,ezs:1,bcm:1,bcm2:1,cem:1,rfa:1,mqb:1,elv:1,eeprom:1};
+var $=function(id){return document.getElementById(id)};
+var yearEl=$("year"),brandEl=$("brand"),modelEl=$("model"),goEl=$("go");
+function t(){return STR[lang]}
+function brandName(k){return lang==="ar"?DATA[k].en+" "+DATA[k].ar:DATA[k].ar}
+function modelName(m){return lang==="en"?(MODEL_EN[m]||m):m}
+function modText(m){if(m.id==="srs"&&lang==="en"){var ok=m.lvl==="ok",un=UNITNAME[sel.brand+".srs"];return{
+ name:un?un[1]:"Airbag SRS — Crash Module",desc:ok?"In the Airbag Modules list inside the program":"Read and write unit data at chip level",
+ types:ok?["SRS units for this make in the program list (documented examples: VW with SPC560, Honda with RH850)"]:["EEPROM (24Cxx / 93Cxx / 95xxx) or MCU (SPC / RH850 / Renesas) depending on unit number"],
+ method:"Bench after removing the unit — wiring from the program diagram or read the chip directly",
+ ops:["Read and write airbag unit data (EEPROM / D-Flash / P-Flash)","Save a full original backup before any change","Clone the unit to a matching replacement","Write a clean post-crash file where a correct file for the same unit number is available"],
+ need:"Program wiring diagram + the right chip adapter",
+ warn:"Multi-Prog reads and writes the data, but clearing crash data is not automatic on most units — you need a correct clean file or manual editing. Disconnect the battery and wait before removal, replace deployed parts, then scan and clear faults with a diagnostic tool and confirm the airbag lamp is off."}}
+ if(m.id==="hybrid"&&lang==="en"){var hh=HYB[sel.brand];return{
+ name:hh?hh.name[1]:"Hybrid Control Unit",desc:"Hybrid system and high-voltage battery control unit",
+ types:["EEPROM (24Cxx / 93Cxx / 95xxx) or MCU (Renesas / NXP / Infineon), by unit number","Label number: "+(hh?hh.fmt[1]:"on the unit label")],
+ method:"Bench after high-voltage isolation and unit removal — read the chip directly or wire per the program diagram",
+ ops:["Read and write unit data at chip level (EEPROM / D-Flash) where the chip is supported in the program","Save a full original backup before any change or replacement","Clone the unit data to a replacement with the exact same part number","Related work on the hybrid car: engine ECU, immobilizer and cluster from the options below"],
+ need:"Program wiring diagram + the right chip adapter + safe high-voltage isolation",
+ warn:"⚡ High voltage: remove the service plug and wait as the car manual says, wear insulated gloves, and do not touch the orange cables before confirming no voltage. Multi-Prog does not program the high-voltage battery or the inverter power stage and does not calibrate the BMS — that needs a diagnostic/dealer tool. Confirm the unit/chip number inside the program before removal."}}
+ var e=EN[sel.brand+"."+m.id],x;
+ if(lang==="en"&&e)x={name:e.n,desc:e.d,types:e.t,method:e.m,ops:e.o,need:e.need,warn:e.w};
+ else if(lang==="en"&&m.id==="dash")x={name:"Instrument Cluster",desc:"Read and write cluster data at chip level",
+  types:["EEPROM (93Cxx / 24Cxx / 95xxx) or MCU, by cluster number"],
+  method:"Bench after removing the cluster — read the chip directly or wire per the program diagram",
+  ops:["Read and write cluster data (EEPROM / D-Flash)","Save a full original backup before any change","Transfer the original cluster data when replacing the cluster (legal calibration on replacement)"],
+  need:"The right chip adapter + program diagram",
+  warn:"Any mileage change must have a documented legal reason (cluster replacement) — otherwise it is not allowed. Confirm the cluster/chip number inside the program before removal."};
+ else x={name:m.name,desc:m.desc,types:m.types,method:m.method,ops:m.ops,need:m.need,warn:m.warn};
+ var un=UNITNAME[sel.brand+"."+m.id];
+ if(un)x.name=un[lang==="en"?1:0];
+ return x}
+function carLabel(){return brandName(sel.brand)+" — "+modelName(sel.model)+(sel.year?" — "+sel.year:"")}
+function hasModel(k,y){return DATA[k].models.some(function(m){return y>=m[1]&&y<=m[2]})}
+function fillYears(){yearEl.innerHTML='<option value="">'+t().pickYear+'</option>';
+ for(var y=2026;y>=2000;y--){var o=document.createElement("option");o.value=y;o.textContent=y;
+  o.disabled=sel.brand?!hasModel(sel.brand,y):!Object.keys(DATA).some(function(k){return hasModel(k,y)});
+  yearEl.appendChild(o)}
+ yearEl.value=sel.year||"";yearEl.classList.toggle("filled",!!sel.year)}
+function fillBrands(){brandEl.innerHTML='<option value="">'+t().pickBrand+'</option>';
+ Object.keys(DATA).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=brandName(k);
+  o.disabled=!!sel.year&&!hasModel(k,sel.year);brandEl.appendChild(o)});
+ brandEl.value=sel.brand||"";brandEl.classList.toggle("filled",!!sel.brand)}
+function fillModels(){modelEl.innerHTML="";
+ if(!sel.brand){modelEl.innerHTML='<option value="">'+t().brandFirst+'</option>';modelEl.disabled=true;$("modelHint").textContent="";return}
+ var ms=DATA[sel.brand].models.filter(function(m){return !sel.year||(sel.year>=m[1]&&sel.year<=m[2])});
+ if(!ms.length){modelEl.innerHTML='<option value="">'+t().noModels+'</option>';modelEl.disabled=true;sel.model=null;return}
+ if(sel.model&&!ms.some(function(m){return m[0]===sel.model}))sel.model=null;
+ modelEl.disabled=false;modelEl.innerHTML='<option value="">'+t().pickModel+'</option>';
+ ms.forEach(function(m){var o=document.createElement("option");o.value=m[0];o.textContent=modelName(m[0])+" ("+m[1]+"–"+m[2]+")";modelEl.appendChild(o)});
+ modelEl.value=sel.model||"";modelEl.classList.toggle("filled",!!sel.model);$("modelHint").textContent=t().modelCount(DATA[sel.brand].models.length)}
+function update(){goEl.disabled=!(sel.brand&&sel.model);
+ yearEl.classList.toggle("filled",!!sel.year);brandEl.classList.toggle("filled",!!sel.brand);
+ modelEl.classList.toggle("filled",!!sel.model);
+ var h=$("selHint"),combo=sel.brand&&sel.year&&!hasModel(sel.brand,sel.year);
+ h.textContent=combo?t().noCombo:!sel.brand?t().needBrand:!sel.model?t().needModel:t().ready;
+ h.className="hint"+(combo?" warn":"")}
+function clearResults(){curMod=null;$("mods").innerHTML="";$("detail").innerHTML="";
+ $("sumCar").textContent="";$("sumCar2").textContent="";$("sumMod").textContent="";
+ $("verdict").className="verdict hidden";$("modNote").textContent=""}
+function lvlTag(l){return l==="ok"?'<span class="tag ok">'+t().lvlOk+'</span>':l==="warn"?'<span class="tag warn">'+t().lvlWarn+'</span>':'<span class="tag check">'+t().lvlCheck+'</span>'}
+function renderMods(){var mods=DATA[sel.brand].mods.filter(function(m){return (!sel.year||(sel.year>=m.y[0]&&sel.year<=m.y[1]))&&
+  (mode==="all"?true:mode==="srs"?m.id==="srs":mode==="dash"?(m.id==="dash"||m.id==="mqb"):mode==="hybrid"?(m.id==="hybrid"||m.id==="ecu"||m.id==="dash"||m.id==="mqb"||!!IMMO_IDS[m.id]):!!IMMO_IDS[m.id])});
+ $("sumCar").textContent=carLabel();
+ var v=$("verdict");
+ if(mode==="all"){v.className="verdict all";v.textContent=t().verdictAll}
+ else if(mode==="hybrid"){v.className="verdict check";v.textContent=t().verdictHybrid}
+ else{var supported=mods.some(function(m){return m.lvl==="ok"});
+  v.className="verdict "+(supported?"ok":"check");
+  v.textContent=supported?(mode==="srs"?t().verdictSrsOk:mode==="dash"?t().verdictDashOk:t().verdictImmoOk):t().verdictCheck}
+ $("modNote").textContent=mods.length?t().modsNote(mods.length):t().modsNone;
+ var box=$("mods");box.innerHTML="";
+ mods.forEach(function(m){var x=modText(m),b=document.createElement("button");b.className="mod";
+  var pn=(m.id==="srs"&&SRSPN[sel.brand])?SRSPN[sel.brand].fmt[lang==="en"?1:0]:(m.id==="hybrid"&&HYB[sel.brand])?HYB[sel.brand].fmt[lang==="en"?1:0]:null;
+  b.innerHTML='<div class="ph">'+modImg(m,x)+'<span class="phlabel">'+t().realPhoto+" — "+brandName(sel.brand)+'</span></div><div class="bd"><h3>'+x.name+"</h3><p>"+x.desc+'</p><p class="carline">'+carLabel()+"</p>"+(pn?'<p class="pnline">'+t().pnLine(pn)+"</p>":"")+lvlTag(m.lvl)+'<div class="go">'+t().viewOps+"</div></div>";
+  b.onclick=function(){curMod=m;showDetail()};box.appendChild(b)})}
+function serialBox(m){var s=t(),li=lang==="en"?1:0,d=null,note=s.serialNote,steps=s.serialSteps;
+ if(m.id==="srs"&&SRSPN[sel.brand])d=SRSPN[sel.brand];
+ else if(m.id==="hybrid"&&HYB[sel.brand]){d={fmt:HYB[sel.brand].fmt,ex:HYB[sel.brand].ex,chip:null};note=s.hybridSerialNote;steps=s.hybridSteps}
+ if(!d)return "";
+ var chips=d.ex.length?'<p>'+s.serialEx+'</p><div class="pnchips">'+d.ex.map(function(n){return '<button type="button" class="pnchip" data-pn="'+n+'">'+n+"</button>"}).join("")+"</div>":"";
+ return '<div class="serialbox"><h3>'+s.serialTitle+"</h3><p>"+s.serialFmt+" <b>"+d.fmt[li]+"</b></p>"+chips+
+  (d.chip?"<p>"+s.serialChip+" <b>"+d.chip[li]+"</b></p>":"")+
+  "<ol>"+steps.map(function(v){return "<li>"+v+"</li>"}).join("")+"</ol><p>"+note+"</p></div>"}
+function renderDetail(){var m=curMod,x=modText(m);
+ $("sumCar2").textContent=carLabel();$("sumMod").textContent=x.name;
+ var ops=x.ops.map(function(o){return '<li><span class="tick">✓</span><span>'+o+"</span></li>"}).join("");
+ var types=x.types.map(function(v){return "<li>"+v+"</li>"}).join("");
+ $("detail").innerHTML='<div class="detail-top"><figure>'+modImg(m,x)+"<figcaption>"+(m.id==="srs"?t().srsImgNote(x.name,carLabel()):t().imgNote(x.name,carLabel()))+'</figcaption></figure><div><h2>'+x.name+"</h2><p class='note' style='margin:0'>"+x.desc+" · "+carLabel()+"</p>"+lvlTag(m.lvl)+"</div></div>"+
+  serialBox(m)+
+  "<h3 style='margin:18px 0 4px'>"+t().ops+"</h3><ul class='ops'>"+ops+"</ul>"+
+  "<div class='grid'><div class='box'><h3>"+t().types+"</h3><ul>"+types+"</ul></div>"+
+  "<div class='box'><h3>"+t().method+"</h3><p style='margin:0'>"+x.method+"</p><h3 style='margin-top:14px'>"+t().need+"</h3><p style='margin:0'>"+x.need+"</p></div></div>"+
+  "<div class='warnbox'>⚠️ "+x.warn+"</div><p class='note' style='margin-top:14px'>"+t().workflow+"</p>"}
+function showStage(n){stage=n;
+ $("step1").classList.toggle("hidden",n!==1);
+ $("step2").classList.toggle("hidden",n!==2);
+ $("step3").classList.toggle("hidden",n!==3);
+ var el=$("step"+n);window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-14),behavior:"smooth"})}
+function showDetail(){renderDetail();showStage(3)}
+function renderStatic(){var s=t();
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.title=s.title;$("logo").alt=s.logoAlt;
+ $("heroTitle").innerHTML=s.hero;$("heroText").textContent=s.heroText;$("heroBadge").textContent=s.badge;
+ $("deviceCap").textContent=s.deviceCap;
+ var _mk=Object.keys(DATA).length,_md=Object.keys(DATA).reduce(function(a,k){return a+DATA[k].models.length},0);$("heroStats").innerHTML="<span><b>"+_mk+"</b> "+(lang==="ar"?"ماركة":"makes")+"</span><span><b>"+_md+"</b> "+(lang==="ar"?"موديل سيارة":"car models")+"</span><span>"+(lang==="ar"?"صورة واسم حقيقي لكل كنترول":"Real photo & name for every unit")+"</span>";
+ $("lblYear").textContent=s.year;$("lblBrand").textContent=s.brand;$("lblModel").textContent=s.model;
+ goEl.textContent=mode==="immo"?s.goImmo:mode==="srs"?s.goSrs:mode==="dash"?s.goDash:mode==="hybrid"?s.goHybrid:s.go;
+ $("back1").textContent=s.backCar;$("back2").textContent=s.backMods;
+ $("modeImmoT").textContent=s.modeImmo;$("modeImmoS").textContent=s.modeImmoS;
+ $("modeSrsT").textContent=s.modeSrs;$("modeSrsS").textContent=s.modeSrsS;
+ $("modeAllT").textContent=s.modeAll;$("modeAllS").textContent=s.modeAllS;
+ $("modeDashT").textContent=s.modeDash;$("modeDashS").textContent=s.modeDashS;
+ $("modeHybridT").textContent=s.modeHybrid;$("modeHybridS").textContent=s.modeHybridS;
+ $("modeAllBtn").classList.toggle("on",mode==="all");
+ $("modeImmo").classList.toggle("on",mode==="immo");$("modeSrs").classList.toggle("on",mode==="srs");
+ $("modeDash").classList.toggle("on",mode==="dash");
+ $("modeHybrid").classList.toggle("on",mode==="hybrid");
+ $("modeAllBtn").setAttribute("aria-pressed",mode==="all");
+ $("modeImmo").setAttribute("aria-pressed",mode==="immo");$("modeSrs").setAttribute("aria-pressed",mode==="srs");
+ $("modeDash").setAttribute("aria-pressed",mode==="dash");
+ $("modeHybrid").setAttribute("aria-pressed",mode==="hybrid");
+ $("tricksTitle").textContent=s.tricksTitle;$("tricksSub").textContent=s.tricksSub;
+ $("tricks").innerHTML=s.tricks.map(function(x){return '<div class="trick"><h3>'+x[0]+"</h3><p>"+x[1]+"</p>"+
+  (x.length>2?"<ol>"+x.slice(2).map(function(li){return "<li>"+li+"</li>"}).join("")+"</ol>":"")+"</div>"}).join("");
+ var fw=1120,fh=150,step=fw/5;
+ $("flowDiagram").innerHTML='<svg viewBox="0 0 '+fw+" "+fh+'" role="img" aria-label="'+s.flow.join(" - ")+'">'+
+  s.flow.map(function(label,i){var x=step*i+step/2,rtl=lang==="ar",cx=rtl?fw-x:x;
+   var words=label.split(" "),lines=[],cur="";
+   words.forEach(function(w){if((cur+" "+w).length>18){lines.push(cur);cur=w}else cur=cur?cur+" "+w:w});lines.push(cur);
+   var txt=lines.map(function(ln,j){return '<text x="'+cx+'" y="'+(88+j*22)+'" fill="#f2f3f5" font-size="19" font-weight="700" text-anchor="middle" font-family="Cairo,sans-serif">'+ln+"</text>"}).join("");
+   var arrow=i<4?'<text x="'+(rtl?cx-step/2:cx+step/2)+'" y="52" fill="#d4af37" font-size="30" font-weight="900" text-anchor="middle">'+(rtl?"←":"→")+"</text>":"";
+   return '<circle cx="'+cx+'" cy="42" r="24" fill="#d4af37"/><text x="'+cx+'" y="50" fill="#111" font-size="22" font-weight="900" text-anchor="middle" font-family="Cairo,sans-serif">'+(i+1)+"</text>"+txt+arrow}).join("")+"</svg>";
+ $("beforeTitle").textContent=s.before;
+ $("beforeList").innerHTML=s.beforeList.map(function(x){return "<li>"+x+"</li>"}).join("");
+ $("footNote").textContent=s.foot;
+ $("footSrc").innerHTML=s.src+' <a href="https://godiag.com/products/xhorse-multi-prog-programmer" target="_blank" rel="noopener">'+s.srcList[0]+'</a> · <a href="https://www.otoideal.com/en/xhorse-multi-prog-ecu-and-transmission-programming-device" target="_blank" rel="noopener">'+s.srcList[1]+'</a> · <a href="http://blog.xhorsetool.com/xhorse-multi-prog-programmer-for-everything-full-adapters-godiag-book/" target="_blank" rel="noopener">'+s.srcList[2]+'</a> · <a href="https://crashreset.co.uk/find-airbag-module-part-number.html" target="_blank" rel="noopener">'+(lang==="ar"?"أشكال أرقام وحدات الأيرباك":"Airbag module part-number formats")+'</a> · <a href="http://blog.obdii365.com/2025/03/02/cg100-vs-xhorse-multi-prog-to-repair-vw-golf-7-airbag/" target="_blank" rel="noopener">'+(lang==="ar"?"مثال أيرباك VW Golf 7 بالمالتي بروك":"VW Golf 7 airbag with Multi-Prog")+"</a>";
+ $("footBrand").textContent=s.footBrand;
+ $("langAr").classList.toggle("on",lang==="ar");$("langEn").classList.toggle("on",lang==="en");
+ $("langAr").setAttribute("aria-pressed",lang==="ar");$("langEn").setAttribute("aria-pressed",lang==="en");
+ fillYears();fillBrands();fillModels();update();
+ if(stage>=2&&sel.brand)renderMods();
+ if(stage===3&&curMod)renderDetail()}
+yearEl.onchange=function(){sel.year=yearEl.value?+yearEl.value:null;
+ if(sel.brand&&sel.model&&!DATA[sel.brand].models.some(function(m){return m[0]===sel.model&&sel.year>=m[1]&&sel.year<=m[2]}))sel.model=null;
+ clearResults();fillBrands();fillModels();update()};
+brandEl.onchange=function(){sel.brand=brandEl.value||null;sel.model=null;
+ clearResults();fillYears();fillModels();update()};
+modelEl.onchange=function(){sel.model=modelEl.value||null;clearResults();update()};
+goEl.onclick=function(){if(!(sel.brand&&sel.model))return;renderMods();showStage(2)};
+function setMode(m){if(mode===m&&stage!==3)return;mode=m;curMod=null;
+ if(stage===3)stage=2;
+ renderStatic();
+ if(stage===2)showStage(2)}
+$("modeAllBtn").onclick=function(){setMode("all")};
+$("modeImmo").onclick=function(){setMode("immo")};
+$("modeSrs").onclick=function(){setMode("srs")};
+$("modeDash").onclick=function(){setMode("dash")};
+$("modeHybrid").onclick=function(){setMode("hybrid")};
+$("back1").onclick=function(){showStage(1)};
+$("back2").onclick=function(){renderMods();showStage(2)};
+$("detail").addEventListener("click",function(ev){var b=ev.target.closest?ev.target.closest(".pnchip"):null;if(!b)return;
+ var n=b.getAttribute("data-pn"),old=b.textContent;
+ function done(){b.textContent=t().copied+" "+n;setTimeout(function(){b.textContent=old},1600)}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(n).then(done,function(){done()});else done()});
+$("langAr").onclick=function(){if(lang!=="ar"){lang="ar";renderStatic()}};
+$("langEn").onclick=function(){if(lang!=="en"){lang="en";renderStatic()}};
+renderStatic();
+</script>
+</body>
+</html>
