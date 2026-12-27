@@ -212,15 +212,15 @@
 <button id="noor-bubble" type="button" aria-haspopup="dialog" aria-expanded="false">
   <img src="assets/noor-avatar.jpg?v=20261227b" alt="" />
   <span class="bdot"></span>
-  <span id="bubble-label">اسأل نور</span>
+  <span id="bubble-label">اسأل أوتو سودان | Ask Auto Sudan</span>
 </button>
 
-<div id="noor-panel" role="dialog" aria-label="Noor chat">
+<div id="noor-panel" role="dialog" aria-label="Auto Sudan chat">
   <div class="chat-head">
     <img src="assets/noor-avatar.jpg?v=20261227b" alt="نور" />
     <div class="who">
-      <b id="chat-name">نور</b>
-      <span><span class="dot"></span><span id="chat-status">مساعدة أوتو سودان — ترد على الأسئلة العامة</span></span>
+      <b id="chat-name">Auto Sudan</b>
+      <span><span class="dot"></span><span id="chat-status">مساعد أوتو سودان — يرد على الأسئلة العامة</span></span>
     </div>
     <button class="icon-btn" id="chat-lang" type="button" aria-label="Language">EN</button>
     <button class="icon-btn" id="chat-close" type="button" aria-label="Close">✕</button>
@@ -272,20 +272,20 @@ var NOOR_KB = [
   {
     id: "salaam", weight: 3,
     keys: ["السلام عليكم", "سلام عليكم", "assalamu alaikum"],
-    ar: "وعليكم السلام ورحمة الله وبركاته! أهلاً بيك في أوتو سودان، أنا نور. كيف أقدر أساعدك؟",
-    en: "Wa alaikum assalam! Welcome to Auto Sudan, I'm Noor. How can I help you?"
+    ar: "وعليكم السلام ورحمة الله وبركاته! أهلاً بيك في أوتو سودان، أنا مساعد أوتو سودان. كيف أقدر أساعدك؟",
+    en: "Wa alaikum assalam! Welcome to Auto Sudan, I'm the Auto Sudan assistant. How can I help you?"
   },
   {
     id: "greeting", weight: 1,
     keys: ["سلام", "مرحبا", "اهلا", "هلا", "صباح", "مساء", "هاي", "hello", "hi", "hey", "good morning", "good evening"],
-    ar: "أهلاً بيك في أوتو سودان! أنا نور، مساعدة الفريق. أقدر أجاوبك عن خدماتنا ودليل المفاتيح والأسعار والمناطق. شنو سؤالك؟",
-    en: "Welcome to Auto Sudan! I'm Noor, the team assistant. I can help with our services, the key guide, prices and areas we cover. What would you like to know?"
+    ar: "أهلاً بيك في أوتو سودان! أنا مساعد أوتو سودان. أقدر أجاوبك عن خدماتنا ودليل المفاتيح والأسعار والمناطق. شنو سؤالك؟",
+    en: "Welcome to Auto Sudan! I'm the Auto Sudan assistant. I can help with our services, the key guide, prices and areas we cover. What would you like to know?"
   },
   {
-    id: "who", weight: 2,
+    id: "owner", weight: 5, keys: ["من صاحب", "صاحب الموقع", "صاحب اوتو", "صاحب العمل", "مالك الموقع", "من هو علي", "علي عثمان", "ali osman", "who owns", "owner"], ar: "صاحب أوتو سودان هو علي عثمان، كهربائي سيارات متخصص في تشخيص كهرباء السيارات وبرمجة المفاتيح وكمبيوتر السيارة. خبرته هي أساس الخدمة هنا، ويسعده مساعدتك في فهم مشكلة سيارتك واختيار الحل المناسب.", en: "Auto Sudan is run by Ali Osman, an automotive electrician specialising in car electrical diagnostics, key programming and ECU work. His experience is at the heart of the service, and he is happy to help you understand your car problem and choose the right fix." }, { id: "joke", weight: 3, keys: ["نكته", "اضحكني", "ضحكني", "joke", "make me laugh", "funny"], ar: "حاضر، واحدة خفيفة 😄 ليه السيارة تحب الهدوء؟ لأن أي كهربا زيادة تربكها! طيب، نرجع للجد: كيف أقدر أساعدك في سيارتك اليوم؟", en: "Here is a light one 😄 Why do cars love calm days? Because too much electricity really shocks them! Now, back to business: how can I help with your car today?" }, { id: "who", weight: 2,
     keys: ["من انت", "من انتي", "انتي منو", "انت منو", "اسمك", "who are you", "your name", "are you a robot", "are you ai"],
-    ar: "أنا نور، مساعدة أوتو سودان على الموقع. أرد على الأسئلة العامة عن خدماتنا، ولو سؤالك يحتاج الفني نفسه بحوّلك لواتساب طوالي.",
-    en: "I'm Noor, Auto Sudan's assistant on this website. I answer general questions about our services, and if your question needs the technician himself, I'll pass you to WhatsApp."
+    ar: "أنا مساعد أوتو سودان على الموقع. أرد على الأسئلة العامة عن خدماتنا، ولو سؤالك يحتاج الفني نفسه بحوّلك لواتساب طوالي.",
+    en: "I'm the Auto Sudan assistant on this website. I answer general questions about our services, and if your question needs the technician himself, I'll pass you to WhatsApp."
   },
   {
     id: "keyguide", weight: 3,
@@ -400,7 +400,7 @@ function noorAnswer(question, langHint) {
     if (score > bestScore) { bestScore = score; best = item; }
   }
   if (!best) {
-    return { id: "fallback", lang: lang, text: NOOR_FALLBACK[lang], link: null, wa: true };
+    return { id: "fallback", lang: lang, text: NOOR_FALLBACK[lang], link: null, wa: false };
   }
   return { id: best.id, lang: lang, text: best[lang], link: best.link || null, wa: !!best.wa };
 }
@@ -409,19 +409,19 @@ function noorAnswer(question, langHint) {
 /* ---------------- widget UI ---------------- */
 var UI = {
   ar: {
-    bubble: "اسأل نور", name: "نور",
-    status: "مساعدة أوتو سودان — ترد على الأسئلة العامة",
+    bubble: "اسأل أوتو سودان | Ask Auto Sudan", name: "Auto Sudan",
+    status: "مساعد أوتو سودان — يرد على الأسئلة العامة",
     placeholder: "اكتب سؤالك هنا…",
-    welcome: "أهلاً بيك في أوتو سودان! أنا نور 👋\nاسألني عن خدماتنا، دليل المفاتيح، الأسعار أو المناطق البنغطيها — بالعربي أو الإنجليزي.",
+    welcome: "أهلاً وسهلاً بيك في أوتو سودان! أنا مساعد أوتو سودان 👋\nاسألني عن خدماتنا، دليل المفاتيح، الأسعار أو المناطق البنغطيها — بالعربي أو الإنجليزي.",
     waBtn: "تواصل واتساب", keyGuideBtn: "افتح دليل المفاتيح", multiProgBtn: "افتح دليل Multi-Prog", siteBtn: "الموقع الرسمي",
     waIntro: "مرحباً أوتو سودان، عندي استفسار: ",
     chips: ["شنو خدماتكم؟", "دليل المفاتيح", "كم السعر؟", "وين بتشتغلوا؟", "أحجز خدمة"]
   },
   en: {
-    bubble: "Ask Noor", name: "Noor",
+    bubble: "اسأل أوتو سودان | Ask Auto Sudan", name: "Auto Sudan",
     status: "Auto Sudan assistant — general questions",
     placeholder: "Type your question…",
-    welcome: "Welcome to Auto Sudan! I'm Noor 👋\nAsk me about our services, the key guide, prices or the areas we cover — in Arabic or English.",
+    welcome: "Welcome to Auto Sudan! I'm the Auto Sudan assistant 👋\nAsk me about our services, the key guide, prices or the areas we cover — in Arabic or English.",
     waBtn: "Chat on WhatsApp", keyGuideBtn: "Open the key guide", multiProgBtn: "Open the Multi-Prog guide", siteBtn: "Official website",
     waIntro: "Hello Auto Sudan, I have a question: ",
     chips: ["What services do you offer?", "Key guide", "How much does it cost?", "Which areas do you cover?", "Book a service"]
