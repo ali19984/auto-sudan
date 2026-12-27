@@ -19,11 +19,11 @@ jobs:
           cleanup = Path('noor-publish/hero-cleanup.css').read_text(encoding='utf-8')
           style = re.search(r'<style>(.*?)</style>', widget, re.S).group(1)
           root_vars = re.search(r':root\{([^}]*)\}', style).group(1)
-          bubble_css = style[style.index('/* Noor bubble */'):style.rindex('@media')]
-          media_tail = style[style.rindex('@media'):]
+          bubble_css = style[style.index('/* ---------- Noor bubble ---------- */'):style.index('@media (max-width:820px)')]
+          media_tail = style[style.index('@media (max-width:820px)'):]
           media_noor = ''.join(re.findall(r'#noor-(?:panel|bubble)\{[^}]*\}', media_tail))
           css = '#noor-bubble,#noor-panel{' + root_vars + 'font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;}'
-          css += '#noor-bubble *,#noor-panel *{box-sizing:border-box;}' + bubble_css
+          css += '#noor-bubble *,#noor-panel *{box-sizing:border-box;}#noor-panel .dot{width:9px;height:9px;border-radius:50%;background:#25d366;display:inline-block;flex:0 0 auto;}#noor-panel button,#noor-panel input{font-family:inherit;}' + bubble_css
           css += '@media (max-width:820px){' + media_noor + '}'
           assert '.hero' not in css and 'body{' not in css
           html_part = widget[widget.index('<!-- Noor chat widget -->'):widget.index('<script>')].strip()
@@ -34,10 +34,10 @@ jobs:
           Path(avatar).write_bytes(base64.b64decode(m.group(2)))
           html_part = re.sub(r'src="data:image/\w+;base64,[^"]+"', 'src="' + avatar + '"', html_part)
           script = re.search(r'<script>(.*?)</script>', widget, re.S).group(1)
-          script = re.sub(r'\s*document\.querySelectorAll\("\[data-ar\]"\)\.forEach\(function\(el\)\{.*?\}\);', '', script, flags=re.S)
+          script = re.sub(r'\s*document\.querySelectorAll\("\[data-ar\]"\)\.forEach\(function\s*\(el\)\{.*?\}\);', '', script, flags=re.S)
           lines = [ln for ln in script.splitlines() if 'hero-ask' not in ln and 'lang-toggle' not in ln and 'document.documentElement.lang' not in ln and 'document.documentElement.dir' not in ln]
           script = '\n'.join(lines).strip()
-          assert 'اسأل نور' in html_part and 'thanks' in script and 'wa.me/971557789224' in script
+          assert 'اسأل نور' in html_part and 'thanks' in script and '971557789224' in script
           script = '(function(){\n' + script + '\n})();'
           index = Path('index.html').read_text(encoding='utf-8')
           def div_span(html, cls):
