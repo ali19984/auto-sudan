@@ -1,0 +1,45 @@
+name: publish-guides
+on:
+  push:
+    paths: [guides-publish.zip]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and publish guides
+        run: |
+          set -eux
+          rm -rf /tmp/pkg && mkdir -p /tmp/pkg
+          unzip -q guides-publish.zip -d /tmp/pkg
+          cp /tmp/pkg/key-guide.html /tmp/pkg/multi-prog-guide.html .
+          mkdir -p assets/multi-prog assets/hardware
+          cp /tmp/pkg/assets/multi-prog/*.jpg assets/multi-prog/
+          cp /tmp/pkg/assets/hardware/*.jpg assets/hardware/
+          cp /tmp/pkg/assets/auto-sudan-logo.jpg assets/
+          ls assets/multi-prog | wc -l
+          ls assets/hardware | wc -l
+          python3 - <<'PY'
+          import re, pathlib
+          snip = pathlib.Path('/tmp/pkg/index-cards-snippet.txt').read_text(encoding='utf-8')
+          snip = re.sub(r'<!--.*?-->', '', snip, flags=re.S).strip()
+          assert 'multi-prog-guide.html' in snip and 'key-guide.html' in snip
+          idx = pathlib.Path('index.html')
+          html = idx.read_text(encoding='utf-8')
+          assert 'id="app"' in html
+          pat = re.compile(r'(<section id="about".*?<div class="feature-grid">)<article class="feature-card">.*?</article>(</div>)', re.S)
+          new, n = pat.subn(lambda m: m.group(1) + snip + m.group(2), html, count=1)
+          assert n == 1, 'about card pattern not found'
+          assert 'id="app"' in new and 'multi-prog-guide.html' in new
+          idx.write_text(new, encoding='utf-8')
+          print('index.html updated')
+          PY
+          rm guides-publish.zip .github/workflows/publish-guides.yml
+          git config user.name "ali19984"
+          git config user.email "ali19984@users.noreply.github.com"
+          git add -A key-guide.html multi-prog-guide.html index.html assets guides-publish.zip .github/workflows/publish-guides.yml
+          git status --short
+          git commit -m "Publish updated key guide and Multi-Prog guide"
+          git push
