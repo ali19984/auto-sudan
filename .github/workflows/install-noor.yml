@@ -41,7 +41,7 @@ jobs:
           script = '(function(){\n' + script + '\n})();'
           index = Path('index.html').read_text(encoding='utf-8')
           def div_span(html, cls):
-              start = html.index('<div class="' + cls + '">')
+              start = re.search(r'<div class="' + cls + r'"[^>]*>', html).start()
               depth = 0
               for mm in re.finditer(r'<div\b[^>]*>|</div>', html[start:]):
                   depth += 1 if mm.group(0).startswith('<div') else -1
@@ -58,16 +58,16 @@ jobs:
           by_href = dict(zip(anchors, full))
           key = next(v for k, v in by_href.items() if 'key-guide' in k)
           multi = next(v for k, v in by_href.items() if 'multi-prog' in k)
-          sub = next(v for k, v in by_href.items() if k == '#contact')
+          sub = next(v for k, v in by_href.items() if 'sub_confirmation' in k)
           sub = re.sub(r'class="[^"]*"', 'class="text-link"', sub, count=1) if 'class=' in sub.split('>')[0] else sub.replace('<a ', '<a class="text-link" ', 1)
-          wa = '<a class="button" href="https://wa.me/971557789224" target="_blank" rel="noopener"><span data-ar="💬 واتساب" data-en="💬 WhatsApp">💬 واتساب</span></a>'
+          wa = next((v for k, v in by_href.items() if 'wa.me' in k), '<a class="button" href="https://wa.me/971557789224" target="_blank" rel="noopener">💬 واتساب</a>')
           new_block = '<div class="hero-actions">' + key + multi + wa + sub + '</div>'
           index = index[:s] + new_block + index[e:]
           if 'id="noor-bubble"' not in index:
               inject = '<style>\n' + css + '\n</style>\n' + html_part + '\n<script>\n' + script + '\n</script>\n'
               index = index.replace('</body>', inject + '</body>', 1)
           assert 'hero-art' not in index
-          assert 'id="noor-bubble"' in index and 'id="app"' in index and 'play.google.com' in index
+          assert 'id="noor-bubble"' in index and 'حمّل تطبيق أوتو سودان' in index and 'auto-sudan-v2.0.0.apk' in index
           s2, e2 = div_span(index, 'hero-actions')
           hero = index[s2:e2]
           assert 'key-guide' in hero and 'multi-prog' in hero and 'wa.me' in hero and '#lessons' not in hero
