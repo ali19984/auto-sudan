@@ -19,8 +19,8 @@ jobs:
           cleanup = Path('noor-publish/hero-cleanup.css').read_text(encoding='utf-8')
           style = re.search(r'<style>(.*?)</style>', widget, re.S).group(1)
           root_vars = re.search(r':root\{([^}]*)\}', style).group(1)
-          bubble_css = style[style.index('/* Noor bubble */'):style.index('@media (max-width:820px)')]
-          media_tail = style[style.index('@media (max-width:820px)'):]
+          bubble_css = style[style.index('/* Noor bubble */'):style.rindex('@media')]
+          media_tail = style[style.rindex('@media'):]
           media_noor = ''.join(re.findall(r'#noor-(?:panel|bubble)\{[^}]*\}', media_tail))
           css = '#noor-bubble,#noor-panel{' + root_vars + 'font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;}'
           css += '#noor-bubble *,#noor-panel *{box-sizing:border-box;}' + bubble_css
