@@ -434,7 +434,7 @@ var panel = document.getElementById("noor-panel");
 var bubble = document.getElementById("noor-bubble");
 var log = document.getElementById("chat-log");
 var chipsBox = document.getElementById("chips");
-var input = document.getElementById("chat-text"); var slot = document.getElementById("assistant-slot"); if (slot) { slot.appendChild(bubble); slot.appendChild(panel); } UI.ar.bubble = "تواصل معنا / اسأل أي سؤال"; UI.en.bubble = "Contact us / Ask any question";
+var input = document.getElementById("chat-text"); var slot = document.getElementById("assistant-slot"); if (slot) { slot.appendChild(bubble); slot.appendChild(panel); bubble.style.cssText += ";position:relative;inset:auto;transform:none;animation:none;visibility:visible;margin:14px auto 0;font-size:18px"; panel.style.cssText += ";position:static;inset:auto;transform:none;width:100%;height:560px;max-height:75dvh;margin:16px auto 0"; } UI.ar.bubble = "تواصل معنا / اسأل أي سؤال"; UI.en.bubble = "Contact us / Ask any question";
 
 function waLink(text) {
   return "https://wa.me/" + NOOR_CONFIG.whatsapp + "?text=" + encodeURIComponent(text);
