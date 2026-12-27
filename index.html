@@ -217,7 +217,7 @@
 
 <div id="noor-panel" role="dialog" aria-label="Auto Sudan chat">
   <div class="chat-head">
-    <img src="assets/noor-avatar.jpg?v=20261227b" alt="نور" />
+    <img src="assets/noor-avatar.jpg?v=20261227b" alt="Auto Sudan" />
     <div class="who">
       <b id="chat-name">Auto Sudan</b>
       <span><span class="dot"></span><span id="chat-status">مساعد أوتو سودان — يرد على الأسئلة العامة</span></span>
@@ -402,7 +402,7 @@ function noorAnswer(question, langHint) {
   if (!best) {
     return { id: "fallback", lang: lang, text: NOOR_FALLBACK[lang], link: null, wa: false };
   }
-  return { id: best.id, lang: lang, text: best[lang], link: best.link || null, wa: !!best.wa };
+  return { id: best.id, lang: lang, text: best[lang], link: best.link || null, wa: !!best.wa && ["price", "booking", "keylost", "services"].indexOf(best.id) !== -1 };
 }
 /*KB-END*/
 
