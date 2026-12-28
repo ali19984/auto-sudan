@@ -533,5 +533,84 @@ document.getElementById("chat-form").addEventListener("submit", function (e) {
 applyLang();
 })();
 </script>
+
+<!-- WhatsApp-like full-screen chat: quick options live inside the message flow (not fixed), auto-suggested after each answer. Natural replies are matched broadly (punctuation/diacritics stripped, contains) before any fallback. No API key: fully local rules. -->
+<style>
+#noor-panel{display:none!important}
+#noor-panel.open{display:flex!important;position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;z-index:99999!important;flex-direction:column!important;background:#ece5dd!important;box-shadow:none!important}
+#noor-panel .wa-head{background:#008069!important;color:#fff!important;padding:10px 16px!important;display:flex!important;align-items:center!important;gap:10px!important;flex:none!important}
+#noor-panel .wa-head *{color:#fff!important}
+#noor-panel .wa-head button{background:transparent!important;border:0!important;cursor:pointer;font-size:18px;padding:6px 10px}
+#chat-log{flex:1!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;gap:8px!important;max-height:none!important;padding:18px clamp(12px,6vw,90px)!important;background:#ece5dd radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px)!important;background-size:22px 22px!important}
+#chat-log .msg{max-width:min(680px,85%)!important;color:#111b21!important;padding:9px 12px!important;border-radius:10px!important;box-shadow:0 1px 1px rgba(0,0,0,.13)!important;line-height:1.65!important;font-size:16px!important;white-space:pre-wrap;word-break:break-word}
+#chat-log .msg.noor{background:#fff!important;align-self:flex-start!important;border-start-start-radius:2px!important}
+#chat-log .msg.user{background:#d9fdd3!important;align-self:flex-end!important;border-start-end-radius:2px!important}
+#chat-log .msg a{color:#027eb5!important;font-weight:700}
+#chat-log .msg button{background:#00a884!important;color:#fff!important;border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+#chips{display:none!important}
+.wa-suggest{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;max-width:min(680px,92%);margin:2px 0 8px}
+.wa-suggest button{background:#fff;color:#008069;border:1px solid #d1d7db;border-radius:999px;padding:8px 15px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.wa-suggest button:hover,.wa-suggest button:focus{background:#e7ffdb}
+#chat-form{background:#f0f2f5!important;padding:10px clamp(12px,6vw,90px)!important;display:flex!important;gap:8px!important;align-items:center!important;flex:none!important}
+#chat-form input{flex:1!important;background:#fff!important;color:#111b21!important;border:0!important;border-radius:999px!important;padding:13px 18px!important;font-size:16px!important;outline:none}
+#chat-form button{background:#00a884!important;color:#fff!important;border:0!important;border-radius:50%!important;width:48px!important;height:48px!important;flex:none;cursor:pointer;font-size:19px}
+</style>
+<script>
+(function(){
+var panel=document.getElementById('noor-panel'),log=document.getElementById('chat-log'),form=document.getElementById('chat-form');
+if(!panel||!log||!form)return;
+document.body.appendChild(panel);
+if(panel.firstElementChild)panel.firstElementChild.classList.add('wa-head');
+var input=form.querySelector('input');
+var WA='https://wa.me/971557789224?text='+encodeURIComponent('السلام عليكم، عايز أعرف سعر الخدمة لسيارتي');
+function norm(s){return String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[؟?!.،,؛;:«»"'()\[\]{}<>\/\\|@#$%^&*_+=~`-]/g,' ').replace(/\s+/g,' ').trim();}
+function has(n,list){return list.some(function(p){return n.indexOf(p)>-1;});}
+function natural(raw){
+var n=norm(raw),en=/[a-z]/.test(n)&&!/[\u0600-\u06FF]/.test(n);
+if(has(n,['كيف حالك','كيفك','اخبارك','عامل ايه','عامل شنو','ازيك','شلونك','how are you','how is it going']))return en?'I am doing great, thank you for asking! How are you? Ask me about our services, the key guide, prices or booking.':'أنا تمام الحمد لله، شكراً لسؤالك! وإنت كيف حالك؟ 😊 لو عندك سؤال عن خدمات أوتو سودان أو دليل المفاتيح أو الأسعار، أنا جاهز أساعدك.';
+if(has(n,['سعر','بكم','كم يكلف','تكلفه','التكلفه','price','cost','how much']))return 'السعر يعتمد على موديل السيارة وسنتها ونوع الخدمة، وعشان نديك سعر دقيق من أول مرة أرسل لينا التفاصيل دي في واتساب وحنرد عليك بالسعر قبل أي تحرك: <a href="'+WA+'" target="_blank" rel="noopener">تواصل عبر واتساب</a>';
+if(has(n,['شكرا','مشكور','تسلم','بارك الله فيك','جزاك الله','thank']))return en?'You are most welcome! Happy to help anytime.':'العفو، في خدمتك دايماً! 😊 لو احتجت أي حاجة تانية عن سيارتك أو خدماتنا، اسألني هنا.';
+if(has(n,['صباح الخير','good morning']))return 'صباح النور والسرور! ☀️ كيف أقدر أساعدك اليوم؟';
+if(has(n,['مساء الخير','good evening']))return 'مساء النور! 🌙 كيف أقدر أساعدك اليوم؟';
+if(has(n,['السلام عليكم','مرحبا','اهلا','هلا','hello',' hi ','hey']))return en?'Hello and welcome to Auto Sudan! Ask me about our services, the key guide, prices or booking.':'أهلاً وسهلاً بيك في أوتو سودان! 👋 اسألني عن خدماتنا، دليل المفاتيح، الأسعار أو الحجز.';
+if(has(n,['انا تمام','انا بخير','تمام الحمد','بخير الحمد','i am fine','im fine']))return 'الحمد لله، دايماً يا رب! 😊 كيف أقدر أساعدك اليوم؟';
+if(has(n,['من انت','انت مين','اسمك شنو','اسمك ايه','who are you']))return 'أنا مساعد أوتو سودان، أجاوبك هنا عن خدماتنا ودليل برمجة المفاتيح والأسعار والحجز.';
+if(has(n,['مع السلامه','وداعا','باي','bye','goodbye']))return 'مع السلامة، نورتنا! 👋 لو احتجت أي حاجة لسيارتك، نحنا موجودين.';
+return null;}
+function isEn(){var b=document.getElementById('chat-lang');return b&&b.textContent.trim()==='ع';}
+function optionsFor(text){
+var t=norm(text);
+if(isEn())return ['What are your services?','Key guide','How much does it cost?','Where do you work?','Book a service'];
+if(has(t,['خدماتنا تشمل','بنقدم']))return ['كم السعر؟','أحجز خدمة','وين بتشتغلوا؟','دليل المفاتيح'];
+if(has(t,['السعر يعتمد']))return ['أحجز خدمة','شنو خدماتكم؟','وين بتشتغلوا؟'];
+if(has(t,['بنشتغل في','نشتغل في']))return ['أحجز خدمة','كم السعر؟','شنو خدماتكم؟'];
+return ['شنو خدماتكم؟','دليل المفاتيح','كم السعر؟','وين بتشتغلوا؟','أحجز خدمة'];}
+function addSuggest(after){
+if(!after||after.nextElementSibling&&after.nextElementSibling.classList.contains('wa-suggest'))return;
+var row=document.createElement('div');row.className='wa-suggest';
+optionsFor(after.textContent).forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.addEventListener('click',function(){if(input)input.value=q;form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));});row.appendChild(b);});
+after.after(row);log.scrollTop=log.scrollHeight;}
+new MutationObserver(function(muts){muts.forEach(function(m){m.addedNodes.forEach(function(node){
+if(node.nodeType!==1||!node.classList||!node.classList.contains('msg'))return;
+if(node.classList.contains('user')){log.querySelectorAll('.wa-suggest').forEach(function(r){r.remove();});}
+else if(node.classList.contains('noor')&&!node.classList.contains('typing')){setTimeout(function(){addSuggest(node);},30);}
+});});}).observe(log,{childList:true});
+function bubble(text,who,html){var d=document.createElement('div');d.className='msg '+who;if(html)d.innerHTML=text;else d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+document.addEventListener('submit',function(e){
+if(e.target!==form||!input)return;
+var q=input.value.trim();if(!q)return;
+var reply=natural(q);if(!reply)return;
+e.preventDefault();e.stopPropagation();input.value='';
+bubble(q,'user');
+var typing=bubble('...','noor');typing.classList.add('typing');
+setTimeout(function(){typing.remove();bubble(reply,'noor',true);},450);
+},true);
+new MutationObserver(function(){
+var open=panel.classList.contains('open');
+document.body.style.overflow=open?'hidden':'';
+if(open)setTimeout(function(){log.scrollTop=log.scrollHeight;if(input)input.focus();},80);
+}).observe(panel,{attributes:true,attributeFilter:['class']});
+})();
+</script>
 </body>
 </html>
