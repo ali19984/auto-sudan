@@ -652,3 +652,16 @@ document.addEventListener('click',function(e){var btn=e.target.closest?e.target.
 </script>
 
 <style>html body #noor-panel.open{background:radial-gradient(circle at 85% 0%,rgba(212,175,55,.28),transparent 34%),linear-gradient(160deg,#050505,#12100b 58%,#1c1607)!important}html body #noor-panel.open #chat-log{background:radial-gradient(rgba(212,175,55,.10) 1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(160deg,#070707,#12100b 60%,#1a1407)!important}</style>
+
+<style id="as-header-controls">
+.header .nav{gap:12px!important;flex-wrap:wrap}
+#as-top{position:static!important;top:auto!important;left:auto!important;flex-direction:row!important;align-items:center!important;gap:6px!important;flex:0 0 auto;z-index:auto!important}
+#as-top .as-lang{gap:2px!important;padding:2px!important;background:#eef2f7!important;border:1px solid #dbe3ee!important;border-radius:999px!important;box-shadow:none!important}
+#as-top button{padding:5px 9px!important;font-size:12px!important;line-height:1.25!important;border-radius:999px!important;white-space:nowrap!important;box-shadow:none!important}
+@media(max-width:1180px){.header .nav-links{gap:12px!important}.header .nav>.button-small{display:none!important}}
+@media(max-width:680px){.header .nav{gap:7px!important;row-gap:6px!important;padding:6px 0}.header .brand{gap:7px!important}.header .brand-logo{width:38px!important;height:38px!important}.header .brand-copy strong{font-size:14px!important}.header .brand-copy small{display:none!important}#as-top{gap:4px!important}#as-top button{padding:4px 6px!important;font-size:11px!important}.header .menu-toggle{flex:0 0 auto}.hero{padding-top:150px!important}}
+</style>
+<script>
+(function(){function place(){var top=document.getElementById('as-top'),nav=document.querySelector('.header .nav');if(!top||!nav)return;if(top.parentElement!==nav){var t=nav.querySelector('.menu-toggle');nav.insertBefore(top,t||null);}top.querySelectorAll('button').forEach(function(b){if(/Refresh|ريفريش/.test(b.textContent)&&b.textContent.trim()!=='↻ Refresh')b.textContent='↻ Refresh';});}place();document.addEventListener('DOMContentLoaded',place);var n=0,t=setInterval(function(){place();if(++n>40)clearInterval(t);},250);new MutationObserver(place).observe(document.documentElement,{childList:true,subtree:true,characterData:true});})();
+</script>
+<style>.header .nav{gap:12px!important;flex-wrap:wrap}</style>
