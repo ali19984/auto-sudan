@@ -614,3 +614,35 @@ if(open)setTimeout(function(){log.scrollTop=log.scrollHeight;if(input)input.focu
 </script>
 </body>
 </html>
+<style id="as-chat-fix">
+#noor-panel{background:radial-gradient(circle at 85% 0%,rgba(212,175,55,.28),transparent 34%),linear-gradient(160deg,#050505,#12100b 58%,#1c1607)!important;color:#fff!important;border:1px solid rgba(212,175,55,.55)!important}
+#noor-panel .wa-head{background:linear-gradient(90deg,#050505,#1d180b)!important;color:#f3d27a!important;border-bottom:1px solid rgba(212,175,55,.55)!important}
+#chat-log{background-color:transparent!important;background-image:radial-gradient(rgba(212,175,55,.10) 1px,transparent 1.5px)!important;background-size:22px 22px!important}
+#chat-log .msg.noor,#chat-log .msg.bot{background:#1b1b1f!important;color:#f8f1dc!important;border:1px solid rgba(212,175,55,.45)!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important}
+#chat-log .msg.user{background:linear-gradient(135deg,#f6d365,#c99700)!important;color:#141005!important}
+#chat-log .msg a{color:#ffd95e!important;font-weight:800}
+#chat-log .wa-suggest button,.quick button{background:#171712!important;color:#f3d27a!important;border:1px solid rgba(212,175,55,.65)!important}
+#chat-form{background:#0b0b0d!important;border-top:1px solid rgba(212,175,55,.5)!important}
+#chat-form input,#chat-text{background:#1c1c20!important;color:#fff!important;border:1px solid rgba(212,175,55,.55)!important}
+#chat-form input::placeholder,#chat-text::placeholder{color:#c9bd9c!important}
+#chat-form button{background:linear-gradient(135deg,#f6d365,#c99700)!important;color:#141005!important;font-weight:900!important}
+.as-contact-card{display:grid;gap:8px;margin-top:10px}
+.as-contact-card a{display:flex;justify-content:center;align-items:center;gap:6px;padding:11px 14px;border-radius:999px;text-decoration:none;font-weight:900}
+.as-contact-card .as-wa{background:#25d366!important;color:#052b16!important}
+.as-contact-card .as-mail{background:#050505!important;color:#f3d27a!important;border:1px solid #d4af37}
+body.as-chat-open .as-fixed-bottom{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
+<script>
+(function(){
+var panel=document.getElementById('noor-panel'),log=document.getElementById('chat-log'),form=document.getElementById('chat-form');
+if(!panel||!log||!form)return;
+var input=form.querySelector('input');
+function markFixed(){document.querySelectorAll('body *').forEach(function(el){if(panel.contains(el))return;var s=getComputedStyle(el);if(s.position!=='fixed')return;var r=el.getBoundingClientRect();if(r.height>0&&r.height<100&&r.bottom>innerHeight-100&&(el.matches('button,a')||el.querySelector('button,a')))el.classList.add('as-fixed-bottom');});}
+function sync(){markFixed();document.body.classList.toggle('as-chat-open',panel.classList.contains('open'));}
+sync();setInterval(sync,600);new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['class']});
+function isContact(q){return /واتساب|واتس|whatsapp|wa\.me|رقم|ارسل الرقم|أرسل الرقم|ابعت الرقم|إيميل|ايميل|بريد|email|e-mail|gmail|تواصل|اتصل|هاتف|تلفون|جوال|موبايل/i.test(String(q||''));}
+function answer(q){var u=document.createElement('div');u.className='msg user';u.textContent=q;log.appendChild(u);var b=document.createElement('div');b.className='msg noor';b.innerHTML='تفضل، هذه بيانات التواصل المباشرة مع أوتو السودان:<div class="as-contact-card"><a class="as-wa" href="https://wa.me/971557789224" target="_blank" rel="noopener">💬 واتساب: <span dir="ltr">+971 55 778 9224</span></a><a class="as-mail" href="mailto:autosudan7@gmail.com">✉️ autosudan7@gmail.com</a></div>';log.appendChild(b);log.scrollTop=log.scrollHeight;}
+document.addEventListener('submit',function(e){if(e.target!==form||!input)return;var q=input.value.trim();if(!isContact(q))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();input.value='';answer(q);},true);
+document.addEventListener('click',function(e){var btn=e.target.closest?e.target.closest('#noor-panel button'):null;if(!btn||btn.type==='submit')return;var q=(btn.textContent||'').trim();if(!isContact(q))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();answer(q);},true);
+})();
+</script>
