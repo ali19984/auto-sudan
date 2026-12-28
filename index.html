@@ -569,7 +569,7 @@ function norm(s){return String(s||'').toLowerCase().replace(/[\u064B-\u0652\u067
 function has(n,list){return list.some(function(p){return n.indexOf(p)>-1;});}
 function natural(raw){
 var n=norm(raw),en=/[a-z]/.test(n)&&!/[\u0600-\u06FF]/.test(n);
-if(has(n,['كيف حالك','كيفك','اخبارك','عامل ايه','عامل شنو','ازيك','شلونك','how are you','how is it going']))return en?'I am doing great, thank you for asking! How are you? Ask me about our services, the key guide, prices or booking.':'أنا تمام الحمد لله، شكراً لسؤالك! وإنت كيف حالك؟ 😊 لو عندك سؤال عن خدمات أوتو سودان أو دليل المفاتيح أو الأسعار، أنا جاهز أساعدك.';
+if(has(n,['كيف الحال','كيف حالك','كيفك','اخبارك','عامل إيه','كيف الأمور','كيف الامور','شنو أخبارك','شنو اخبارك','اخبارك','عامل ايه','عامل شنو','ازيك','شلونك','how are you','how is it going']))return en?'I am doing great, thank you for asking! How are you? Ask me about our services, the key guide, prices or booking.':'أنا تمام الحمد لله، شكراً لسؤالك! وإنت كيف حالك؟ 😊 لو عندك سؤال عن خدمات أوتو سودان أو دليل المفاتيح أو الأسعار، أنا جاهز أساعدك.';
 if(has(n,['سعر','بكم','كم يكلف','تكلفه','التكلفه','price','cost','how much']))return 'السعر يعتمد على موديل السيارة وسنتها ونوع الخدمة، وعشان نديك سعر دقيق من أول مرة أرسل لينا التفاصيل دي في واتساب وحنرد عليك بالسعر قبل أي تحرك: <a href="'+WA+'" target="_blank" rel="noopener">تواصل عبر واتساب</a>';
 if(has(n,['شكرا','مشكور','تسلم','بارك الله فيك','جزاك الله','thank']))return en?'You are most welcome! Happy to help anytime.':'العفو، في خدمتك دايماً! 😊 لو احتجت أي حاجة تانية عن سيارتك أو خدماتنا، اسألني هنا.';
 if(has(n,['صباح الخير','good morning']))return 'صباح النور والسرور! ☀️ كيف أقدر أساعدك اليوم؟';
@@ -623,7 +623,7 @@ if(open)setTimeout(function(){log.scrollTop=log.scrollHeight;if(input)input.focu
 #chat-log .msg.noor,#chat-log .msg.bot{background:#1b1b1f!important;color:#f8f1dc!important;border:1px solid rgba(212,175,55,.45)!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important}
 #chat-log .msg.user{background:linear-gradient(135deg,#f6d365,#c99700)!important;color:#141005!important}
 #chat-log .msg a{color:#ffd95e!important;font-weight:800}
-#chat-log .wa-suggest button,.quick button{background:#171712!important;color:#f3d27a!important;border:1px solid rgba(212,175,55,.65)!important}
+#chat-log .wa-suggest button,.quick button{background:#171712!important;color:#f3d27a!important;border:1px solid rgba(212,175,55,.65)!important}.quick{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:min(560px,100%)!important;margin-inline:auto!important}.quick button{width:100%!important;min-height:48px!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;box-sizing:border-box!important}@media(max-width:420px){.quick{grid-template-columns:1fr!important}}
 #chat-form{background:#0b0b0d!important;border-top:1px solid rgba(212,175,55,.5)!important}
 #chat-form input,#chat-text{background:#1c1c20!important;color:#fff!important;border:1px solid rgba(212,175,55,.55)!important}
 #chat-form input::placeholder,#chat-text::placeholder{color:#c9bd9c!important}
