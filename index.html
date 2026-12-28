@@ -666,3 +666,116 @@ document.addEventListener('click',function(e){var btn=e.target.closest?e.target.
 (function(){function place(){var top=document.getElementById('as-top'),nav=document.querySelector('.header .nav');if(!top||!nav)return;if(top.parentElement!==nav){var t=nav.querySelector('.menu-toggle');nav.insertBefore(top,t||null);}top.querySelectorAll('button').forEach(function(b){if(/Refresh|ريفريش/.test(b.textContent)&&b.textContent.trim()!=='↻ Refresh')b.textContent='↻ Refresh';});}place();document.addEventListener('DOMContentLoaded',place);var n=0,t=setInterval(function(){place();if(++n>40)clearInterval(t);},250);new MutationObserver(place).observe(document.documentElement,{childList:true,subtree:true,characterData:true});})();
 </script>
 <style>.header .nav{gap:12px!important;flex-wrap:wrap}</style>
+
+<!-- Optional sign-in: set window.AUTO_SUDAN_FIREBASE_CONFIG={apiKey,authDomain,projectId,appId} before this block to enable Google via Firebase Auth. Without it, the button opens an explanatory modal; the site stays fully open. -->
+<style id="as-signin-style">
+#as-signin-btn{flex:0 0 auto;border:1px solid #c99700;background:#fff8e1;color:#5c4300;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:800;line-height:1.25;cursor:pointer;white-space:nowrap}
+#as-signin-btn:hover{background:#f6d365;color:#141005}
+#as-signin-btn:focus-visible,#as-signin-modal button:focus-visible,#as-signin-modal a:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+#as-signin-modal{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,5,5,.62)}
+#as-signin-modal.open{display:flex}
+#as-signin-modal .as-signin-card{position:relative;width:min(430px,100%);background:#fff;color:#172033;border-radius:20px;padding:28px 24px 24px;box-shadow:0 24px 70px rgba(0,0,0,.35);text-align:center}
+#as-signin-modal h2{margin:0 34px 12px;font-size:24px;line-height:1.35}
+#as-signin-modal p{margin:0 0 12px;line-height:1.8;color:#475569}
+#as-signin-modal .as-signin-close{position:absolute;top:10px;inset-inline-end:12px;width:38px;height:38px;border:0;border-radius:50%;background:#eef2f7;color:#172033;font-size:24px;line-height:1;cursor:pointer}
+#as-signin-modal .as-signin-wa{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;padding:13px 16px;border-radius:999px;background:#25d366;color:#052b16;font-weight:900;text-decoration:none}
+#as-signin-modal .as-signin-continue{margin-top:10px;width:100%;padding:12px 16px;border:1px solid #d4af37;border-radius:999px;background:#fff8e1;color:#5c4300;font:inherit;font-weight:900;cursor:pointer}
+#as-signin-status{min-height:1.5em;font-weight:700}
+@media(max-width:680px){#as-signin-btn{padding:5px 9px;font-size:12px}}
+</style>
+<script>
+(function(){
+'use strict';
+if(document.getElementById('as-signin-btn'))return;
+var WA='https://wa.me/971557789224?text='+encodeURIComponent('مرحباً Auto Sudan، أرغب في تفعيل تسجيل الدخول / Hello Auto Sudan, I would like to activate sign-in.');
+var btn=document.createElement('button');
+btn.id='as-signin-btn';btn.type='button';
+btn.textContent='تسجيل الدخول | Sign in';
+btn.setAttribute('aria-haspopup','dialog');
+btn.setAttribute('aria-controls','as-signin-modal');
+var modal=document.createElement('div');
+modal.id='as-signin-modal';modal.hidden=true;
+modal.innerHTML='<div class="as-signin-card" role="dialog" aria-modal="true" aria-labelledby="as-signin-title" aria-describedby="as-signin-desc">'
++'<button type="button" class="as-signin-close" aria-label="إغلاق | Close">\u00d7</button>'
++'<h2 id="as-signin-title">تسجيل الدخول قريباً<br><span lang="en">Sign in coming soon</span></h2>'
++'<p id="as-signin-desc">تسجيل الدخول اختياري بالكامل، والموقع مفتوح ويمكنك تصفحه وطلب الخدمة دون حساب. لتفعيل حسابك الآن تواصل معنا عبر واتساب.<br><span lang="en">Sign-in is completely optional. The site stays open and you can browse or request service without an account. To activate your account now, contact us on WhatsApp.</span></p>'
++'<p id="as-signin-status" role="status" aria-live="polite"></p>'
++'<a class="as-signin-wa" href="'+WA+'" target="_blank" rel="noopener">تفعيل عبر واتساب | Activate via WhatsApp</a>'
++'<button type="button" class="as-signin-continue">متابعة دون تسجيل | Continue without signing in</button></div>';
+function place(){
+  var nav=document.querySelector('.header .nav')||document.querySelector('header nav')||document.querySelector('.header')||document.querySelector('header');
+  if(!nav||btn.parentElement===nav)return !!nav;
+  var toggle=nav.querySelector('.menu-toggle');
+  if(toggle)nav.insertBefore(btn,toggle);else nav.appendChild(btn);
+  return true;
+}
+function mount(){
+  place();
+  if(!modal.parentElement&&document.body)document.body.appendChild(modal);
+}
+function openModal(message){
+  mount();
+  var status=modal.querySelector('#as-signin-status');
+  if(status)status.textContent=message||'';
+  modal.hidden=false;modal.classList.add('open');
+  var close=modal.querySelector('.as-signin-close');if(close)close.focus();
+}
+function closeModal(){
+  modal.classList.remove('open');modal.hidden=true;btn.focus();
+}
+modal.addEventListener('click',function(e){
+  if(e.target===modal||e.target.closest('.as-signin-close,.as-signin-continue'))closeModal();
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&modal.classList.contains('open'))closeModal();
+});
+function config(){
+  var c=window.AUTO_SUDAN_FIREBASE_CONFIG||window.firebaseConfig||null;
+  if(!c||typeof c!=='object')return null;
+  return (c.apiKey&&c.authDomain&&c.projectId&&c.appId)?c:null;
+}
+var authApi=null,user=null,busy=false;
+function render(){
+  if(user){
+    var name=(user.displayName||user.email||'').trim().split(' ')[0];
+    btn.textContent=name?('مرحباً '+name+' | Sign out'):'تسجيل الخروج | Sign out';
+    btn.title=user.email||'';btn.removeAttribute('aria-haspopup');
+  }else{
+    btn.textContent='تسجيل الدخول | Sign in';btn.title='';
+    btn.setAttribute('aria-haspopup','dialog');
+  }
+}
+async function loadAuth(){
+  if(authApi)return authApi;
+  var cfg=config();if(!cfg)return null;
+  var appMod=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
+  var authMod=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+  var app;
+  try{app=appMod.getApp();}catch(e){app=appMod.initializeApp(cfg);}
+  var auth=authMod.getAuth(app);
+  authMod.onAuthStateChanged(auth,function(u){user=u;render();});
+  authApi={auth:auth,mod:authMod};
+  return authApi;
+}
+btn.addEventListener('click',async function(){
+  if(busy)return;
+  if(!config()){openModal();return;}
+  busy=true;btn.disabled=true;
+  try{
+    var api=await loadAuth();
+    if(user){await api.mod.signOut(api.auth);}
+    else{
+      var provider=new api.mod.GoogleAuthProvider();
+      var result=await api.mod.signInWithPopup(api.auth,provider);
+      user=result.user;render();
+    }
+  }catch(err){
+    if(!err||err.code!=='auth/popup-closed-by-user')
+      openModal('تعذر إكمال تسجيل الدخول عبر Google حالياً. يمكنك المتابعة دون حساب أو التفعيل عبر واتساب. / Google sign-in could not be completed right now. You can continue without an account or activate via WhatsApp.');
+  }finally{busy=false;btn.disabled=false;render();}
+});
+window.AutoSudanAuth={open:openModal,close:closeModal,isConfigured:function(){return !!config();}};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+setTimeout(mount,600);
+})();
+</script>
