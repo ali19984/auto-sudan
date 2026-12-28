@@ -22,6 +22,8 @@ jobs:
               s=s.replace('href="manifest.json"','href="manifest.json?v=3"')
               s=re.sub(r'href="manifest\.json\?v=\d+"','href="manifest.json?v=3"',s)
               s=s.replace('script.js?v=2','script.js?v=3').replace('styles.css?v=2','styles.css?v=3')
+              if 'var D={' in s and "'سوق الأجهزة والبرامج':'Devices" not in s:
+                  s=s.replace('var D={',"var D={'سوق الأجهزة والبرامج':'Devices & Programs Market','🔌 سوق الأجهزة والبرامج':'🔌 Devices & Programs Market',",1)
               if s!=o: open(p,'w',encoding='utf-8').write(s); print('updated',p)
           m=json.load(open('manifest.json',encoding='utf-8'))
           m['name']='Auto Sudan'; m['short_name']='Auto Sudan'; m['lang']='en'; m['dir']='ltr'
@@ -34,5 +36,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git commit -m 'Cache-bust script and styles v3' || echo 'no changes'
+          git commit -m 'Add EN translation for Devices & Programs Market' || echo 'no changes'
           git push
