@@ -2,14 +2,19 @@
   "name": "Auto Sudan",
   "short_name": "Auto Sudan",
   "description": "Auto Sudan - car key and ECU programming in Ajman, Sharjah and Dubai",
-  "lang": "ar",
-  "dir": "rtl",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "background_color": "#07182b",
   "theme_color": "#07182b",
   "icons": [
-    {"src": "assets/auto-sudan-logo.png", "sizes": "any", "type": "image/png", "purpose": "any"}
+    {
+      "src": "assets/auto-sudan-logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
