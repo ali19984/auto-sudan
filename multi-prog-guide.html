@@ -739,7 +739,7 @@ function modImgFile(m){var b=sel.brand;
  if(m.id==="ezs")return "immo-mercedes";
  if(m.id==="elv")return "immo-mercedes-elv";
  return "immo-"+b}
-function modImg(m,x){return '<img src="assets/multi-prog/'+modImgFile(m)+'.jpg" alt="'+brandName(sel.brand)+" — "+x.name+'" loading="lazy" onerror="this.onerror=null;this.src='assets/multi-prog/device-multiprog.jpg'" width="720" height="540">'}
+function modImg(m,x){return '<img src="assets/multi-prog/'+modImgFile(m)+'.jpg" alt="'+brandName(sel.brand)+" — "+x.name+'" loading="lazy"  width="720" height="540">'}
 var lang="ar", sel={brand:null,year:null,model:null}, curMod=null, stage=1, mode="all";
 var IMMO_IDS={cas:1,fem:1,ews:1,ezs:1,bcm:1,bcm2:1,cem:1,rfa:1,mqb:1,elv:1,eeprom:1};
 var $=function(id){return document.getElementById(id)};
