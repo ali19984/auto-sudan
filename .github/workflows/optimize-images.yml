@@ -14,30 +14,17 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, re
-          R=[
-           ('أجهزة مستعملة للبيع','سوق الأجهزة والبرامج'),
-           ('أجهزة مستعملة','سوق الأجهزة والبرامج'),
-           ('Used devices for sale','Devices & Programs Market'),
-           ('Used Devices for Sale','Devices & Programs Market'),
-           ('Used Devices','Devices & Programs Market'),
-           ('Used devices','Devices & Programs Market'),
-          ]
+          R=[('أجهزة مستعملة للبيع','سوق الأجهزة والبرامج'),('أجهزة مستعملة','سوق الأجهزة والبرامج'),('Used devices for sale','Devices & Programs Market'),('Used Devices','Devices & Programs Market'),('Used devices','Devices & Programs Market')]
           for p in ['index.html','key-guide.html','multi-prog-guide.html','script.js','styles.css','README.md']:
               if not os.path.exists(p): continue
               s=open(p,encoding='utf-8').read(); o=s
-              for a,b in R:
-                  n=s.count(a)
-                  if n: print(p,n,a)
-                  s=s.replace(a,b)
-              # cache-bust the web app manifest so installers re-read the English name
+              for a,b in R: s=s.replace(a,b)
               s=s.replace('href="manifest.json"','href="manifest.json?v=3"')
               s=re.sub(r'href="manifest\.json\?v=\d+"','href="manifest.json?v=3"',s)
+              s=s.replace('script.js?v=2','script.js?v=3').replace('styles.css?v=2','styles.css?v=3')
               if s!=o: open(p,'w',encoding='utf-8').write(s); print('updated',p)
           m=json.load(open('manifest.json',encoding='utf-8'))
-          m['name']='Auto Sudan'
-          m['short_name']='Auto Sudan'
-          m['lang']='en'
-          m['dir']='ltr'
+          m['name']='Auto Sudan'; m['short_name']='Auto Sudan'; m['lang']='en'; m['dir']='ltr'
           json.dump(m,open('manifest.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)
           open('manifest.json','a',encoding='utf-8').write('\n')
           print('manifest',m['name'],m['short_name'])
@@ -47,6 +34,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git diff --cached --stat
-          git commit -m 'Rename Used Devices to Devices & Programs Market; manifest Auto Sudan v3' || echo 'no changes'
+          git commit -m 'Cache-bust script and styles v3' || echo 'no changes'
           git push
