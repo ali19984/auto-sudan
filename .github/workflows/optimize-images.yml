@@ -1,0 +1,60 @@
+name: Optimize images and fix freeze
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/optimize-images.yml']
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - name: Fix index and compress images
+        run: |
+          python3 - <<'PY'
+          import os
+          from PIL import Image, ImageOps
+          s=open('index.html',encoding='utf-8').read()
+          R=[
+          ('<iframe src=','<iframe loading="lazy" src='),
+          ('<img alt="" style="width:100%;height:460px','<img loading="lazy" decoding="async" alt="" style="width:100%;height:460px'),
+          ('<script src="script.js"></script><style>','<style>'),
+          ("if(ud)ud.textContent=lang==='en'?'🔌 Used Devices':'🔌 أجهزة مستعملة';","if(ud){var _t=lang==='en'?'🔌 Used Devices':'🔌 أجهزة مستعملة';if(ud.textContent!==_t)ud.textContent=_t;}"),
+          ("new MutationObserver(function(){if(lang==='en')apply()}).observe(document.body,{childList:true,subtree:true})","var _moT=0;new MutationObserver(function(){if(lang!=='en')return;clearTimeout(_moT);_moT=setTimeout(apply,250)}).observe(document.body,{childList:true,subtree:true})"),
+          ('bottom:14px','bottom:calc(14px + env(safe-area-inset-bottom))'),
+          ('<img src="assets/noor-avatar.jpg"','<img loading="lazy" decoding="async" width="96" height="96" src="assets/noor-avatar.jpg?v=2"'),
+          ('href="styles.css"','href="styles.css?v=2"'),
+          ('src="assets/auto-sudan-logo.png"','width="48" height="48" src="assets/auto-sudan-logo.png?v=2"'),
+          ('src="script.js"','src="script.js?v=2"'),
+          ('.jpg" },','.jpg?v=2" },'),
+          ('.jpg" } ];','.jpg?v=2" } ];'),
+          ]
+          for a,b in R:
+              n=s.count(a); print(n,a[:60]); s=s.replace(a,b)
+          open('index.html','w',encoding='utf-8').write(s)
+          for root,dirs,files in os.walk('assets'):
+              for f in files:
+                  p=os.path.join(root,f); ext=f.lower().rsplit('.',1)[-1]
+                  if ext not in ('jpg','jpeg','png'): continue
+                  old=os.path.getsize(p)
+                  try: im=ImageOps.exif_transpose(Image.open(p))
+                  except Exception as e: print('skip',p,e); continue
+                  maxw=192 if ('logo' in f or 'noor-avatar' in f) else (720 if ext in ('jpg','jpeg') else 512)
+                  if im.width>maxw: im.thumbnail((maxw,10000),Image.LANCZOS)
+                  tmp=p+'.tmp'
+                  if ext=='png': im.save(tmp,'PNG',optimize=True)
+                  else: im.convert('RGB').save(tmp,'JPEG',quality=72,optimize=True,progressive=True)
+                  new=os.path.getsize(tmp)
+                  if new<old: os.replace(tmp,p); print(p,old,'->',new,im.size)
+                  else: os.remove(tmp); print('keep',p,old)
+          PY
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --stat
+          git commit -m 'Fix freeze/slow loading and compress images' || echo 'no changes'
+          git push
