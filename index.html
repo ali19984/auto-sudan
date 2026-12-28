@@ -648,3 +648,5 @@ document.addEventListener('submit',function(e){if(e.target!==form||!input)return
 document.addEventListener('click',function(e){var btn=e.target.closest?e.target.closest('#noor-panel button'):null;if(!btn||btn.type==='submit')return;var q=(btn.textContent||'').trim();if(!isContact(q))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();answer(q);},true);
 })();
 </script>
+
+<style>html body #noor-panel.open{background:radial-gradient(circle at 85% 0%,rgba(212,175,55,.28),transparent 34%),linear-gradient(160deg,#050505,#12100b 58%,#1c1607)!important}html body #noor-panel.open #chat-log{background:radial-gradient(rgba(212,175,55,.10) 1px,transparent 1.5px) 0 0/22px 22px,linear-gradient(160deg,#070707,#12100b 60%,#1a1407)!important}</style>
