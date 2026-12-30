@@ -53,3 +53,82 @@ a { color:inherit; }
 #noor-panel .msg.bot,#noor-panel .chat-name{color:#eef4fb!important;}
 
 
+
+/* ===== AUTO SUDAN visual redesign 2026-12-30 — appearance only =====
+   Black luxury / gold / silver / technical blue. No content or behaviour changes. */
+:root{--as-black:#030405;--as-coal:#0a0b0d;--as-panel:#101216;--as-gold:#f5b301;--as-gold2:#ffd94d;--as-gold-deep:#9a6a00;--as-silver:#e8edf2;--as-muted:#b8bec7;--as-blue:#1597ff;--as-line:rgba(245,179,1,.42)}
+html{background:var(--as-black)}
+body{background:radial-gradient(900px 500px at 85% -5%,rgba(245,179,1,.13),transparent 60%),radial-gradient(700px 420px at 0 35%,rgba(21,151,255,.07),transparent 60%),var(--as-black);color:var(--as-silver)}
+::selection{background:var(--as-gold);color:#111}
+.container{width:min(1240px,calc(100% - 40px))}
+/* Header / navigation */
+.header{background:linear-gradient(180deg,rgba(5,5,6,.97),rgba(10,10,12,.94))!important;border-bottom:1px solid var(--as-line)!important;box-shadow:0 10px 34px rgba(0,0,0,.55),0 1px 0 rgba(255,217,77,.18) inset;backdrop-filter:blur(16px)}
+.header.scrolled{border-color:var(--as-gold)!important;box-shadow:0 14px 38px rgba(0,0,0,.7),0 0 24px rgba(245,179,1,.14)}
+.brand-logo{width:56px;height:56px;border:1.5px solid var(--as-gold);border-radius:14px;box-shadow:0 0 0 3px rgba(245,179,1,.12),0 8px 22px rgba(0,0,0,.6)}
+.brand-copy strong{color:#fff;font-size:1.18rem;letter-spacing:.2px}
+.brand-copy small{color:var(--as-gold2)}
+.nav-links{gap:6px!important;padding:6px;border:1px solid rgba(245,179,1,.28);border-radius:999px;background:rgba(255,255,255,.035)}
+.nav-links a{color:#eef1f5!important;padding:8px 13px;border-radius:999px;transition:.2s}
+.nav-links a:hover,.nav-links a:focus-visible{color:#111!important;background:linear-gradient(135deg,var(--as-gold2),var(--as-gold));box-shadow:0 5px 18px rgba(245,179,1,.35)}
+.menu-toggle{border:1px solid var(--as-line)!important;border-radius:11px;background:#111!important}
+.menu-toggle span{background:var(--as-gold2)!important}
+/* Buttons */
+.button{background:linear-gradient(135deg,#ffe27a,var(--as-gold) 55%,#d98e00)!important;color:#151005!important;border:1px solid #ffe27a;border-radius:999px!important;box-shadow:0 10px 26px rgba(245,179,1,.28),inset 0 1px 0 #fff8!important}
+.button:hover{background:linear-gradient(135deg,#fff0a8,#ffc61a 55%,#eaa400)!important;box-shadow:0 14px 32px rgba(245,179,1,.42)}
+.hero-actions a[href*="wa.me"]{background:linear-gradient(135deg,#2ee06f,#0d9b4c)!important;color:#fff!important;border:1px solid #57f59a;border-radius:999px;box-shadow:0 10px 26px rgba(37,211,102,.28)}
+.hero-actions .youtube-subscribe{background:linear-gradient(135deg,#ff2a2a,#c40000)!important;color:#fff!important;border-color:#ff6b6b}
+/* Hero — reference car, honeycomb glow, gold sweep */
+.hero{min-height:auto;padding:132px 0 74px;color:#fff;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,.72) 48%,#020304 76%),url("assets/hero-car-gold.jpg") left 96px/60% auto no-repeat,#020304!important;border-bottom:3px solid var(--as-gold);box-shadow:0 24px 60px rgba(0,0,0,.65)}
+html[dir="ltr"] .hero{background:linear-gradient(270deg,rgba(0,0,0,.18),rgba(0,0,0,.72) 48%,#020304 76%),url("assets/hero-car-gold.jpg") right 96px/60% auto no-repeat,#020304!important}
+.hero-grid{opacity:.5;background-image:radial-gradient(circle at 1px 1px,rgba(245,179,1,.34) 1.4px,transparent 1.8px),linear-gradient(rgba(21,151,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(245,179,1,.05) 1px,transparent 1px);background-size:26px 26px,52px 52px,52px 52px;mask-image:linear-gradient(to left,black,transparent 72%)}
+.hero::after{width:760px;height:760px;top:-430px;left:-180px;background:radial-gradient(circle,rgba(245,179,1,.34),rgba(21,151,255,.10) 48%,transparent 70%);opacity:1}
+.hero::before{content:"";position:absolute;inset:auto -8% -118px;height:190px;border-top:4px solid var(--as-gold);border-radius:50%;box-shadow:0 -12px 34px rgba(245,179,1,.35);pointer-events:none}
+.hero-layout{justify-items:start}
+html[dir="ltr"] .hero-layout{justify-items:start}
+.hero-copy{max-width:680px;margin:0;text-align:start;text-shadow:0 3px 18px #000}
+.hero-copy>div:first-child{background:linear-gradient(90deg,#fff,#cfd6de 32%,#ffe27a 58%,var(--as-gold) 82%)!important;-webkit-background-clip:text!important;background-clip:text!important;filter:drop-shadow(0 4px 14px rgba(245,179,1,.35))!important;text-align:start!important}
+.eyebrow{color:var(--as-gold2)!important;letter-spacing:.04em}
+.pulse{background:var(--as-gold);box-shadow:0 0 0 6px rgba(245,179,1,.18),0 0 18px var(--as-gold)}
+.hero h1{color:#fff;margin-inline:0}
+.hero h1 em{background:linear-gradient(90deg,#ffe27a,var(--as-gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#e2e7ee;margin-inline:0}
+.hero-actions{justify-content:flex-start}
+.trust-row{justify-content:flex-start;color:#d8dee7}
+#assistant{background:linear-gradient(160deg,rgba(16,18,22,.94),rgba(5,5,6,.92))!important;border:1.5px solid var(--as-line)!important;box-shadow:0 20px 48px rgba(0,0,0,.55),0 0 28px rgba(245,179,1,.10);backdrop-filter:blur(10px)}
+#assistant img{border-color:var(--as-gold)!important;box-shadow:0 0 24px rgba(245,179,1,.35)}
+/* Sections and cards */
+.section{position:relative;background:linear-gradient(180deg,#050607,#0a0b0e)}
+.section:nth-of-type(even){background:radial-gradient(760px 360px at 90% 0,rgba(245,179,1,.09),transparent 62%),linear-gradient(180deg,#0b0c0f,#050607)}
+.focus,.lessons{background:radial-gradient(760px 360px at 10% 0,rgba(21,151,255,.08),transparent 60%),#07080a!important}
+.section-heading h2,.contact h2{color:#fff!important}
+.section-heading h2::after{content:"";display:block;width:92px;height:3px;margin:14px auto 0;border-radius:99px;background:linear-gradient(90deg,transparent,var(--as-gold),transparent);box-shadow:0 0 16px rgba(245,179,1,.55)}
+.section-heading:not(.centered) h2::after{margin-inline:0}
+.section-heading p,.contact p{color:var(--as-muted)!important}
+.feature-grid{gap:20px}
+.feature-card{color:var(--as-silver);background:linear-gradient(155deg,#15171c,#070809 72%)!important;border:1.5px solid var(--as-line)!important;border-radius:20px!important;box-shadow:0 18px 42px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
+.feature-card:hover{transform:translateY(-5px);border-color:var(--as-gold)!important;box-shadow:0 24px 52px rgba(0,0,0,.62),0 0 28px rgba(245,179,1,.20)}
+.feature-icon{color:#171106!important;background:radial-gradient(circle at 32% 25%,#fff3b0,var(--as-gold) 58%,#b97d00)!important;border:1px solid #ffe27a;border-radius:16px;box-shadow:0 10px 24px rgba(245,179,1,.28)}
+.feature-card h3{color:#fff!important}
+.feature-card p{color:#c3cad4!important}
+.feature-card a{color:var(--as-gold2)}
+.feature-card img{border:1px solid rgba(245,179,1,.35)}
+.video-panel{background:#0b0c0f!important;border:1.5px solid var(--as-line)!important;border-radius:22px;box-shadow:0 24px 54px rgba(0,0,0,.55)}
+.video-panel-copy h3{color:#fff!important}.video-panel-copy p{color:#c3cad4!important}.video-label{color:var(--as-gold2)!important}
+.video-frame{border:1px solid rgba(245,179,1,.25)}
+.text-link{color:var(--as-gold2)!important}.text-link span{color:var(--as-gold)!important}
+/* Contact / footer / fixed bars */
+.contact{background:#030405!important}
+.contact-box{background:linear-gradient(120deg,#15171c,#050607 65%)!important;border:1.5px solid var(--as-line);box-shadow:0 26px 58px rgba(0,0,0,.6),0 0 30px rgba(245,179,1,.10)}
+.social-links a{background:#0d0f13;border-color:rgba(245,179,1,.35)!important;color:#f2f5f8!important;border-radius:999px}
+.social-links a:hover{background:linear-gradient(135deg,var(--as-gold2),var(--as-gold));color:#111!important}
+.social-links span{color:var(--as-gold)!important}
+.footer{background:#020304!important;border-top:2px solid var(--as-gold);color:#c7ced8}
+.footer-brand{color:#fff}.footer-brand img{border:1px solid var(--as-gold);border-radius:9px}
+#as-bottom{background:rgba(4,4,5,.96)!important;border-top:1px solid var(--as-line)!important;box-shadow:0 -12px 34px rgba(0,0,0,.55)}
+#as-bottom a{color:#eef1f5!important}#as-bottom a:hover{color:var(--as-gold2)!important}
+#used-devices-btn{background:linear-gradient(135deg,#ffe27a,var(--as-gold))!important;color:#111!important}
+:focus-visible{outline:3px solid rgba(21,151,255,.75);outline-offset:3px}
+/* Responsive */
+@media(max-width:980px){.hero{background:linear-gradient(180deg,rgba(0,0,0,.88),rgba(0,0,0,.55) 58%,rgba(0,0,0,.9)),url("assets/hero-car-gold.jpg") center bottom/100% auto no-repeat,#020304!important}.hero-copy{max-width:760px}}
+@media(max-width:680px){.container{width:calc(100% - 28px)}.brand-logo{width:46px;height:46px}.nav-links{background:#070809!important;border:1px solid var(--as-line);border-radius:0 0 18px 18px;padding:12px}.nav-links a{padding:12px}.hero{padding:112px 0 54px;background-size:cover!important;background-position:center!important}.hero-copy{text-align:center}.hero-copy>div:first-child{text-align:center!important}.hero h1,.hero p{margin-inline:auto}.hero-actions,.trust-row{justify-content:center}.section{padding:58px 0}.feature-card{border-radius:17px!important}.contact-box{padding:34px 22px}}
+@media(prefers-reduced-motion:reduce){.feature-card,.button,.nav-links a{transition:none}}

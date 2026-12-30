@@ -8,9 +8,85 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3"><link rel="manifest" href="manifest.json?v=3"><meta name="application-name" content="Auto Sudan"><meta name="apple-mobile-web-app-title" content="Auto Sudan"><meta name="theme-color" content="#07182b"><link rel="icon" href="assets/auto-sudan-logo.png"><link rel="apple-touch-icon" href="assets/auto-sudan-logo.png">
+  <link rel="stylesheet" href="styles.css?v=4"><link rel="manifest" href="manifest.json?v=3"><meta name="application-name" content="Auto Sudan"><meta name="apple-mobile-web-app-title" content="Auto Sudan"><meta name="theme-color" content="#07182b"><link rel="icon" href="assets/auto-sudan-logo.png"><link rel="apple-touch-icon" href="assets/auto-sudan-logo.png">
 </head>
 <body>
+<style>
+.header{position:relative!important}.refhome{--gold:#f5b921;--gold2:#ffd968;background:#030303;color:#fff;font-family:Cairo,Arial,sans-serif;overflow:hidden}
+.refhome *{box-sizing:border-box}.refhome a{text-decoration:none;color:inherit}
+.ref-top{display:flex;justify-content:space-between;align-items:center;padding:8px 4%;font-size:14px;border-bottom:1px solid #6b5200;background:linear-gradient(90deg,#000,#1a1403)}
+.ref-top .gold{color:var(--gold)}
+.ref-head{display:flex;justify-content:space-between;align-items:center;padding:14px 4%;gap:20px;background:radial-gradient(600px 200px at 85% 0,rgba(245,185,33,.25),transparent),#050505}
+.ref-brand{display:flex;align-items:center;gap:14px;direction:ltr}
+.ref-brand img{width:92px;height:92px;object-fit:contain;border-radius:14px}
+.ref-brand b{font-size:44px;font-style:italic;background:linear-gradient(90deg,#e8edf2 40%,var(--gold) 41%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ref-brand small{display:block;font-size:19px;color:#fff;font-style:italic;text-align:center}
+.ref-nav{display:flex;gap:6px;border:2px solid var(--gold);border-radius:0 0 0 34px;padding:10px 14px;background:#0a0a0a;flex-wrap:wrap}
+.ref-nav a{padding:10px 18px;border-radius:12px;font-weight:800;font-size:18px}
+.ref-nav a.on,.ref-nav a:hover{background:linear-gradient(#ffd968,#f0a500);color:#111}
+.ref-hero{direction:ltr;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;background:radial-gradient(500px 300px at 15% 30%,rgba(245,185,33,.18),transparent),#030303;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.ref-hero-copy{direction:rtl;padding:34px 5%;text-align:center}
+.ref-hero-copy h2{margin:0;font-size:64px;color:var(--gold);text-shadow:0 4px 18px rgba(245,185,33,.45)}
+.ref-hero-copy .en{font-size:72px;font-weight:900;font-style:italic;direction:ltr;background:linear-gradient(90deg,#eef2f6 38%,var(--gold) 39%);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.05}
+.ref-hero-copy .ali{font-size:30px;font-weight:800;font-style:italic}
+.ref-hero-copy p{font-size:24px;font-weight:700}
+.ref-btn{display:inline-block;margin:8px;padding:15px 34px;border-radius:999px;border:2px solid var(--gold);font-weight:900;font-size:20px}
+.ref-btn.gold{background:linear-gradient(#ffd968,#f0a500);color:#111}
+.ref-hero img.car{width:100%;height:100%;min-height:430px;object-fit:cover;object-position:center}
+.ref-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:30px 4%;background:#050505}
+.ref-card{border:2px solid var(--gold);border-radius:24px;padding:24px 14px;text-align:center;background:radial-gradient(300px 160px at 50% 0,rgba(245,185,33,.16),transparent),#0a0a0a;box-shadow:0 0 22px rgba(245,185,33,.18)}
+.ref-card img{height:92px;object-fit:contain;border-radius:12px}
+.ref-card h3{font-size:27px;margin:12px 0 4px}.ref-card p{color:#ddd;margin:0 0 14px}
+.ref-card a{background:linear-gradient(#ffd968,#f0a500);color:#111;font-weight:900;padding:8px 34px;border-radius:999px;display:inline-block}
+.ref-about{direction:ltr;display:grid;grid-template-columns:1fr 1.35fr;background:#050505;border-top:3px solid var(--gold);border-bottom:3px solid var(--gold)}
+.ref-about img{width:100%;height:100%;min-height:300px;object-fit:cover}
+.ref-about-copy{direction:rtl;padding:30px 5%}
+.ref-about-copy h2{color:var(--gold);font-size:38px;margin:0 0 10px}
+.ref-about-copy p{font-size:21px;line-height:1.9}
+.ref-feats{display:flex;gap:26px;flex-wrap:wrap;color:var(--gold);font-weight:800}
+.ref-brands{padding:24px 4%;background:#030303;text-align:center}
+.ref-brands h2{color:var(--gold)}
+.ref-brand-row{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+.ref-brand-row span{border:1.5px solid #8a6d1a;border-radius:16px;padding:18px 4px;font-weight:900;font-size:19px;background:#0b0b0b}
+.ref-foot{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 4%;border-top:3px solid var(--gold);background:#050505;flex-wrap:wrap}
+.ref-foot .slogan{color:var(--gold);font-size:24px;font-weight:800;font-style:italic}
+.ref-wa{background:#22c55e;color:#fff;font-weight:900;font-size:21px;padding:16px 34px;border-radius:16px}
+@media(max-width:900px){.ref-hero,.ref-about{grid-template-columns:1fr}.ref-cards{grid-template-columns:1fr 1fr}.ref-brand-row{grid-template-columns:repeat(4,1fr)}.ref-head{flex-direction:column}.ref-brand b{font-size:34px}.ref-hero-copy h2{font-size:46px}.ref-hero-copy .en{font-size:50px}.ref-top{font-size:11px;flex-wrap:wrap;gap:6px}}
+@media(max-width:520px){.ref-cards{grid-template-columns:1fr}.ref-brand-row{grid-template-columns:repeat(2,1fr)}}
+</style>
+<div class="refhome" aria-label="Auto Sudan">
+ <div class="ref-top"><span>📍 Dubai - UAE</span><a href="https://wa.me/971557789224" dir="ltr">📞 <span class="gold">+971 55 778 9224</span></a><a href="mailto:autosudan7@gmail.com">✉️ autosudan7@gmail.com</a><span class="gold">▶ f ◉ ✈</span></div>
+ <div class="ref-head">
+  <a class="ref-brand" href="#home"><img src="assets/auto-sudan-logo.png?v=2" alt="شعار Auto Sudan الأصلي"><span><b>Auto Sudan</b><small>— Ali Osman —</small></span></a>
+  <nav class="ref-nav"><a class="on" href="#home">الرئيسية 🏠</a><a href="#services">خدماتنا</a><a href="#about">من نحن</a><a href="#lessons">معرض الصور</a><a href="#used-devices">الأسعار</a><a href="#contact">تواصل معنا</a></nav>
+ </div>
+ <section class="ref-hero">
+  <div class="ref-hero-copy"><h2>أوتو سودان</h2><div class="en">Auto Sudan</div><div class="ali">— Ali Osman —</div>
+  <p>خدمات تشخيص وبرمجة السيارات باحترافية عالية</p>
+  <a class="ref-btn" href="#services">‹ استعراض خدماتنا</a><a class="ref-btn gold" href="https://wa.me/971557789224" target="_blank" rel="noopener">تواصل معنا الآن ◉</a></div>
+  <img class="car" src="assets/ref-hero-car.jpg" alt="سيارة في ورشة Auto Sudan مع جهاز التشخيص">
+ </section>
+ <section class="ref-cards">
+  <article class="ref-card"><img src="assets/ref-icon-tools.png" alt=""><h3>الصيانة والإصلاح</h3><p>خدمات فنية متكاملة</p><a href="#services">المزيد ›</a></article>
+  <article class="ref-card"><img src="assets/ref-icon-diag.png" alt=""><h3>تشخيص السيارات</h3><p>فحص الأعطال والأنظمة</p><a href="#services">المزيد ›</a></article>
+  <article class="ref-card"><img src="assets/ref-icon-chip.png" alt=""><h3>برمجة السيارات</h3><p>برمجة الوحدات الإلكترونية</p><a href="multi-prog-guide.html">المزيد ›</a></article>
+  <article class="ref-card"><img src="assets/ref-icon-key.png" alt=""><h3>برمجة المفاتيح</h3><p>المفاتيح الذكية وأنظمة التشغيل</p><a href="key-guide.html">المزيد ›</a></article>
+ </section>
+ <section class="ref-about">
+  <img src="assets/ref-engine.jpg" alt="محرك سيارة">
+  <div class="ref-about-copy"><h2>— من نحن —</h2>
+  <p>أوتو سودان هي وجهتك الأولى في مجال تشخيص وبرمجة وصيانة السيارات بأحدث التقنيات وأعلى معايير الجودة، بقيادة علي عثمان.</p>
+  <div class="ref-feats"><span>🎧 دعم مستمر</span><span>⏱ سرعة في الإنجاز</span><span>🤝 ثقة واحترافية</span><span>🛡 دقة وأمان</span></div>
+  <p><a class="ref-btn gold" href="#about">تعرف علينا أكثر ›</a></p></div>
+ </section>
+ <section class="ref-brands"><h2>— خدماتنا تشمل جميع الماركات —</h2>
+  <div class="ref-brand-row"><span>LEXUS</span><span>Ford</span><span>Mercedes</span><span>BMW</span><span>NISSAN</span><span>KIA</span><span>HYUNDAI</span><span>TOYOTA</span></div>
+ </section>
+ <div class="ref-foot"><span class="slogan">معاً .. لرحلة آمنة على الطريق</span>
+  <a class="ref-brand" href="#home"><img src="assets/auto-sudan-logo.png?v=2" alt="شعار Auto Sudan" style="width:72px;height:72px"><span><b style="font-size:36px">Auto Sudan</b><small>— Ali Osman —</small></span></a>
+  <a class="ref-wa" href="https://wa.me/971557789224" target="_blank" rel="noopener">تواصل معنا عبر واتساب ◉</a></div>
+</div>
+
   <header class="header">
     <nav class="nav container" aria-label="التنقل الرئيسي">
       <a href="#home" class="brand" aria-label="Auto Sudan - الصفحة الرئيسية">
