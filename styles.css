@@ -132,3 +132,59 @@ html[dir="ltr"] .hero-layout{justify-items:start}
 @media(max-width:980px){.hero{background:linear-gradient(180deg,rgba(0,0,0,.88),rgba(0,0,0,.55) 58%,rgba(0,0,0,.9)),url("assets/hero-car-gold.jpg") center bottom/100% auto no-repeat,#020304!important}.hero-copy{max-width:760px}}
 @media(max-width:680px){.container{width:calc(100% - 28px)}.brand-logo{width:46px;height:46px}.nav-links{background:#070809!important;border:1px solid var(--as-line);border-radius:0 0 18px 18px;padding:12px}.nav-links a{padding:12px}.hero{padding:112px 0 54px;background-size:cover!important;background-position:center!important}.hero-copy{text-align:center}.hero-copy>div:first-child{text-align:center!important}.hero h1,.hero p{margin-inline:auto}.hero-actions,.trust-row{justify-content:center}.section{padding:58px 0}.feature-card{border-radius:17px!important}.contact-box{padding:34px 22px}}
 @media(prefers-reduced-motion:reduce){.feature-card,.button,.nav-links a{transition:none}}
+
+/* ===== Mobile fit (2026-12-30): phone layout only, desktop unchanged ===== */
+@media(max-width:680px){
+ html,body{overflow-x:hidden!important;max-width:100%}
+ img,video,iframe{max-width:100%}
+ .refhome .ref-top{justify-content:center!important;gap:3px 14px!important;padding:7px 10px!important;font-size:11px!important;flex-wrap:wrap!important}
+ .refhome .ref-top>span:last-child{display:none!important}
+ .refhome .ref-head{flex-direction:column!important;padding:12px 14px!important;gap:10px!important}
+ .refhome .ref-brand{gap:10px!important}
+ .refhome .ref-brand img{width:56px!important;height:56px!important;border-radius:12px!important}
+ .refhome .ref-brand b{font-size:27px!important}
+ .refhome .ref-brand small{font-size:13px!important}
+ .refhome .ref-nav{display:grid!important;grid-template-columns:repeat(3,1fr)!important;width:100%!important;gap:6px!important;padding:8px!important;border-radius:18px!important}
+ .refhome .ref-nav a{padding:9px 2px!important;font-size:14px!important;text-align:center!important;border-radius:10px!important;white-space:nowrap!important}
+ .refhome .ref-hero-copy{padding:22px 16px 18px!important}
+ .refhome .ref-hero-copy h2{font-size:36px!important}
+ .refhome .ref-hero-copy .en{font-size:37px!important}
+ .refhome .ref-hero-copy .ali{font-size:19px!important}
+ .refhome .ref-hero-copy p{font-size:17px!important;line-height:1.7!important;margin:8px 0!important}
+ .refhome .ref-btn{padding:11px 18px!important;font-size:16px!important;margin:5px!important}
+ .refhome .ref-hero img.car{min-height:0!important;height:250px!important}
+ .refhome .ref-cards{grid-template-columns:1fr 1fr!important;gap:12px!important;padding:18px 12px!important}
+ .refhome .ref-card{padding:16px 8px!important;border-radius:18px!important}
+ .refhome .ref-card img{height:56px!important}
+ .refhome .ref-card h3{font-size:18px!important}
+ .refhome .ref-card p{font-size:13px!important}
+ .refhome .ref-card a{padding:6px 18px!important;font-size:14px!important}
+ .refhome .ref-about img{min-height:0!important;height:200px!important}
+ .refhome .ref-about-copy{padding:20px 16px!important}
+ .refhome .ref-about-copy h2{font-size:26px!important}
+ .refhome .ref-about-copy p{font-size:16px!important;line-height:1.8!important}
+ .refhome .ref-feats{gap:8px 14px!important;font-size:14px!important}
+ .refhome .ref-brands{padding:18px 12px!important}
+ .refhome .ref-brands h2{font-size:22px!important}
+ .refhome .ref-brand-row{grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
+ .refhome .ref-brand-row span{padding:11px 2px!important;font-size:14px!important;border-radius:12px!important}
+ .refhome .ref-foot{justify-content:center!important;text-align:center!important;padding:18px 14px!important;gap:12px!important}
+ .refhome .ref-foot .slogan{font-size:19px!important}
+ .refhome .ref-wa{padding:12px 24px!important;font-size:17px!important}
+ .hero-actions .button,.hero-actions a[href*="wa.me"]{min-width:0!important;width:min(320px,100%)!important;box-sizing:border-box!important;text-align:center!important}
+ .social-links{min-width:0!important;width:100%!important}
+ .contact-box{padding:28px 18px!important}
+ .section{padding:44px 0!important}
+ #as-bottom{height:64px!important;box-sizing:border-box!important;padding:4px 2px calc(4px + env(safe-area-inset-bottom))!important}
+ #as-bottom a{font-size:10px!important;min-width:0!important;padding:3px 1px!important;gap:1px!important}
+ #as-bottom a span:first-child{font-size:17px!important;line-height:1!important}
+ #as-bottom a span:last-child{line-height:1.15!important;overflow-wrap:anywhere!important}
+ body{padding-bottom:72px!important}
+}
+@media(max-width:380px){
+ .refhome .ref-brand b{font-size:24px!important}
+ .refhome .ref-hero-copy h2{font-size:32px!important}
+ .refhome .ref-hero-copy .en{font-size:33px!important}
+ .refhome .ref-nav a{font-size:13px!important}
+ .refhome .ref-card h3{font-size:16px!important}
+}
